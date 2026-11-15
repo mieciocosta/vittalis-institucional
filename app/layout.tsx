@@ -97,7 +97,7 @@ const jsonLd = {
   alternateName: "Clínica Vittalis Saúde",
   description: "Clínica multidisciplinar premium em São Luís — consultas médicas, vacinação particular, psicologia, fonoaudiologia, fisioterapia e terapias para toda a família.",
   url: "https://www.vittalissaude.com.br",
-  logo: "https://www.vittalissaude.com.br/images/logo-horizontal.png",
+  logo: "https://www.vittalissaude.com.br/images/logo-vertical.png",
   image: "https://www.vittalissaude.com.br/images/og-vittalis.jpg",
   legalName: BRAND.legalName,
   taxID: BRAND.cnpj,

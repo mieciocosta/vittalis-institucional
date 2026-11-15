@@ -64,7 +64,8 @@
   padding: 12px 18px;
   box-shadow: 0 8px 30px rgba(26, 43, 42, 0.07);
 }
-.logo { display: block; width: 150px; height: auto; }
+/* 15/11 (direção): a logo oficial é a compacta (diamante em cima do nome), em todos os sistemas */
+.logo { display: block; width: 118px; height: auto; }
 .topoTelefone {
   display: none;
   align-items: center;
@@ -525,7 +526,7 @@
 /* ─── Rodapé legal ─── */
 .rodape { background: var(--vit-secondary-dark); color: var(--vit-primary-light); padding: 40px 0 28px; font-size: 14px; line-height: 1.7; }
 .rodape a { color: #fff; text-decoration: underline; }
-.rodapeLogo { width: 150px; height: auto; margin-bottom: 14px; }
+.rodapeLogo { width: 132px; height: auto; margin-bottom: 14px; }
 .rodapeGrade { display: grid; gap: 20px; }
 .rodapeTitulo { color: #fff; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
 .rodapeLista { list-style: none; }

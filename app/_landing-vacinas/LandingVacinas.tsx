@@ -114,7 +114,7 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
       <header className={s.topo}>
         <div className={s.topoInterno}>
           <Link href="/" aria-label="Vittalis Saúde, página inicial">
-            <Image src="/images/campanhas/logo-topo.png" alt="Vittalis Saúde" width={296} height={40} className={s.logo} unoptimized loading="eager" />
+            <Image src="/images/campanhas/logo-topo-compacta.png" alt="Vittalis Saúde" width={600} height={182} className={s.logo} unoptimized loading="eager" />
           </Link>
           <LinkRastreado href={BRAND.commercialPhoneTel} evento="click_phone" slug={p.slug} nomeCampanha={p.nome} className={s.topoTelefone}>
             <Ico nome="telefone" tamanho={18} /> {BRAND.commercialPhone}

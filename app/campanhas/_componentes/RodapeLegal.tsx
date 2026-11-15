@@ -16,7 +16,7 @@ export function RodapeLegal() {
       <div className={s.container}>
         <div className={s.rodapeGrade}>
           <div>
-            <Image src="/images/campanhas/logo-rodape.png" alt={LEGAL.nomeFantasia} width={300} height={40} className={s.rodapeLogo} unoptimized loading="lazy" />
+            <Image src="/images/campanhas/logo-rodape-compacta.png" alt={LEGAL.nomeFantasia} width={600} height={182} className={s.rodapeLogo} unoptimized loading="lazy" />
             {/* Dados da empresa: iguais às Informações da empresa da Meta */}
             <DadosEmpresa cores={{ texto: "var(--vit-primary-light)", titulo: "#fff", link: "#fff" }} />
             <ul className={s.rodapeLista} style={{ marginTop: 10 }}>
