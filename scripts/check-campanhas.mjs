@@ -116,6 +116,15 @@ async function modoFontes() {
   });
   for (const f of arquivos(join(RAIZ, "app/_landing-vacinas"), (p) => /\.tsx?$/.test(p))) conferirComponente(f, LIBERADOS_VACINACAO);
 
+  // 6b. Vacinas e planos (17/11, a "lojinha"): mesma régua da landing de vacinação
+  const loja = await import(join(RAIZ, "lib/content/vacinasLoja.ts"));
+  const conteudoLoja = { CATEGORIAS: loja.CATEGORIAS, ITENS: loja.ITENS, LOCAIS: loja.LOCAIS, PASSOS_LOJA: loja.PASSOS_LOJA, PERGUNTAS_LOJA: loja.PERGUNTAS_LOJA };
+  cadaTexto(conteudoLoja, "vacinas e planos", (t, onde) => {
+    conferirTexto(t, onde, LIBERADOS_VACINACAO);
+    if (!/\.(id|imagem|categorias\[\d+\])$/.test(onde)) conferirCaixaAlta(t, onde);
+  });
+  for (const f of arquivos(join(RAIZ, "app/vacinas-e-planos"), (p) => /\.tsx?$/.test(p))) conferirComponente(f, LIBERADOS_VACINACAO);
+
   // Pendências (avisam, não travam: o Dr. Miécio ainda vai preencher)
   if (!LEGAL.responsavelTecnicoNome || !LEGAL.responsavelTecnicoRegistro) avisos.push("lib/legal.ts: responsável técnico pendente (nome e registro no conselho)");
   if (!LEGAL.licencaSanitaria) avisos.push("lib/legal.ts: número da licença sanitária pendente");
@@ -173,6 +182,12 @@ async function modoHtml() {
       continue;
     }
     conferirTexto(textoDoHtml(readFileSync(arquivo, "utf8")), relative(RAIZ, arquivo), LIBERADOS_VACINACAO);
+  }
+  // Vacinas e planos (17/11)
+  {
+    const arquivo = join(out, "vacinas-e-planos.html");
+    if (!existsSync(arquivo)) problemas.push(`${relative(RAIZ, arquivo)} não foi gerado`);
+    else conferirTexto(textoDoHtml(readFileSync(arquivo, "utf8")), relative(RAIZ, arquivo), LIBERADOS_VACINACAO);
   }
 
   // Números banidos em qualquer página do site

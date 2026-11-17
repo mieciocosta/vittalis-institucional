@@ -1,0 +1,165 @@
+/* Vacinas e planos (17/11): mesma paleta da Pediatria (turquesa do logo,
+   creme e rosa bebê), com cartões de "loja" e a barra fixa da seleção. */
+.pagina {
+  --verde: #0e8a91;
+  --verde-escuro: #0a6f75;
+  --coral: #f0a3b6;
+  --laranja: #b88a33;
+  --rose: #fbf1e6;
+  --rose-claro: #fdf7f0;
+  --tinta: #1a1a1a;
+  --cinza: #5f5a58;
+  --titulos: var(--fonte-ped), "Plus Jakarta Sans", var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  color: var(--tinta);
+  background: #fff;
+  padding-bottom: 96px;
+}
+.pagina [id] { scroll-margin-top: 84px; }
+.pagina h1, .pagina h2, .pagina h3 { font-family: var(--titulos); letter-spacing: -0.025em; }
+
+/* Topo */
+.topo { position: sticky; top: 0; z-index: 30; background: var(--verde); box-shadow: 0 6px 20px rgba(14,138,145,.18); }
+.topoInterno { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { height: 36px; width: auto; filter: brightness(0) invert(1); }
+.menu { display: flex; gap: 26px; font-size: 15px; font-weight: 500; }
+.menu a { color: #fff; text-decoration: none; opacity: .92; }
+.menu a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.topoBotao { background: var(--coral); color: #fff; font-weight: 700; font-size: 14.5px; padding: 11px 20px; border-radius: 999px; text-decoration: none; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+
+/* Botões */
+.botao { display: inline-flex; align-items: center; justify-content: center; background: var(--verde); color: #fff; font-weight: 700; font-size: 16px; padding: 16px 28px; border-radius: 999px; text-decoration: none; box-shadow: 0 12px 26px rgba(14,138,145,.28); }
+.botao:hover { background: var(--verde-escuro); }
+.botaoSecundario { display: inline-flex; align-items: center; justify-content: center; padding: 16px 26px; border-radius: 999px; border: 2px solid var(--coral); color: var(--tinta); font-weight: 700; font-size: 15px; text-decoration: none; }
+.botaoSecundario:hover { background: var(--coral); color: #fff; }
+
+/* Capa */
+.capaFundo { background: var(--rose); overflow: hidden; }
+.capa { max-width: 1200px; margin: 0 auto; padding: 56px 20px 64px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: center; }
+.selo { display: inline-flex; font-size: 14px; font-weight: 500; color: var(--cinza); background: rgba(255,255,255,.75); padding: 9px 16px; border-radius: 999px; }
+.capaTitulo { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.07; font-weight: 800; margin: 20px 0 18px; color: var(--verde); }
+.capaTitulo em { font-style: normal; color: #d8708b; }
+.capaResumo { font-size: 18px; line-height: 1.65; color: var(--cinza); margin: 0 0 28px; max-width: 540px; }
+.capaAcoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.capaSelos { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.capaSelos li { font-size: 14px; font-weight: 600; background: #fff; padding: 9px 14px; border-radius: 999px; }
+.capaFoto { position: relative; isolation: isolate; }
+.capaFoto::before { content: ""; position: absolute; z-index: -1; inset: 8% -4% -6% 10%; border-radius: 40px; background: var(--coral); opacity: .55; }
+.capaFoto img { width: 100%; height: auto; border-radius: 32px; display: block; box-shadow: 0 26px 50px rgba(26,26,26,.14); }
+
+/* Seções */
+.secao { max-width: 1200px; margin: 0 auto; padding: 80px 20px; text-align: center; }
+.rotulo { display: inline-block; font-size: 13px; font-weight: 700; color: var(--laranja); text-transform: uppercase; letter-spacing: .22em; margin-bottom: 10px; }
+.secaoTitulo { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; font-weight: 800; margin: 0 0 14px; }
+.secaoTitulo em { font-style: normal; color: var(--verde); }
+.secaoSub { color: var(--cinza); font-size: 17px; margin: 0 auto 30px; max-width: 640px; line-height: 1.6; }
+.aviso { font-size: 14px; color: var(--cinza); margin: 30px auto 0; max-width: 640px; }
+
+/* Filtros */
+.filtros { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 0 0 34px; }
+.filtro, .filtroAtivo { font: inherit; font-size: 15px; font-weight: 600; padding: 10px 18px; border-radius: 999px; border: 1.5px solid #e9ddd5; background: #fff; color: var(--tinta); cursor: pointer; }
+.filtro:hover { border-color: var(--verde); }
+.filtroAtivo { background: var(--verde); border-color: var(--verde); color: #fff; }
+
+/* Cartões dos itens */
+.grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; text-align: left; }
+.item { display: flex; flex-direction: column; background: #fff; border: 1.5px solid #efe7e3; border-radius: 26px; overflow: hidden; box-shadow: 0 12px 30px rgba(26,26,26,.06); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.item:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(26,26,26,.1); }
+.itemEscolhido { border-color: var(--verde); box-shadow: 0 0 0 3px rgba(14,138,145,.15), 0 16px 36px rgba(14,138,145,.12); }
+.itemFoto { position: relative; aspect-ratio: 16 / 10; background: var(--rose-claro); }
+.itemFoto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.itemSelo { position: absolute; left: 14px; top: 14px; background: var(--coral); color: #fff; font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+.itemCorpo { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
+.itemCorpo h3 { font-size: 21px; font-weight: 800; margin: 0 0 6px; }
+.itemPara { font-size: 14.5px; font-weight: 600; color: var(--verde); margin: 0 0 6px; }
+.itemDetalhe { font-size: 14.5px; color: var(--cinza); line-height: 1.55; margin: 0 0 16px; }
+.itemValor { margin-top: auto; display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; }
+.itemValor strong { font-family: var(--titulos); font-size: 24px; font-weight: 800; color: var(--tinta); }
+.itemValor span { font-size: 14px; color: var(--cinza); }
+.itemValor .itemConsultar { font-size: 17px; color: var(--verde); }
+.adicionar { font: inherit; font-weight: 700; font-size: 15.5px; padding: 13px 18px; border-radius: 999px; border: 0; background: var(--verde); color: #fff; cursor: pointer; box-shadow: 0 10px 22px rgba(14,138,145,.24); }
+.adicionar:hover { background: var(--verde-escuro); }
+.quantidade { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 2px solid var(--verde); border-radius: 999px; padding: 4px; }
+.quantidade span { font-weight: 700; font-size: 15px; color: var(--verde-escuro); }
+.quantidade button, .quantidadePequena button { font: inherit; width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--verde); color: #fff; font-size: 20px; font-weight: 700; cursor: pointer; line-height: 1; }
+
+/* Barra fixa da seleção */
+.barra { position: fixed; z-index: 40; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(720px, calc(100% - 24px)); display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 999px; padding: 8px; box-shadow: 0 18px 44px rgba(26,26,26,.22); border: 1.5px solid #e9ddd5; }
+.barraVazia { padding-left: 22px; }
+.barraDica { flex: 1; font-size: 14.5px; color: var(--cinza); text-align: left; }
+.barraDuvida { background: var(--coral); color: #fff; font-weight: 700; font-size: 14.5px; padding: 12px 18px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.barraResumo { flex: 1; display: flex; align-items: center; gap: 12px; font: inherit; text-align: left; background: transparent; border: 0; cursor: pointer; padding: 4px 8px; }
+.barraResumo strong { display: block; font-family: var(--titulos); font-size: 19px; font-weight: 800; }
+.barraResumo small { display: block; font-size: 13px; color: var(--verde); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.barraIcone { position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--rose); font-size: 20px; }
+.barraIcone b { position: absolute; right: -4px; top: -4px; min-width: 22px; height: 22px; border-radius: 999px; background: var(--verde); color: #fff; font-size: 12px; display: grid; place-items: center; padding: 0 5px; }
+.barraEnviar { background: #1fa855; color: #fff; font-weight: 800; font-size: 15.5px; padding: 14px 22px; border-radius: 999px; text-decoration: none; white-space: nowrap; box-shadow: 0 10px 22px rgba(31,168,85,.3); }
+.barraEnviar:hover { background: #178a45; }
+.barraEnviar { flex: none; }
+
+/* Painel "Minha seleção" */
+.fundo { position: fixed; inset: 0; z-index: 50; background: rgba(20,20,20,.45); display: flex; justify-content: flex-end; }
+.painel { width: min(440px, 100%); height: 100%; background: #fff; padding: 22px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; box-shadow: -20px 0 50px rgba(0,0,0,.2); text-align: left; }
+.painelTopo { display: flex; align-items: center; justify-content: space-between; }
+.painelTopo h2 { margin: 0; font-size: 24px; font-weight: 800; }
+.fechar { font: inherit; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--rose); font-size: 16px; cursor: pointer; }
+.lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.lista li { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--rose-claro); border-radius: 18px; padding: 12px 14px; }
+.lista strong { display: block; font-size: 15.5px; }
+.lista small { display: block; font-size: 13.5px; color: var(--cinza); margin-top: 2px; }
+.quantidadePequena { display: flex; align-items: center; gap: 8px; }
+.quantidadePequena button { width: 32px; height: 32px; font-size: 17px; }
+.quantidadePequena span { min-width: 16px; text-align: center; font-weight: 700; }
+.local { border: 0; padding: 0; margin: 4px 0 0; display: grid; gap: 8px; }
+.local legend { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+.local label { display: flex; align-items: center; gap: 10px; border: 1.5px solid #e9ddd5; border-radius: 14px; padding: 12px 14px; font-size: 15px; cursor: pointer; }
+.localAtivo { border-color: var(--verde) !important; background: #f0fafa; }
+.total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1.5px solid #efe7e3; padding-top: 14px; font-size: 16px; }
+.total strong { font-family: var(--titulos); font-size: 26px; font-weight: 800; }
+.obs { font-size: 13.5px; color: var(--cinza); margin: -6px 0 0; }
+.enviarGrande { display: block; text-align: center; background: #1fa855; color: #fff; font-weight: 800; font-size: 16.5px; padding: 16px; border-radius: 999px; text-decoration: none; box-shadow: 0 12px 24px rgba(31,168,85,.28); }
+.limpar { font: inherit; background: none; border: 0; color: var(--cinza); text-decoration: underline; cursor: pointer; font-size: 14px; }
+
+/* Como funciona */
+.comoFundo { background: var(--rose-claro); }
+.passos { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.passos li { background: #fff; border-radius: 24px; padding: 28px; box-shadow: 0 10px 26px rgba(26,26,26,.05); }
+.passoNumero { width: 44px; height: 44px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; font-family: var(--titulos); font-weight: 800; font-size: 18px; color: #fff; background: var(--verde); }
+.passos li:nth-child(2) .passoNumero { background: var(--coral); }
+.passos h3 { font-size: 19px; font-weight: 700; margin: 0 0 8px; }
+.passos p { font-size: 15.5px; color: var(--cinza); line-height: 1.6; margin: 0; }
+.perguntas { max-width: 820px; margin: 0 auto; text-align: left; }
+
+/* Rodapé */
+.rodape { font-size: 14px; color: var(--cinza); padding: 8px 20px 32px; }
+.rodapeInterno { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 32px; padding: 32px 0; border-top: 1px solid #efe7e3; }
+.rodapeInterno strong { display: block; font-family: var(--titulos); color: var(--tinta); margin-bottom: 10px; }
+.rodapeLogo { height: 40px; width: auto; margin-bottom: 10px; }
+.rodapeFim { max-width: 1200px; margin: 0 auto; text-align: center; font-size: 13px; padding-top: 16px; border-top: 1px solid #efe7e3; }
+.rodape p { margin: 4px 0; }
+.rodape a { color: var(--verde); }
+
+@media (max-width: 960px) {
+  .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .capa { grid-template-columns: 1fr; padding-top: 36px; }
+  .menu { display: none; }
+}
+@media (max-width: 640px) {
+  .grade, .passos, .rodapeInterno { grid-template-columns: 1fr; }
+  .rodapeInterno { text-align: center; }
+  .topoBotao { font-size: 13px; padding: 9px 14px; }
+  .secao { padding: 56px 16px; }
+  .filtros { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 6px; margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+  .filtro, .filtroAtivo { flex: none; }
+  .barra { border-radius: 22px; bottom: 10px; }
+  .barraVazia { flex-direction: column; align-items: stretch; padding: 12px; gap: 8px; }
+  .barraDica { text-align: center; font-size: 13.5px; }
+  .barraDuvida { text-align: center; }
+  .barraEnviar { padding: 13px 16px; font-size: 14.5px; }
+  .barraResumo strong { font-size: 17px; }
+  .barraResumo { gap: 10px; padding: 2px 4px; min-width: 0; }
+  .soComputador { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item, .item:hover { transition: none; transform: none; }
+}
