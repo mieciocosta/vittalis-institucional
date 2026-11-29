@@ -267,3 +267,25 @@ export const LEVA_DA_CONSULTA = [
 
 // Calendário de consultas de rotina (puericultura) do Ministério da Saúde.
 export const CONSULTAS_ROTINA = ["1ª semana", "1 mês", "2 meses", "4 meses", "6 meses", "9 meses", "12 meses", "18 meses", "24 meses", "1 vez por ano a partir dos 2 anos"];
+
+// "Mãe, você não precisa decidir tudo sozinha" (29/11, pedido da direção:
+// landing do Google com conexão emocional com as mães). Sem depoimento
+// inventado: é a clínica falando com a mãe, e o passo a passo tira o medo de
+// chamar no WhatsApp.
+export const MAE = {
+  foto: "/images/otim/vittalis_pediatria_2.webp",
+  alt: "Pediatra sorrindo e segurando a mãozinha de um bebê deitado na maca do consultório",
+  sentimentos: [
+    "Ficou com uma dúvida depois da consulta e não teve a quem perguntar",
+    "Não sabe se aquela febre, tosse ou manchinha é motivo para se preocupar",
+    "Quer alguém que conheça a história do seu filho desde bebê",
+    "Sente que precisa de tempo para perguntar tudo, sem pressa",
+  ],
+};
+
+export const DO_WHATS_A_CONSULTA = [
+  { icone: "💬", titulo: "Você chama no WhatsApp", texto: "Diz a idade do seu filho e o que precisa. A mensagem já vai pronta nos botões." },
+  { icone: "📅", titulo: "A equipe marca o horário", texto: "A recepção responde, explica como funciona a consulta e combina o melhor dia, inclusive sábado de manhã." },
+  { icone: "🩺", titulo: "Consulta de 1 hora", texto: "A pediatra ouve, examina com calma e confere crescimento, desenvolvimento e vacinas." },
+  { icone: "🧭", titulo: "Você sai com um plano", texto: "Orientação clara para casa e o retorno combinado, com a mesma equipe acompanhando." },
+];

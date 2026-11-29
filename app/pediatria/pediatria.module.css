@@ -364,3 +364,26 @@
   .botaoWhats, .cartao { transition: none; }
   .botaoWhats { animation: none; }
 }
+
+/* Mãe + do WhatsApp à consulta (29/11) */
+.mae { background: linear-gradient(180deg, #fff 0%, var(--rose-claro) 100%); padding: 72px 20px 80px; }
+.maeInterno { max-width: 1150px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.05fr; gap: 52px; align-items: center; }
+.maeFoto img { width: 100%; height: auto; display: block; border-radius: 30px; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 20px 44px rgba(14,138,145,.16); }
+.maeTitulo { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; font-weight: 800; margin: 0 0 16px; color: var(--tinta); }
+.maeTitulo em { font-style: normal; color: var(--verde); }
+.maeLista { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 10px; }
+.maeLista li { position: relative; padding: 12px 14px 12px 44px; background: #fff; border-radius: 16px; font-size: 15.5px; line-height: 1.45; box-shadow: 0 6px 16px rgba(26,26,26,.05); }
+.maeLista li::before { content: "💭"; position: absolute; left: 14px; top: 11px; }
+.maeFrase { font-family: var(--fonte-display), Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.45; color: var(--verde-escuro); margin: 0 0 22px; }
+.caminho { list-style: none; max-width: 1150px; margin: 48px auto 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.caminho li { position: relative; background: #fff; border: 1px solid #efe7e3; border-radius: 22px; padding: 22px 20px; box-shadow: 0 12px 28px rgba(26,26,26,.05); }
+.caminhoNum { position: absolute; top: 16px; right: 18px; font-family: var(--titulos); font-weight: 800; font-size: 26px; color: var(--coral); }
+.caminhoIcone { font-size: 30px; }
+.caminho h3 { font-size: 18px; margin: 10px 0 6px; color: var(--verde); }
+.caminho p { font-size: 15px; line-height: 1.55; color: var(--cinza); margin: 0; }
+@media (max-width: 900px) {
+  .mae { padding: 48px 16px 56px; }
+  .maeInterno { grid-template-columns: 1fr; gap: 26px; }
+  .caminho { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
+}
+@media (max-width: 520px) { .caminho { grid-template-columns: 1fr; } }

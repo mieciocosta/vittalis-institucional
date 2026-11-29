@@ -39,9 +39,15 @@ export const WHATSAPP_TERAPIAS = NUMERO_TERAPIAS;
 // setor de terapias (98 92005-3606), o número dos anúncios do Google.
 // Só a vacinação (category "vacinacao") segue na central (7016), junto com
 // a home, as páginas de vacinas, telefone, rodapé e dados da empresa.
+// Lista de páginas de consulta que levariam à central (7016) em vez do setor
+// de terapias. Vazia de propósito: a direção decidiu em 10/11 que pediatria e
+// neuropediatria também ficam no 92005. Para mandar uma delas à central,
+// ponha o slug aqui (ex.: "pediatria").
+export const CONSULTAS_NA_CENTRAL: string[] = [];
+
 /** A página de especialidade leva ao WhatsApp do setor de terapias (92005-3606)? */
 export function usaWhatsappTerapias(s: { slug: string; category: string }): boolean {
-  return s.category !== "vacinacao";
+  return s.category !== "vacinacao" && !CONSULTAS_NA_CENTRAL.includes(s.slug);
 }
 
 /** Telefone para ligar, no formato do link tel: */

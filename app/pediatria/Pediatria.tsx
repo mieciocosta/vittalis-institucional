@@ -7,7 +7,7 @@ import { VideoVacina } from "../vacinas/VideoVacina";
 import { Bebe, Crianca } from "./Bebe";
 import { Perguntas } from "../campanhas/_componentes/Perguntas";
 import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
-import { ATENDIMENTOS, AVALIACOES, BUSCAS, DESTAQUES_PEDIATRA, NOTA_GOOGLE, PEDIATRA_REAL, BAIRROS, COMO_TRABALHAM, DORES, FOTOS, MENSAGEM_GERAL, PERGUNTAS, CONSULTAS_ROTINA, IDADES_BEBE, LEVA_DA_CONSULTA, MARCOS, PUER_DEPOIS, PRECISA, QUANDO_LEVAR } from "./conteudo";
+import { ATENDIMENTOS, AVALIACOES, BUSCAS, DO_WHATS_A_CONSULTA, MAE, DESTAQUES_PEDIATRA, NOTA_GOOGLE, PEDIATRA_REAL, BAIRROS, COMO_TRABALHAM, DORES, FOTOS, MENSAGEM_GERAL, PERGUNTAS, CONSULTAS_ROTINA, IDADES_BEBE, LEVA_DA_CONSULTA, MARCOS, PUER_DEPOIS, PRECISA, QUANDO_LEVAR } from "./conteudo";
 import s from "./pediatria.module.css";
 
 // Títulos em Plus Jakarta Sans (14/11, pedido da direção: "quero até a paleta
@@ -30,8 +30,6 @@ const TIME = ["/images/otim/ped_time_a1.webp", "/images/otim/ped_time_a2.webp", 
 const EQUIPE = ["/images/otim/ped_equipe_b1.webp", "/images/otim/ped_equipe_b2.webp", "/images/otim/ped_equipe_b3.webp"];
 const NOME = "Pediatria";
 
-// Toda especialidade leva ao WhatsApp do setor de terapias (10/11, pedido da
-// direção; usaWhatsappTerapias em lib/config/contato.ts).
 function Whats({ mensagem, nome, children, className }: { mensagem: string; nome: string; children: React.ReactNode; className?: string }) {
   return (
     <LinkWhatsOrigem mensagem={mensagem} slug={SLUG} nomeCampanha={`${NOME}: ${nome}`} numero={WHATSAPP_TERAPIAS} className={className ?? s.botaoWhats}>
@@ -94,6 +92,35 @@ export function Pediatria() {
           </div>
         </section>
         </div>
+
+        {/* MÃE (29/11, pedido da direção: conexão com as mães nos anúncios do
+            Google) e o caminho do WhatsApp até a consulta, logo depois da capa. */}
+        <section className={s.mae} aria-labelledby="t-mae">
+          <div className={s.maeInterno}>
+            <div className={s.maeFoto}>
+              <Image src={MAE.foto} alt={MAE.alt} width={1536} height={1024} sizes="(max-width: 900px) 92vw, 520px" />
+            </div>
+            <div>
+              <span className={s.rotulo}>Mãe, a gente entende</span>
+              <h2 id="t-mae" className={s.maeTitulo}>Você não precisa <em>decidir tudo sozinha</em></h2>
+              <ul className={s.maeLista}>
+                {MAE.sentimentos.map((m) => <li key={m}>{m}</li>)}
+              </ul>
+              <p className={s.maeFrase}>Na consulta pediátrica da Vittalis, em São Luís, você tem tempo para perguntar e alguém que acompanha o seu filho a cada fase.</p>
+              <Whats mensagem={MENSAGEM_GERAL} nome="mae">Falar com a pediatria</Whats>
+            </div>
+          </div>
+          <ol className={s.caminho} aria-label="Do WhatsApp à consulta">
+            {DO_WHATS_A_CONSULTA.map((p, i) => (
+              <li key={p.titulo}>
+                <span className={s.caminhoNum} aria-hidden>{i + 1}</span>
+                <span className={s.caminhoIcone} aria-hidden>{p.icone}</span>
+                <h3>{p.titulo}</h3>
+                <p>{p.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         {/* 2ª seção, logo depois da capa (14/11, pedido da direção) */}
         {/* COMO TRABALHAM */}

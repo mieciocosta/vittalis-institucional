@@ -9,7 +9,8 @@ import SpecialtyPageClient from "./SpecialtyPageClient";
 // rota própria e sai daqui para as duas não brigarem pelo mesmo endereço.
 // /pediatria também (14/11, pedido da direção: página própria no modelo das
 // clínicas pediátricas que ranqueiam bem no Google, em app/pediatria).
-const COM_ROTA_PROPRIA = ["vacinacao", "pediatria"];
+// /fonoaudiologia também (29/11, landing do Google das terapeutas, em app/fonoaudiologia).
+const COM_ROTA_PROPRIA = ["vacinacao", "pediatria", "fonoaudiologia"];
 
 export function generateStaticParams() {
   return getAllSlugs()
