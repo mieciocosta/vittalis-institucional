@@ -16,7 +16,12 @@ import s from "./whatsFlutuante.module.css";
 // No celular, as páginas que já têm a barra fixa de WhatsApp embaixo não
 // mostram este botão (pra não ter dois); nas outras ele aparece redondo.
 
-const PAGINAS_COM_BARRA = ["", "vacinas", "vacinacao", "planos-vacinais", "pacotes-de-vacinas", "campanhas", "pediatria", "fonoaudiologia"];
+const PAGINAS_COM_BARRA = [
+  "", "vacinas", "vacinacao", "planos-vacinais", "pacotes-de-vacinas", "campanhas", "pediatria", "fonoaudiologia",
+  // 02/12: landings do Google no modelo da fono (app/_lp), todas com barra fixa.
+  "terapia-ocupacional-infantil", "psicologia-infantil", "psicopedagogia", "neuropsicologia",
+  "psicologia-aba", "dermatologia", "nutricao-infantil", "fisioterapia-infantil",
+];
 
 function destino(caminho: string) {
   const slug = caminho.split("/").filter(Boolean)[0] ?? "";

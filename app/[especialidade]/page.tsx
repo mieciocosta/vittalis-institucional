@@ -10,7 +10,12 @@ import SpecialtyPageClient from "./SpecialtyPageClient";
 // /pediatria também (14/11, pedido da direção: página própria no modelo das
 // clínicas pediátricas que ranqueiam bem no Google, em app/pediatria).
 // /fonoaudiologia também (29/11, landing do Google das terapeutas, em app/fonoaudiologia).
-const COM_ROTA_PROPRIA = ["vacinacao", "pediatria", "fonoaudiologia"];
+// 02/12: mais 8 landings do Google no modelo da fono (app/_lp).
+const COM_ROTA_PROPRIA = [
+  "vacinacao", "pediatria", "fonoaudiologia",
+  "terapia-ocupacional-infantil", "psicologia-infantil", "psicopedagogia", "neuropsicologia",
+  "psicologia-aba", "dermatologia", "nutricao-infantil", "fisioterapia-infantil",
+];
 
 export function generateStaticParams() {
   return getAllSlugs()
