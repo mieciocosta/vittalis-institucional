@@ -143,7 +143,24 @@ export const PERGUNTAS: Pergunta[] = [
  *   { texto: "A equipe foi muito atenciosa com o meu filho.", autor: "Ana", detalhe: "mãe do Pedro" },
  */
 export type Depoimento = { texto: string; autor: string; detalhe?: string };
-export const DEPOIMENTOS: Depoimento[] = [];
+// Avaliações reais do Perfil da Empresa no Google (copiadas em 06/12, pedido do
+// master). Só o primeiro nome e a inicial; o texto é o da pessoa, sem edição.
+export const DEPOIMENTOS: Depoimento[] = [
+  { texto: "Atendimento excelente. Vacino minha filha desde o primeiro mês. Indico muito.", autor: "Elaine C.", detalhe: "avaliação no Google" },
+  { texto: "Muito pacientes e atendimento de qualidade, meu filho nem chorou na vacina.", autor: "Samila T.", detalhe: "avaliação no Google" },
+  { texto: "Equipe ótima, vem na residência, explicam tudo direitinho, usam técnicas pra amenizar as dores no local da aplicação da vacina. E realizam acompanhamento pós vacinal 😍", autor: "Paloma F.", detalhe: "avaliação no Google" },
+  { texto: "Muito bom poder contar com essa forma de atendimento em domicílio! As meninas foram muito atenciosas e cuidadosas!", autor: "Alexia M.", detalhe: "avaliação no Google" },
+  { texto: "Amei a equipe, profissionais excelentes. Obrigada mais uma vez por cuidarem com tanto amor de nossa bebê. Parabéns.", autor: "Jéssica A.", detalhe: "avaliação no Google" },
+  { texto: "Sempre muito bem atendida e recebida. As profissionais são muito atenciosas e atuam com empatia e cuidado. As vacinas são e serão sempre com essa equipe top. Agradeço demais ❤️😁", autor: "Lara F.", detalhe: "avaliação no Google" },
+];
+
+/** Foto real da recepção da clínica (capa do Perfil da Empresa, 06/12). */
+export const FOTO_CLINICA = {
+  arquivo: "recepcao-vittalis",
+  alt: "Recepção da Vittalis Saúde no Business Center Renascença, em São Luís",
+  largura: 990,
+  altura: 743,
+};
 
 /** Foto da seção "Onde estamos". Troque por uma foto real da clínica quando tiver. */
 export const FOTO = {

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 import { ENDERECO, HORARIOS, SITE_URL } from "@/lib/config/contato";
 import { RESSALVA } from "@/lib/content/campanhas";
-import { BAIRROS_ATENDIDOS, DEPOIMENTOS, FOTO, GRUPOS_VACINAS, INTERESSES, NOTA_VACINAS, PASSOS, PERGUNTAS, PERGUNTAS_SEO, PRODUTOS, VARIANTES, type SlugVariante } from "@/lib/content/vacinacao";
+import { BAIRROS_ATENDIDOS, DEPOIMENTOS, FOTO, FOTO_CLINICA, GRUPOS_VACINAS, INTERESSES, NOTA_VACINAS, PASSOS, PERGUNTAS, PERGUNTAS_SEO, PRODUTOS, VARIANTES, type SlugVariante } from "@/lib/content/vacinacao";
 
 // Perguntas da página: as de busca local (SEO, 06/12) primeiro, depois as gerais.
 const TODAS_PERGUNTAS = [...PERGUNTAS_SEO, ...PERGUNTAS];
@@ -277,10 +277,10 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
             </div>
             <div className={v.onde}>
               <Image
-                src={`/images/campanhas/${FOTO.arquivo}.webp`}
-                alt={FOTO.alt}
-                width={FOTO.largura}
-                height={FOTO.altura}
+                src={`/images/campanhas/${FOTO_CLINICA.arquivo}.webp`}
+                alt={FOTO_CLINICA.alt}
+                width={FOTO_CLINICA.largura}
+                height={FOTO_CLINICA.altura}
                 sizes="(min-width: 1024px) 560px, 100vw"
                 className={v.foto}
                 loading="lazy"
@@ -321,7 +321,10 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
             </div>
 
             {DEPOIMENTOS.length > 0 && (
-              <ul className={v.depoimentos} aria-label="Depoimentos de famílias">
+              <h3 className={v.grupoTitulo}><span className={v.notaEstrelas} aria-hidden>★★★★★</span> O que as famílias dizem no Google</h3>
+            )}
+            {DEPOIMENTOS.length > 0 && (
+              <ul className={v.depoimentos} aria-label="Avaliações de famílias no Google">
                 {DEPOIMENTOS.map((d) => (
                   <li key={d.autor + d.texto} className={v.depoimento}>
                     <blockquote>

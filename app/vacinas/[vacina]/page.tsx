@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BRAND } from "@/lib/brand";
 import { ENDERECO, HORARIOS, SITE_URL } from "@/lib/config/contato";
-import { BAIRROS_ATENDIDOS, FOTO, NOTA_VACINAS } from "@/lib/content/vacinacao";
+import { BAIRROS_ATENDIDOS, DEPOIMENTOS, FOTO, NOTA_VACINAS } from "@/lib/content/vacinacao";
 import { PAGINAS_VACINAS, paginaVacina } from "@/lib/content/vacinasPaginas";
 import { LinkRastreado } from "../../campanhas/_componentes/Rastreio";
 import { Perguntas } from "../../campanhas/_componentes/Perguntas";
@@ -202,6 +202,19 @@ export default async function PaginaDaVacina({ params }: { params: Promise<{ vac
                 {BAIRROS_ATENDIDOS.map((b) => <li key={b}>{b}</li>)}
               </ul>
             </div>
+
+            {/* Avaliações reais do Google (06/12) */}
+            <h3 className={v.grupoTitulo} style={{ marginTop: 32 }}><span className={v.notaEstrelas} aria-hidden>★★★★★</span> O que as famílias dizem no Google</h3>
+            <ul className={v.depoimentos} aria-label="Avaliações de famílias no Google">
+              {(ADULTO.has(p.slug) ? DEPOIMENTOS.slice(2, 5) : DEPOIMENTOS.slice(0, 3)).map((d) => (
+                <li key={d.autor} className={v.depoimento}>
+                  <blockquote>
+                    <p>{d.texto}</p>
+                    <footer>{d.autor}{d.detalhe ? `, ${d.detalhe}` : ""}</footer>
+                  </blockquote>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
