@@ -16,6 +16,7 @@ import { fonteTitulo } from "../campanhas/_componentes/fonteTitulo";
 import { FormularioVacina } from "./FormularioVacina";
 import { LinkWhatsOrigem } from "./LinkWhatsOrigem";
 import { PAGINAS_VACINAS } from "@/lib/content/vacinasPaginas";
+import { NotaGoogle, VideosFamilias, VIDEOS } from "./ProvaSocial";
 import s from "../campanhas/_componentes/campanha.module.css";
 import v from "./vacinas.module.css";
 
@@ -155,6 +156,7 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
                 <Ico nome="whats" tamanho={24} /> Falar no WhatsApp
               </LinkWhatsOrigem>
               <p className={v.dicaHero}>Resposta da equipe no horário de atendimento.</p>
+              <NotaGoogle />
             </div>
 
             <div className={s.heroLado}>
@@ -200,6 +202,14 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
             <p className={s.ressalva}><Ico nome="info" tamanho={20} /> {RESSALVA}</p>
           </div>
         </section>
+
+        {/* 2a. Prova social em vídeo (06/12): os mesmos depoimentos dos anúncios */}
+        <VideosFamilias
+          videos={[VIDEOS.familia, VIDEOS.zoster, VIDEOS.plano, VIDEOS.casa]}
+          titulo="Famílias de São Luís que vacinam na Vittalis"
+          intro="Gente de verdade, na nossa clínica e em casa, com a nossa equipe."
+          classes={{ secao: s.secao, container: s.container, cabeca: s.secaoCabeca, etiqueta: s.etiqueta, titulo: s.secaoTitulo, intro: s.secaoIntro }}
+        />
 
         {/* 2b. Vacinas que aplicamos (SEO local, 06/12): uma seção por vacina,
             pelo nome genérico, como as clínicas do topo do Google. */}

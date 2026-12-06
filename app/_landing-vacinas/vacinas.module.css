@@ -123,3 +123,21 @@
 .paragrafo { max-width: 760px; margin: 0 auto 1rem; font-size: 1.05rem; line-height: 1.65; }
 .listaBairros a { color: inherit; text-decoration: none; }
 .vacinaLink { color: #0b8f96; font-weight: 600; font-size: .9rem; text-decoration: underline; }
+
+/* Prova social (06/12): nota do Google no topo e vídeos reais das famílias. */
+.notaGoogle {
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  margin-top: 14px; font-size: 14px; color: inherit; text-decoration: none;
+}
+.notaGoogle:hover strong { text-decoration: underline; }
+.notaEstrelas { color: #f5b301; letter-spacing: 1px; font-size: 17px; }
+.videosGrade {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 250px));
+  justify-content: center; gap: 24px; margin-top: 8px;
+}
+@media (max-width: 560px) {
+  .videosGrade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+@media (min-width: 900px) {
+  .notaGoogle { justify-content: flex-start; }
+}

@@ -12,6 +12,10 @@ import { RodapeLegal } from "../../campanhas/_componentes/RodapeLegal";
 import { Ico } from "../../campanhas/_componentes/Icones";
 import { fonteTitulo } from "../../campanhas/_componentes/fonteTitulo";
 import { LinkWhatsOrigem } from "../../_landing-vacinas/LinkWhatsOrigem";
+import { NotaGoogle, VideosFamilias, VIDEOS } from "../../_landing-vacinas/ProvaSocial";
+
+/** Páginas de vacina de adulto: mostram o depoimento de adulto. */
+const ADULTO = new Set(["herpes-zoster-em-sao-luis", "hpv-em-sao-luis", "dengue-em-sao-luis", "gripe-em-sao-luis", "vsr-em-sao-luis"]);
 import s from "../../campanhas/_componentes/campanha.module.css";
 import v from "../../_landing-vacinas/vacinas.module.css";
 
@@ -126,6 +130,7 @@ export default async function PaginaDaVacina({ params }: { params: Promise<{ vac
             <LinkWhatsOrigem {...geral} className={`${s.botao} ${s.botaoPrimario} ${v.botaoGrande}`}>
               <Ico nome="whats" tamanho={24} /> Falar sobre a {p.nome.replace("Vacina ", "vacina ")} no WhatsApp
             </LinkWhatsOrigem>
+            <NotaGoogle />
           </div>
         </section>
 
@@ -160,6 +165,14 @@ export default async function PaginaDaVacina({ params }: { params: Promise<{ vac
             </div>
           </div>
         </section>
+
+        {/* Prova social em vídeo (06/12): adulto vê o depoimento de adulto, bebê vê o da família */}
+        <VideosFamilias
+          videos={ADULTO.has(p.slug) ? [VIDEOS.zoster, VIDEOS.casa] : [VIDEOS.familia, VIDEOS.casa]}
+          titulo="Quem já vacinou na Vittalis"
+          intro="Na clínica no Jardim Renascença ou em casa, com a nossa equipe."
+          classes={{ secao: s.secao, container: s.container, cabeca: s.secaoCabeca, etiqueta: s.etiqueta, titulo: s.secaoTitulo, intro: s.secaoIntro }}
+        />
 
         <section className={s.secao} aria-labelledby="onde">
           <div className={s.container}>
