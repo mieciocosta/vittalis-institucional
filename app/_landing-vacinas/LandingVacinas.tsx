@@ -15,6 +15,7 @@ import { Ico } from "../campanhas/_componentes/Icones";
 import { fonteTitulo } from "../campanhas/_componentes/fonteTitulo";
 import { FormularioVacina } from "./FormularioVacina";
 import { LinkWhatsOrigem } from "./LinkWhatsOrigem";
+import { PAGINAS_VACINAS } from "@/lib/content/vacinasPaginas";
 import s from "../campanhas/_componentes/campanha.module.css";
 import v from "./vacinas.module.css";
 
@@ -218,6 +219,7 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
                       <h4 className={v.vacinaNome}>{x.nome}</h4>
                       <p className={v.vacinaPara}>{x.para}</p>
                       <p className={s.cardTexto}>{x.texto}</p>
+                      {x.pagina && <Link href={`/vacinas/${x.pagina}`} className={v.vacinaLink}>Saiba mais sobre a {x.nome.replace("Vacina ", "vacina ")} em São Luís</Link>}
                     </li>
                   ))}
                 </ul>
