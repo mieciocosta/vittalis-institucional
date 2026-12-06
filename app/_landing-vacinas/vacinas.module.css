@@ -103,3 +103,15 @@
   .produtos { grid-template-columns: repeat(3, 1fr); }
   .onde { grid-template-columns: 1.1fr 1fr; gap: 48px; }
 }
+
+/* Vacinas que aplicamos e bairros (SEO local, 06/12) */
+.grupoVacinas { margin-top: 2rem; }
+.grupoTitulo { display: flex; align-items: center; gap: .5rem; font-size: 1.2rem; font-weight: 700; margin: 0 0 1rem; color: var(--azul, #12384a); }
+.listaVacinas { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.vacina { background: #fff; border: 1px solid rgba(0, 0, 0, .08); border-radius: 14px; padding: 1rem 1.1rem; }
+.vacinaNome { font-size: 1.02rem; font-weight: 700; margin: 0 0 .2rem; }
+.vacinaPara { font-size: .85rem; font-weight: 600; color: #0b8f96; margin: 0 0 .4rem; }
+.centro { display: flex; justify-content: center; margin-top: 1.5rem; }
+.bairros { margin-top: 2rem; }
+.listaBairros { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.listaBairros li { background: #eef8f8; color: #0b5f66; border-radius: 999px; padding: .35rem .8rem; font-size: .9rem; }

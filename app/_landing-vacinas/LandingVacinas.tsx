@@ -4,7 +4,10 @@ import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 import { ENDERECO, HORARIOS, SITE_URL } from "@/lib/config/contato";
 import { RESSALVA } from "@/lib/content/campanhas";
-import { DEPOIMENTOS, FOTO, INTERESSES, PASSOS, PERGUNTAS, PRODUTOS, VARIANTES, type SlugVariante } from "@/lib/content/vacinacao";
+import { BAIRROS_ATENDIDOS, DEPOIMENTOS, FOTO, GRUPOS_VACINAS, INTERESSES, NOTA_VACINAS, PASSOS, PERGUNTAS, PERGUNTAS_SEO, PRODUTOS, VARIANTES, type SlugVariante } from "@/lib/content/vacinacao";
+
+// Perguntas da página: as de busca local (SEO, 06/12) primeiro, depois as gerais.
+const TODAS_PERGUNTAS = [...PERGUNTAS_SEO, ...PERGUNTAS];
 import { LinkRastreado } from "../campanhas/_componentes/Rastreio";
 import { Perguntas } from "../campanhas/_componentes/Perguntas";
 import { RodapeLegal } from "../campanhas/_componentes/RodapeLegal";
@@ -90,13 +93,20 @@ function dadosEstruturados(slug: SlugVariante) {
         { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
         { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "12:00" },
       ],
-      areaServed: { "@type": "City", name: "São Luís" },
+      areaServed: [
+        { "@type": "City", name: "São Luís" },
+        { "@type": "City", name: "São José de Ribamar" },
+        { "@type": "City", name: "Paço do Lumiar" },
+        { "@type": "City", name: "Raposa" },
+      ],
+      medicalSpecialty: "Vacinação",
+      availableService: GRUPOS_VACINAS.flatMap((g) => g.vacinas.map((x) => ({ "@type": "MedicalProcedure", name: x.nome, description: x.texto }))),
       sameAs: [BRAND.instagram],
     },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: PERGUNTAS.map((q) => ({ "@type": "Question", name: q.pergunta, acceptedAnswer: { "@type": "Answer", text: q.resposta } })),
+      mainEntity: TODAS_PERGUNTAS.map((q) => ({ "@type": "Question", name: q.pergunta, acceptedAnswer: { "@type": "Answer", text: q.resposta } })),
     },
   ];
 }
@@ -190,6 +200,38 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
           </div>
         </section>
 
+        {/* 2b. Vacinas que aplicamos (SEO local, 06/12): uma seção por vacina,
+            pelo nome genérico, como as clínicas do topo do Google. */}
+        <section className={`${s.secao} ${s.secaoClara}`} aria-labelledby="vacinas-aplicadas">
+          <div className={s.container}>
+            <div className={s.secaoCabeca}>
+              <p className={s.etiqueta}>Vacinas</p>
+              <h2 id="vacinas-aplicadas" className={s.secaoTitulo}>Vacinas que aplicamos em São Luís</h2>
+              <p className={s.secaoIntro}>Do bebê ao adulto 50+, na clínica no Jardim Renascença ou em domicílio.</p>
+            </div>
+            {GRUPOS_VACINAS.map((g) => (
+              <div key={g.titulo} className={v.grupoVacinas}>
+                <h3 className={v.grupoTitulo}><Ico nome={g.icone} tamanho={22} /> {g.titulo}</h3>
+                <ul className={v.listaVacinas}>
+                  {g.vacinas.map((x) => (
+                    <li key={x.nome} className={v.vacina}>
+                      <h4 className={v.vacinaNome}>{x.nome}</h4>
+                      <p className={v.vacinaPara}>{x.para}</p>
+                      <p className={s.cardTexto}>{x.texto}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <p className={s.ressalva}><Ico nome="info" tamanho={20} /> {NOTA_VACINAS}</p>
+            <div className={v.centro}>
+              <LinkWhatsOrigem {...geral} className={`${s.botao} ${s.botaoPrimario}`}>
+                <Ico nome="whats" tamanho={22} /> Saber quais vacinas estão em atraso
+              </LinkWhatsOrigem>
+            </div>
+          </div>
+        </section>
+
         {/* 3. Como funciona */}
         <section className={`${s.secao} ${s.secaoClara}`} aria-labelledby="como-funciona">
           <div className={s.container}>
@@ -259,6 +301,13 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
               </div>
             </div>
 
+            <div className={v.bairros}>
+              <h3 className={v.grupoTitulo}><Ico nome="local" tamanho={22} /> Vacinação em domicílio nos bairros de São Luís e região</h3>
+              <ul className={v.listaBairros}>
+                {BAIRROS_ATENDIDOS.map((b) => <li key={b}>{b}</li>)}
+              </ul>
+            </div>
+
             {DEPOIMENTOS.length > 0 && (
               <ul className={v.depoimentos} aria-label="Depoimentos de famílias">
                 {DEPOIMENTOS.map((d) => (
@@ -281,7 +330,7 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
               <p className={s.etiqueta}>Dúvidas</p>
               <h2 id="perguntas" className={s.secaoTitulo}>Perguntas frequentes</h2>
             </div>
-            <Perguntas itens={PERGUNTAS} />
+            <Perguntas itens={TODAS_PERGUNTAS} />
           </div>
         </section>
 

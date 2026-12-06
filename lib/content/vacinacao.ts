@@ -181,13 +181,13 @@ export const VARIANTES: Record<SlugVariante, Variante> = {
     slug: "vacinacao",
     nome: "Vacinação",
     selo: "Vacinação particular",
-    titulo: "Vacinação particular em São Luís, na clínica ou em casa",
+    titulo: "Clínica de vacinação em São Luís, na clínica ou em casa",
     destaque: "na clínica ou em casa",
-    subtitulo: "A equipe organiza o calendário de cada fase e aplica as vacinas onde for melhor para a sua família.",
+    subtitulo: "Vacinas para bebês, crianças, adolescentes, gestantes e adultos. A equipe organiza o calendário de cada fase e aplica onde for melhor para a sua família.",
     pontos: PONTOS,
     meta: {
-      titulo: "Vacinação particular em São Luís, na clínica ou em casa | Vittalis Saúde",
-      descricao: "Plano vacinal do bebê, pacotes mensais e vacinação em domicílio em São Luís. Fale com a equipe da Vittalis pelo WhatsApp.",
+      titulo: "Clínica de Vacinação em São Luís - MA | Bebês, Crianças e Adultos | Vittalis Saúde",
+      descricao: "Clínica de vacinação particular em São Luís: vacinas para bebês, crianças, gestantes e adultos, plano vacinal do bebê e vacinação em domicílio. Fale pelo WhatsApp.",
     },
     ordem: ["plano-bebe", "idade-certa", "pacote-mensal", "gestante", "adulto-50", "domicilio"],
     interessePadrao: "",
@@ -228,3 +228,113 @@ export const VARIANTES: Record<SlugVariante, Variante> = {
 };
 
 export const SLUGS_VARIANTES = Object.keys(VARIANTES) as SlugVariante[];
+
+// ═══════════════════════════════════════════════════════════════
+// SEO local (pedido do master, 06/12: "quero a clínica na liderança do
+// Google" ao pesquisar "clínica de vacinação"). Lista das vacinas pelo NOME
+// GENÉRICO (nunca nome comercial) e dos bairros atendidos, para a página
+// responder as buscas que as famílias fazem em São Luís.
+// ═══════════════════════════════════════════════════════════════
+
+export type VacinaInfo = { nome: string; para: string; texto: string };
+export type GrupoVacinas = { titulo: string; icone: Icone; vacinas: VacinaInfo[] };
+
+// Referência (06/12): as clínicas que aparecem no topo do Google para
+// "clínica de vacinação São Luís" têm uma seção por vacina, com o nome
+// genérico e para quem é indicada. Aqui é igual, sem nome comercial.
+export const GRUPOS_VACINAS: GrupoVacinas[] = [
+  {
+    titulo: "Vacinas para bebês e crianças",
+    icone: "bebe",
+    vacinas: [
+      { nome: "Vacina BCG", para: "Ao nascer", texto: "Ajuda a proteger contra as formas graves da tuberculose. Costuma ser aplicada logo nos primeiros dias de vida." },
+      { nome: "Vacina contra Hepatite B", para: "Ao nascer e reforços", texto: "Primeira dose ao nascer e as seguintes no calendário do primeiro ano, conforme a caderneta." },
+      { nome: "Vacina Hexavalente acelular", para: "2, 4 e 6 meses", texto: "Reúne seis proteções em uma só aplicação: difteria, tétano, coqueluche, poliomielite, hepatite B e Haemophilus influenzae tipo b. Menos picadas para o bebê." },
+      { nome: "Vacina Pentavalente acelular", para: "Reforços da infância", texto: "Cinco proteções em uma aplicação, usada nos reforços do calendário infantil conforme a indicação." },
+      { nome: "Vacina contra Rotavírus", para: "2 e 4 meses", texto: "Vacina oral que ajuda a proteger o bebê contra a diarreia grave causada pelo rotavírus. Tem prazo certo para ser aplicada." },
+      { nome: "Vacina Pneumocócica conjugada", para: "A partir de 2 meses", texto: "Ajuda a proteger contra pneumonia, meningite e otite causadas pelo pneumococo. Na clínica particular há versões com mais sorotipos." },
+      { nome: "Vacina Meningocócica B", para: "A partir de 3 meses", texto: "Ajuda a proteger contra a meningite do tipo B, uma das mais frequentes no Brasil." },
+      { nome: "Vacina Meningocócica ACWY", para: "A partir de 3 meses", texto: "Ajuda a proteger contra a meningite dos tipos A, C, W e Y, com reforços na infância e na adolescência." },
+      { nome: "Anticorpo contra o VSR", para: "Bebês na temporada do vírus", texto: "Proteção contra o vírus sincicial respiratório, principal causa de bronquiolite em bebês. A indicação segue a avaliação do pediatra." },
+      { nome: "Vacina contra Gripe (Influenza)", para: "A partir de 6 meses", texto: "Aplicada todo ano. Na primeira vez, crianças pequenas recebem duas doses com intervalo de um mês." },
+      { nome: "Vacina contra Febre Amarela", para: "A partir de 9 meses", texto: "Indicada no calendário e para quem vai viajar para áreas com recomendação." },
+      { nome: "Vacina Tríplice Viral e Tetra Viral", para: "A partir de 12 meses", texto: "Ajudam a proteger contra sarampo, caxumba e rubéola. A tetra viral inclui também a catapora." },
+      { nome: "Vacina contra Varicela (catapora)", para: "A partir de 12 meses", texto: "Duas doses na infância ajudam a proteger contra a catapora e suas complicações." },
+      { nome: "Vacina contra Hepatite A", para: "A partir de 12 meses", texto: "Duas doses ajudam a proteger contra a hepatite A, transmitida por água e alimentos." },
+    ],
+  },
+  {
+    titulo: "Vacinas para adolescentes",
+    icone: "calendario",
+    vacinas: [
+      { nome: "Vacina HPV", para: "A partir de 9 anos", texto: "Ajuda a proteger contra o papilomavírus humano, ligado a verrugas genitais e a alguns tipos de câncer. Indicada para meninas e meninos." },
+      { nome: "Vacina contra Dengue", para: "Conforme a faixa de idade indicada", texto: "Duas doses com intervalo de três meses. A equipe orienta sobre a idade e as condições de indicação." },
+      { nome: "Vacina dTpa (tríplice bacteriana)", para: "Reforço", texto: "Reforço contra difteria, tétano e coqueluche, recomendado a cada dez anos." },
+    ],
+  },
+  {
+    titulo: "Vacinas para gestantes",
+    icone: "coracao",
+    vacinas: [
+      { nome: "Vacina dTpa na gestação", para: "A partir da 20ª semana", texto: "Os anticorpos passam para o bebê e ajudam a protegê-lo da coqueluche nos primeiros meses de vida." },
+      { nome: "Vacina contra Gripe na gestação", para: "Em qualquer fase da gestação", texto: "Recomendada para a gestante em qualquer trimestre." },
+      { nome: "Vacina contra o VSR na gestação", para: "Conforme a idade gestacional indicada", texto: "Ajuda a proteger o bebê contra a bronquiolite nos primeiros meses. Aplicação conforme orientação do obstetra." },
+    ],
+  },
+  {
+    titulo: "Vacinas para adultos e 50+",
+    icone: "escudo",
+    vacinas: [
+      { nome: "Vacina contra Herpes-zóster", para: "A partir de 50 anos", texto: "Duas doses ajudam a proteger contra o cobreiro e a dor que pode ficar depois dele." },
+      { nome: "Vacina Pneumocócica para adultos", para: "A partir de 50 anos", texto: "Ajuda a proteger contra a pneumonia causada pelo pneumococo." },
+      { nome: "Vacina contra o VSR para adultos", para: "A partir de 60 anos", texto: "Ajuda a proteger contra as infecções respiratórias graves causadas pelo vírus sincicial respiratório." },
+      { nome: "Vacina contra Hepatite A e B", para: "Adultos", texto: "Esquema combinado para quem não tem as duas proteções na carteira." },
+      { nome: "Vacinas para viagem", para: "Antes de viajar", texto: "Febre amarela e outras recomendadas para o destino, com orientação da equipe." },
+    ],
+  },
+];
+
+export const NOTA_VACINAS =
+  "A indicação de cada vacina depende da idade, da caderneta e da orientação médica. Chame a equipe no WhatsApp para saber quais doses estão em atraso e quais são as próximas.";
+
+export const BAIRROS_ATENDIDOS = [
+  "Renascença",
+  "Calhau",
+  "Ponta d'Areia",
+  "Ponta do Farol",
+  "São Francisco",
+  "Cohama",
+  "Vinhais",
+  "Turu",
+  "Olho d'Água",
+  "Cohafuma",
+  "Cohab",
+  "Cohatrac",
+  "Angelim",
+  "Bequimão",
+  "Jaracaty",
+  "Centro",
+  "Araçagy",
+  "São José de Ribamar",
+  "Paço do Lumiar",
+  "Raposa",
+];
+
+export const PERGUNTAS_SEO: Pergunta[] = [
+  {
+    pergunta: "Onde fica a clínica de vacinação da Vittalis em São Luís?",
+    resposta: "No Business Center Renascença, Av. Coronel Colares Moreira, nº 3, salas 36/37, Jardim Renascença. Também vacinamos em domicílio em São Luís, São José de Ribamar, Paço do Lumiar e Raposa.",
+  },
+  {
+    pergunta: "Quais vacinas o bebê toma nos primeiros meses?",
+    resposta: "O calendário do bebê começa ao nascer e segue aos 2, 3, 4, 5, 6, 7, 9, 12, 15 e 18 meses. A equipe confere a caderneta e organiza cada dose na idade indicada, conforme a orientação do pediatra.",
+  },
+  {
+    pergunta: "Vocês aplicam vacinas que não estão no posto de saúde?",
+    resposta: "Sim. Na clínica particular estão disponíveis vacinas que ampliam a proteção, como a meningocócica B, a pneumocócica de maior cobertura, a hexavalente acelular, a herpes-zóster e a dengue, de acordo com a indicação para cada idade.",
+  },
+  {
+    pergunta: "Atendem adultos e idosos?",
+    resposta: "Sim. Organizamos as vacinas do adulto e do 50+, como gripe, pneumocócica, herpes-zóster e VSR, a partir da carteira de vacinação.",
+  },
+];
