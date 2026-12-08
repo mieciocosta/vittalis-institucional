@@ -84,7 +84,9 @@ export function VacinasFamilia() {
           <Link href="/" aria-label="Vittalis Saúde, página inicial">
             <Image src="/images/otim/logo-vertical.webp" alt="Vittalis Saúde" width={900} height={273} className={s.logo} unoptimized priority />
           </Link>
-          <Whats mensagem={MENSAGEM_GERAL} nome="topo" className={s.topoBotao}>Falar no WhatsApp</Whats>
+          {/* Botões em cima (08/12, pedido do master: "senti falta de botões em cima") */}
+          <Link href="/planos-vacinais" className={s.topoLink}>Planos do bebê</Link>
+          <Whats mensagem={MENSAGEM_GERAL} nome="topo" className={s.topoBotao}>Agendar vacina</Whats>
         </div>
       </header>
 
@@ -96,21 +98,18 @@ export function VacinasFamilia() {
             <div className={s.capaVeu} />
           </div>
           <div className={s.capaConteudo}>
-            <span className={s.capaSelo}>💉 Vacinação Particular</span>
+            <span className={s.capaSelo}>⭐ 4,9 no Google · 💉 Vacinação particular em São Luís</span>
             <h1 id="titulo-capa" className={s.capaTitulo}>
-              Vacinas para <em>toda a família</em>, em cada fase da vida
+              Vacinas para <em>toda a família</em>
             </h1>
+            <p className={s.capaLinha}>Na clínica ou na sua casa, com <strong>2 vacinadoras</strong> e menos dor.</p>
             <p className={s.capaTexto}>
-              Da gestação aos avós: a equipe da Vittalis organiza o calendário de cada um e vacina na clínica ou na sua casa.
+              Da gestação aos avós: organizamos o calendário de cada um e avisamos cada dose.
             </p>
             <div className={s.capaAcoes}>
-              <Whats mensagem={MENSAGEM_GERAL} nome="capa">Quero montar um plano vacinal</Whats>
+              <Whats mensagem={MENSAGEM_GERAL} nome="capa">Agendar pelo WhatsApp</Whats>
+              <a href="#fases" className={s.capaBotaoClaro}>Ver vacinas por idade ↓</a>
             </div>
-            <ul className={s.capaSelos}>
-              <li>🏠 Vacinação em casa</li>
-              <li>📋 Caderneta organizada</li>
-              <li>💳 Pagamento parcelado</li>
-            </ul>
           </div>
           <div className={s.capaVideo}>
             <video src="/videos/vacinacao-loop.mp4" poster="/videos/vacinacao-loop.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Momentos de vacinação na clínica Vittalis" />
@@ -119,7 +118,7 @@ export function VacinasFamilia() {
         </section>
 
         {/* NAVEGAÇÃO POR FASE */}
-        <nav className={s.fasesNav} aria-label="Escolha a fase da vida">
+        <nav id="fases" className={s.fasesNav} aria-label="Escolha a fase da vida">
           <h2 className={s.secaoTitulo}>Vacinas para toda a família</h2>
           <p className={s.secaoSub}>Toque em quem você quer proteger e veja as vacinas de cada faixa etária.</p>
           <div className={s.fasesGrade}>

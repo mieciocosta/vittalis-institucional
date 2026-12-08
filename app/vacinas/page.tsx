@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { SITE_URL } from "@/lib/config/contato";
 import { VacinasFamilia } from "./VacinasFamilia";
 
@@ -33,6 +34,13 @@ export const metadata: Metadata = {
   },
 };
 
+// Título da capa em Plus Jakarta Sans, a mesma letra da Pediatria (08/12, pedido do master: "a primeira parte tem que causar impacto")
+const fonteCapa = localFont({
+  src: [{ path: "../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2", weight: "800", style: "normal" }],
+  variable: "--fonte-capa",
+  display: "swap",
+});
+
 export default function Pagina() {
-  return <VacinasFamilia />;
+  return <div className={fonteCapa.variable}><VacinasFamilia /></div>;
 }

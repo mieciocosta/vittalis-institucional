@@ -571,3 +571,78 @@
 @media (max-width: 960px) { .procuradasGrade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .procuradasGrade { grid-template-columns: 1fr; } }
 @media (min-width: 961px) { .procuradasGrade { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ═══ Capa v3 (08/12, pedido do master: "senti falta de botões em cima",
+   "não gostei do layout do texto", "a primeira parte tem que causar
+   impacto"). Foto da família em tela cheia com véu turquesa-escuro, título
+   grande em Plus Jakarta Sans, dois botões e as fases da vida como botões.
+   Fica por último pra valer sobre as versões anteriores. ═══ */
+.topoMenu { display: none; gap: 22px; margin-left: auto; margin-right: 8px; }
+.topoMenu a { color: var(--pt); font-weight: 700; font-size: 14.5px; text-decoration: none; white-space: nowrap; }
+.topoMenu a:hover { color: var(--tq); }
+@media (min-width: 1100px) { .topoMenu { display: flex; } }
+
+.capa {
+  position: relative; display: flex; align-items: center; min-height: min(86vh, 720px);
+  padding: 72px max(20px, calc((100vw - 1180px) / 2)); color: #fff; overflow: hidden;
+  background: #0a3a45; grid-template-columns: none; gap: 0;
+}
+.capaFoto { position: absolute; inset: 0; height: auto; width: auto; aspect-ratio: auto; border-radius: 0; overflow: hidden; }
+.capaFundo { object-fit: cover; object-position: 70% 30%; }
+.capaVeu {
+  display: block; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(6, 46, 56, 0.95) 0%, rgba(6, 46, 56, 0.82) 38%, rgba(6, 46, 56, 0.25) 70%, rgba(6, 46, 56, 0.05) 100%);
+}
+.capaConteudo { position: relative; z-index: 1; max-width: 640px; padding: 0; grid-column: auto; grid-row: auto; }
+.capaSelo { color: #fff; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.35); font-size: 13.5px; margin-right: 0; }
+.capaTitulo {
+  font-family: var(--fonte-capa), var(--font-body), sans-serif; font-weight: 800; color: #fff;
+  font-size: clamp(42px, 6.2vw, 78px); line-height: 1; letter-spacing: -0.03em; margin: 22px 0 16px;
+}
+.capaTitulo em { font-style: normal; font-weight: 800; color: #6fe6ec; display: block; }
+.capaLinha { font-size: clamp(19px, 2vw, 23px); font-weight: 600; color: #fff; margin: 0 0 10px; line-height: 1.35; }
+.capaLinha strong { color: #6fe6ec; }
+.capaTexto { color: rgba(255, 255, 255, 0.85); font-size: 17px; margin: 0 0 28px; }
+.capaAcoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.capaAcoes .botaoWhats { border-radius: 999px; padding: 16px 28px; font-size: 17px; }
+.capaBotaoClaro {
+  display: inline-flex; align-items: center; justify-content: center; padding: 16px 26px; border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.85); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none;
+}
+.capaBotaoClaro:hover { background: #fff; color: var(--pt); }
+.capaQuem { margin: 30px 0 10px; font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #6fe6ec; }
+.capaFases { display: flex; flex-wrap: wrap; gap: 8px; }
+.capaFases a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95); color: var(--pt); font-weight: 700; font-size: 14px; text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); transition: transform 0.15s;
+}
+.capaFases a:hover { transform: translateY(-2px); }
+.capaSelos { display: none; }
+.capaVideo {
+  position: absolute; right: max(20px, calc((100vw - 1180px) / 2)); bottom: 40px; top: auto; z-index: 1;
+  width: 150px; margin: 0; border-width: 4px; border-radius: 22px; display: block;
+}
+@media (max-width: 1000px) { .capaVideo { display: none; } }
+@media (max-width: 760px) {
+  .capa { min-height: 0; padding: 300px 16px 34px; align-items: flex-end; color: #fff; background: #0a3a45; flex-direction: row; }
+  .capaFoto { position: absolute; inset: 0 0 auto 0; height: 420px; border-radius: 0; }
+  .capaFundo { object-position: 62% 25%; }
+  .capaVeu { background: linear-gradient(180deg, rgba(6, 46, 56, 0) 30%, rgba(6, 46, 56, 0.85) 62%, #0a3a45 100%); }
+  .capaConteudo { padding: 0; }
+  .capaSelo { font-size: 12px; color: #fff; background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); margin-right: 0; }
+  .capaTitulo { color: #fff; font-size: 44px; margin: 14px 0 12px; }
+  .capaTitulo em { color: #6fe6ec; }
+  .capaTexto { color: rgba(255, 255, 255, 0.85); font-size: 15.5px; margin-bottom: 22px; }
+  .capaAcoes > * { flex: 1 1 100%; }
+  .capaFases a { font-size: 13px; padding: 8px 12px; }
+}
+/* Barra das fases sempre à vista, logo abaixo do topo (08/12) */
+.topoLink { margin-left: auto; margin-right: 10px; color: var(--pt); font-weight: 700; font-size: 14.5px; text-decoration: none; white-space: nowrap; }
+.topoLink:hover { color: var(--tq); }
+.capa { padding-top: 130px; }
+@media (max-width: 760px) {
+  .topoLink { display: none; }
+  .capa { padding-top: 300px; }
+  .capaFoto { top: 0; }
+}

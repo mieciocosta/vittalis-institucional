@@ -54,7 +54,8 @@ export function Flutuantes({ fases, mensagem, slug, nomeCampanha }: { fases: Ata
 
   return (
     <>
-      <nav className={`${s.chips} ${visivel ? s.chipsVisivel : ""}`} aria-label="Ir para a fase da vida">
+      {/* 08/12, pedido do master: "esse menu tem que estar logo na primeira parte de cima": a barra das fases fica à vista desde o início */}
+      <nav className={`${s.chips} ${s.chipsVisivel}`} aria-label="Ir para a fase da vida">
         <div className={s.chipsTrilho}>
           {fases.map((f) => (
             <a key={f.id} href={`#${f.id}`} data-chip={f.id} className={`${s.chip} ${ativa === f.id ? s.chipAtivo : ""}`}>
