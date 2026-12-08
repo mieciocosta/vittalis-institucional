@@ -780,8 +780,30 @@ function CelularFlutuante() {
   const [i, setI] = useState(0);
   const [som, setSom] = useState(false);
   const [min, setMin] = useState(false);
+  // 08/12, "ao dar o zoom e rolar a página o celular com vídeo se enrosca com as frases laterais": quando a
+  // sobra ao lado do conteúdo (1240 px) não cabe o celular, ele vira a pílula "Vídeos"; tocar abre mesmo assim.
+  const [apertado, setApertado] = useState(false);
+  const [largura, setLargura] = useState<number | null>(null);
+  const [abriuMesmo, setAbriuMesmo] = useState(false);
   const ref = useRef<HTMLVideoElement>(null);
   const manual = useRef(0);
+
+  useEffect(() => {
+    const medir = () => {
+      const vw = window.innerWidth;
+      if (vw <= 900) { setApertado(false); setLargura(null); return; }
+      // Cabe na sobra ao lado do conteúdo (container de 1080 px), com folga de 28 px.
+      const sobra = (vw - 1080) / 2 - 28;
+      const ideal = Math.min(210, Math.max(110, (window.innerHeight - 84 - 250) * 0.47));
+      const l = Math.min(ideal, sobra);
+      setApertado(l < 100);
+      setLargura(l >= 100 ? Math.round(l) : null);
+    };
+    medir();
+    window.addEventListener("resize", medir);
+    return () => window.removeEventListener("resize", medir);
+  }, []);
+  const fechado = min || (apertado && !abriuMesmo);
 
   // Troca o vídeo pelo capítulo que está no meio da tela.
   useEffect(() => {
@@ -803,24 +825,24 @@ function CelularFlutuante() {
 
   useEffect(() => {
     const v = ref.current;
-    if (!v || min) return;
+    if (!v || fechado) return;
     v.muted = !som;
     v.play().catch(() => {});
-  }, [i, som, min]);
+  }, [i, som, fechado]);
 
   const v = VIDEOS_CELULAR[i];
   const proximo = () => { manual.current = Date.now(); setI((x) => (x + 1) % VIDEOS_CELULAR.length); };
 
-  if (min) {
+  if (fechado) {
     return (
-      <button type="button" className={r.celMini} onClick={() => setMin(false)} aria-label="Abrir os vídeos">
+      <button type="button" className={r.celMini} onClick={() => { setMin(false); setAbriuMesmo(true); }} aria-label="Abrir os vídeos">
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
         <span>Vídeos</span>
       </button>
     );
   }
   return (
-    <aside className={r.celular} aria-label="Vídeos da Vittalis">
+    <aside className={r.celular} aria-label="Vídeos da Vittalis" style={largura && !abriuMesmo ? { width: largura } : undefined}>
       <div className={r.celTela}>
         <span className={r.celNotch} aria-hidden />
         <video key={v.src} ref={ref} src={v.src} poster={v.poster} autoPlay muted={!som} playsInline preload="metadata" onEnded={proximo} onError={proximo} aria-label={v.legenda} />
