@@ -211,6 +211,13 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
           classes={{ secao: s.secao, container: s.container, cabeca: s.secaoCabeca, etiqueta: s.etiqueta, titulo: s.secaoTitulo, intro: s.secaoIntro }}
         />
 
+        {/* Botões a mais (08/12, pedido do master: "senti falta de botões na landing de vacinação") */}
+        <div className={`${s.container} ${v.centro} ${v.ctaDepoisVideos}`}>
+          <LinkWhatsOrigem {...geral} nomeCampanha={`${p.nome}: depois dos vídeos`} className={`${s.botao} ${s.botaoPrimario}`}>
+            <Ico nome="whats" tamanho={22} /> Quero vacinar com a Vittalis
+          </LinkWhatsOrigem>
+        </div>
+
         {/* 2b. Vacinas que aplicamos (SEO local, 06/12): uma seção por vacina,
             pelo nome genérico, como as clínicas do topo do Google. */}
         <section className={`${s.secao} ${s.secaoClara}`} aria-labelledby="vacinas-aplicadas">
@@ -230,6 +237,9 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
                       <p className={v.vacinaPara}>{x.para}</p>
                       <p className={s.cardTexto}>{x.texto}</p>
                       {x.pagina && <Link href={`/vacinas/${x.pagina}`} className={v.vacinaLink}>Saiba mais sobre a {x.nome.replace("Vacina ", "vacina ")} em São Luís</Link>}
+                      <LinkWhatsOrigem mensagem={`Olá! Vi a página de vacinação da Vittalis e quero agendar: ${x.nome}.`} slug={p.slug} nomeCampanha={`${p.nome}: vacina ${x.nome}`} className={v.vacinaBotao}>
+                        <Ico nome="whats" tamanho={18} /> Agendar esta vacina
+                      </LinkWhatsOrigem>
                     </li>
                   ))}
                 </ul>
@@ -265,6 +275,11 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
                 </li>
               ))}
             </ol>
+            <div className={v.centro}>
+              <LinkWhatsOrigem {...geral} nomeCampanha={`${p.nome}: como funciona`} className={`${s.botao} ${s.botaoPrimario}`}>
+                <Ico nome="whats" tamanho={22} /> Começar agora pelo WhatsApp
+              </LinkWhatsOrigem>
+            </div>
           </div>
         </section>
 
@@ -313,6 +328,15 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
               </div>
             </div>
 
+            <div className={`${v.centro} ${v.ctaDuplo}`}>
+              <LinkWhatsOrigem mensagem="Olá! Quero agendar a vacinação em casa." slug={p.slug} nomeCampanha={`${p.nome}: agendar em casa`} className={`${s.botao} ${s.botaoPrimario}`}>
+                <Ico nome="whats" tamanho={22} /> Agendar vacinação em casa
+              </LinkWhatsOrigem>
+              <LinkWhatsOrigem mensagem="Olá! Quero agendar a vacinação na clínica." slug={p.slug} nomeCampanha={`${p.nome}: agendar na clínica`} className={`${s.botao} ${v.botaoClaroBorda}`}>
+                Agendar na clínica
+              </LinkWhatsOrigem>
+            </div>
+
             <div className={v.bairros}>
               <h3 className={v.grupoTitulo}><Ico nome="local" tamanho={22} /> Vacinação em domicílio nos bairros de São Luís e região</h3>
               <ul className={v.listaBairros}>
@@ -346,6 +370,11 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
               <h2 id="perguntas" className={s.secaoTitulo}>Perguntas frequentes</h2>
             </div>
             <Perguntas itens={TODAS_PERGUNTAS} />
+            <div className={v.centro}>
+              <LinkWhatsOrigem {...geral} nomeCampanha={`${p.nome}: dúvidas`} className={`${s.botao} ${s.botaoPrimario}`}>
+                <Ico nome="whats" tamanho={22} /> Tirar minha dúvida no WhatsApp
+              </LinkWhatsOrigem>
+            </div>
           </div>
         </section>
 

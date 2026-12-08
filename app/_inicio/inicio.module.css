@@ -37,3 +37,12 @@
 @media (max-width: 560px) { .esps { grid-template-columns: 1fr; } .precisa { grid-template-columns: 1fr; } }
 .buscaLink { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px; transition: transform .2s, box-shadow .2s; }
 .buscaLink:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(26,26,26,.10); }
+
+/* Botões para as páginas de vacinação (08/12) */
+.vacPaginas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.vacPaginas a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.6);
+  color: #fff; font-weight: 700; font-size: 14.5px; text-decoration: none;
+}
+.vacPaginas a:hover { background: #fff; color: #0a6f75; }

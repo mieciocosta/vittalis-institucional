@@ -161,6 +161,12 @@ export function Inicio() {
                 <Whats mensagem={MENSAGEM_VACINA} nome="vacinação" className={s.botaoClaro}>{B}</Whats>
                 <Link href="/vacinas" className={h.linkVac}>Ver as vacinas →</Link>
               </div>
+              {/* Cada botão leva à página própria (08/12, pedido do master: "as landing pages tinham que estar dentro de cada botão") */}
+              <div className={h.vacPaginas}>
+                <Link href="/planos-vacinais">💉 Planos vacinais do bebê</Link>
+                <Link href="/pacotes-de-vacinas">📦 Pacotes de vacinas</Link>
+                <Link href="/vacinacao">🏠 Vacinação na clínica ou em casa</Link>
+              </div>
             </div>
             <div className={h.vacFoto}>
               <Image src={IMG.vacinacao} alt="Vacinação na Vittalis Saúde" width={1536} height={1024} sizes="(max-width: 900px) 100vw, 520px" />

@@ -141,3 +141,15 @@
 @media (min-width: 900px) {
   .notaGoogle { justify-content: flex-start; }
 }
+
+/* Botões a mais (08/12) */
+.ctaDepoisVideos { margin-top: -1.5rem; margin-bottom: 2.5rem; }
+.ctaDuplo { flex-wrap: wrap; gap: .75rem; margin: 1.75rem 0 .5rem; }
+.botaoClaroBorda { background: #fff; color: #0b5f66; border: 2px solid #0b8f96; }
+.botaoClaroBorda:hover { background: #eef8f8; }
+.vacinaBotao {
+  display: inline-flex; align-items: center; gap: .4rem; margin-top: .75rem;
+  padding: .55rem 1rem; border-radius: 999px; background: #0b8f96; color: #fff;
+  font-weight: 700; font-size: .9rem; text-decoration: none; width: fit-content;
+}
+.vacinaBotao:hover { background: #087278; }
