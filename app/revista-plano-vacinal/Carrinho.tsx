@@ -9,7 +9,7 @@ import r from "./revista.module.css";
 // 🛒 Carrinho da revista (07/12, pedido do master). Dois caminhos:
 //   💳 Comprar pelo site: pede nome e telefone (pra Enfermagem montar a agenda
 //      do bebê), o VittaHub cria o pagamento na InfinitePay e a página abre o checkout.
-//   👩‍⚕️ Pedir ajuda à Enfermagem: abre o WhatsApp da central com o carrinho escrito.
+//   Pedir ajuda à Enfermagem pelo WhatsApp: abre o WhatsApp da central com o carrinho escrito.
 
 export function totalAvista(itens: ItemCarrinho[]) {
   return itens.reduce((s, it) => s + (detalheItem(it)?.opcao.avista ?? 0) * it.qtd, 0);
@@ -94,7 +94,7 @@ export function Carrinho({ itens, setItens, onFechar, pagamentoOnline, acabouDeC
           <p className={r.carVazio}>Seu carrinho está vazio. Escolha o plano do bebê e toque em Colocar no carrinho.</p>
         ) : etapa === "itens" ? (
           <>
-            {acabouDeColocar && <p className={r.carAdicionado}>✅ Plano colocado no carrinho</p>}
+            {acabouDeColocar && <p className={r.carAdicionado}>Plano colocado no carrinho</p>}
             <ul className={r.carItens}>
               {itens.map((it, i) => {
                 const d = detalheItem(it);
@@ -123,10 +123,10 @@ export function Carrinho({ itens, setItens, onFechar, pagamentoOnline, acabouDeC
               <small className={r.avista}>À vista no Pix: {reais(totalAvista(itens))}</small>
             </div>
             {pagamentoOnline && (
-              <button className={r.botaoContratar} onClick={() => setEtapa("dados")}>💳 Comprar pelo site</button>
+              <button className={r.botaoContratar} onClick={() => setEtapa("dados")}>Comprar pelo site</button>
             )}
             <LinkWhatsOrigem mensagem={textoAjuda(itens)} slug="revista-plano-vacinal" nomeCampanha="Revista: carrinho pediu ajuda" className={r.botaoAjuda}>
-              👩‍⚕️ Pedir ajuda à Enfermagem
+              Pedir ajuda à Enfermagem pelo WhatsApp
             </LinkWhatsOrigem>
             <p className={r.notaPreco}>
               {pagamentoOnline === false
@@ -144,8 +144,8 @@ export function Carrinho({ itens, setItens, onFechar, pagamentoOnline, acabouDeC
               <label>Nome do bebê <span>(opcional)</span><input value={bebe} onChange={(e) => setBebe(e.target.value)} maxLength={120} /></label>
               <label>Data de nascimento do bebê <span>(opcional)</span><input type="date" value={nasc} onChange={(e) => setNasc(e.target.value)} /></label>
             </div>
-            <p className={r.notaLgpd}>🔒 Usamos esses dados só pra Enfermagem montar a agenda de vacinas do bebê (LGPD).</p>
-            {erro && <p className={r.carErro}>⚠️ {erro}</p>}
+            <p className={r.notaLgpd}>Usamos esses dados só pra Enfermagem montar a agenda de vacinas do bebê (LGPD).</p>
+            {erro && <p className={r.carErro}>{erro}</p>}
             <button className={r.botaoContratar} onClick={pagar} disabled={enviando}>
               {enviando ? "Abrindo o pagamento…" : `Ir para o pagamento · ${reais(total)}`}
             </button>

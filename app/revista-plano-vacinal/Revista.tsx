@@ -97,7 +97,7 @@ export function Revista() {
       {resultado && (
         <div className={resultado.status === "pago" ? r.resultadoOk : r.resultadoEspera} role="status">
           {resultado.status === "pago"
-            ? <>✅ <strong>Pagamento confirmado!</strong> {resultado.itens.map((i) => i.descricao).join(" + ")} · {resultado.total}. A nossa Enfermagem vai te chamar no WhatsApp pra montar a agenda do bebê. 💙</>
+            ? <><strong>Pagamento confirmado!</strong> {resultado.itens.map((i) => i.descricao).join(" + ")} · {resultado.total}. A nossa Enfermagem vai te chamar no WhatsApp pra montar a agenda do bebê. 💙</>
             : <>⏳ <strong>Ainda não recebemos a confirmação do pagamento.</strong> Se você já pagou, ela chega em instantes. Qualquer dúvida, fale com a Enfermagem no WhatsApp.</>}
         </div>
       )}
@@ -198,9 +198,9 @@ export function Revista() {
           <p className={r.etiqueta}>Cuidado que vai até você</p>
           <h2 className={r.titulo}>Vacinar o seu bebê pode ser leve</h2>
           <ul className={r.cuidado}>
-            {CUIDADO.map((c) => (
+            {CUIDADO.map((c, i) => (
               <li key={c.titulo}>
-                <span className={r.cuidadoIcone} aria-hidden>{c.icone}</span>
+                <span className={r.cuidadoIcone} aria-hidden><IconeCuidado n={i} /></span>
                 <strong>{c.titulo}</strong>
                 <span>{c.texto}</span>
               </li>
@@ -307,7 +307,7 @@ export function Revista() {
                 className={`${r.opcao} ${o.id === "maxima" ? r.opcaoOuro : r.opcaoAzul} ${o.id === opcaoId ? r.opcaoMarcada : ""}`}
                 onClick={() => setOpcaoId(o.id)}
               >
-                <span className={r.escudo} aria-hidden>🛡️</span>
+                <span className={r.escudo} aria-hidden><IconeCheck /></span>
                 <span className={r.opcaoNome}>
                   <strong>{o.nome}</strong>
                   <small>{o.detalhe}</small>
@@ -322,7 +322,7 @@ export function Revista() {
             ))}
           </div>
 
-          <p className={r.bonus}>🏠 <strong>Bônus:</strong> atendimento domiciliar</p>
+          <p className={r.bonus}><strong>Bônus:</strong> atendimento domiciliar</p>
 
           <div className={r.contratar}>
             <p className={r.escolhido}>
@@ -330,7 +330,7 @@ export function Revista() {
             </p>
             <button className={r.botaoContratar} onClick={colocarNoCarrinho}>Colocar no carrinho</button>
             <LinkWhatsOrigem mensagem={mensagemDuvida(plano, opcao)} slug={SLUG} nomeCampanha={`Revista: dúvida ${plano.faixa}`} className={r.botaoAjuda}>
-              👩‍⚕️ Tirar dúvida com a Enfermagem
+              <IconeWhats /> Tirar dúvida com a Enfermagem
             </LinkWhatsOrigem>
             <p className={r.notaPreco}>
               Valores de dezembro de 2026. Antes de começar, a enfermagem confere a carteira de vacinação do bebê.
@@ -342,7 +342,7 @@ export function Revista() {
       {/* ── BENEFÍCIOS ───────────────────────────────── */}
       <section className={`${r.secao} ${r.secaoEscura}`}>
         <div className={r.container}>
-          <p className={r.etiquetaClara}>♡ Porque somos referência</p>
+          <p className={r.etiquetaClara}>Porque somos referência</p>
           <h2 className={r.tituloClaro}>Alguns dos nossos benefícios</h2>
           <ul className={r.beneficios}>
             {BENEFICIOS.map((b) => (
@@ -366,7 +366,7 @@ export function Revista() {
       {/* ── NOSSA HISTÓRIA ──────────────────────────── */}
       <section className={r.secao}>
         <div className={r.container}>
-          <p className={r.etiqueta}>Nossa história ♡</p>
+          <p className={r.etiqueta}>Nossa história</p>
           <h2 className={r.titulo}>Vacinação humanizada desde 2019</h2>
           <div className={r.historia}>
             {HISTORIA.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}
@@ -386,7 +386,7 @@ export function Revista() {
         <div className={`${r.container} ${r.brinco}`}>
           <img src={BRINCO.foto} alt="Menina sorrindo com brinco e ursinho" loading="lazy" />
           <div>
-            <p className={r.etiquetaRosa}>👑 {BRINCO.subtitulo}</p>
+            <p className={r.etiquetaRosa}>{BRINCO.subtitulo}</p>
             <h2 className={r.tituloRosa}>{BRINCO.titulo}</h2>
             <ul>{BRINCO.itens.map((i) => <li key={i}>{i}</li>)}</ul>
             <LinkWhatsOrigem
@@ -413,7 +413,7 @@ export function Revista() {
           </ol>
           <div className={r.formatura}>
             <img src="/images/revista/certificado.webp" alt="Bebê com o certificado de coragem" loading="lazy" />
-            <p><strong>Você é muito corajoso!</strong> Cada vacina vira uma conquista, com certificado e balão. 🎈</p>
+            <p><strong>Você é muito corajoso!</strong> Cada vacina vira uma conquista, com certificado e balão.</p>
           </div>
         </div>
       </section>
@@ -448,7 +448,7 @@ export function Revista() {
           <div className={r.finalBotoes}>
             <a href="#planos" className={r.botaoOuro}>Escolher o plano</a>
             <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero ajuda da Enfermagem pra escolher o plano." slug={SLUG} nomeCampanha="Revista: chamada final" className={r.botaoClaro}>
-              👩‍⚕️ Pedir ajuda à Enfermagem
+              <IconeWhats /> Pedir ajuda à Enfermagem
             </LinkWhatsOrigem>
           </div>
         </div>
@@ -526,4 +526,13 @@ function VideosCapa() {
       <button className={r.capaVideoProximo} onClick={proximo} aria-label="Próximo vídeo">›</button>
     </div>
   );
+}
+
+/** Ícones dos 4 cuidados, no lugar dos emojis (08/12, pedido do master: "não precisa ter emojis"). */
+function IconeCuidado({ n }: { n: number }) {
+  const p = { width: 28, height: 28, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (n === 0) return <svg {...p}><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></svg>;
+  if (n === 1) return <svg {...p}><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z" /></svg>;
+  if (n === 2) return <svg {...p}><circle cx="8" cy="8" r="3" /><circle cx="16" cy="8" r="3" /><path d="M2 20c0-3 3-5 6-5s6 2 6 5" /><path d="M14 15.5c.6-.3 1.3-.5 2-.5 3 0 6 2 6 5" /></svg>;
+  return <svg {...p}><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c3 2 9 2 12 0v-5" /></svg>;
 }
