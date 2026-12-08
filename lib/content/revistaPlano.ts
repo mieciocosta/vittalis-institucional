@@ -180,4 +180,59 @@ export const PASSOS = [
   { titulo: "Agenda do bebê", texto: "A enfermagem confere a carteira de vacinação e marca todas as datas na agenda virtual." },
 ];
 
+// ═══ Textos de apoio (07/12, pedido do master: "tenha a Beep como referência…
+// pra gerar mais credibilidade", "a criação de imagens e informações gera no
+// ChatGPT e leva pra lá"). Gerados no ChatGPT e revisados aqui: sem marca de
+// vacina, sem promessa de 100%, e com o que a revista diz (taxa domiciliar). ═══
+
+export const HERO = {
+  titulo: "Proteção e carinho desde os primeiros meses",
+  subtitulo: "Planeje a vacinação do seu bebê com segurança, atendimento humanizado e acompanhamento personalizado, na clínica ou em casa.",
+};
+
+export const CUIDADO = [
+  { icone: "🏠", titulo: "Vacinação onde você preferir", texto: "Desde 2019, vacinação infantil humanizada na nossa clínica e no conforto da sua casa." },
+  { icone: "🐝", titulo: "Menos dor, mais acolhimento", texto: "Usamos o Buzzy para ajudar a reduzir a dor e o desconforto na hora da vacina." },
+  { icone: "👩‍⚕️", titulo: "Sempre 2 vacinadoras", texto: "Duas vacinadoras aplicam ao mesmo tempo, sempre: é o nosso método de amenização da dor, mais rápido e tranquilo para o bebê." },
+  { icone: "🎓", titulo: "Cada etapa é uma conquista", texto: "Certificado de coragem a cada vacina e uma formatura exclusiva ao concluir o plano." },
+];
+
+export const SEGURANCA = [
+  {
+    titulo: "Uma jornada simples e personalizada",
+    texto: "Nossa enfermagem analisa a carteira de vacinação do seu bebê e ajuda você a escolher o plano mais adequado. Organizamos o calendário e lembramos você de cada nova etapa.",
+    foto: "/images/revista/jornada.webp",
+  },
+  {
+    titulo: "Segurança na clínica ou em casa",
+    texto: "As vacinas são armazenadas e transportadas sob controle de temperatura, seguindo os protocolos da cadeia de frio. Você escolhe onde quer receber a nossa equipe.",
+    foto: "/images/revista/cadeia-frio.webp",
+  },
+  {
+    titulo: "O cuidado continua depois da vacina",
+    texto: "Depois de cada aplicação, orientamos a família sobre os cuidados e as reações possíveis. Seguimos por perto para tirar dúvidas e acompanhar as próximas etapas.",
+    foto: "/images/revista/acompanhamento.webp",
+  },
+];
+
+export const FAQ = [
+  { p: "O que é o Plano Vacinal do bebê?", r: "É a forma prática de planejar a vacinação do seu bebê: as vacinas do plano, o calendário organizado pela nossa enfermagem, lembretes, atendimento humanizado e pagamento facilitado." },
+  { p: "Qual a diferença entre o plano de 0 a 9 meses e o de 0 a 18 meses?", r: "O de 0 a 9 meses cobre as etapas iniciais. O de 0 a 18 meses segue até um ano e meio, com as vacinas e reforços dessa fase. O calendário completo de cada um está logo acima, nos planos." },
+  { p: "Qual a diferença entre Proteção Máxima e Proteção Essencial?", r: "A Proteção Máxima inclui o anticorpo que ajuda a prevenir as formas graves da infecção pelo vírus sincicial respiratório (VSR), conforme indicação. A Proteção Essencial tem as mesmas vacinas, sem esse anticorpo." },
+  { p: "Meu bebê já tomou algumas vacinas. Posso contratar?", r: "Sim. A enfermagem confere a carteira de vacinação e monta a proposta considerando as doses já recebidas, a idade e as próximas vacinas indicadas." },
+  { p: "As vacinas do SUS contam?", r: "Sim. As doses válidas recebidas no SUS entram na avaliação da carteira. A enfermagem confere o histórico do bebê para personalizar o plano e evitar aplicações desnecessárias." },
+  { p: "O atendimento em casa tem taxa?", r: "No Plano Vacinal, o atendimento domiciliar é bônus: a taxa domiciliar fica isenta. Para fora de São Luís, consulte a Enfermagem no WhatsApp." },
+  { p: "Como as vacinas são transportadas até a minha casa?", r: "Em caixas térmicas próprias, com controle da temperatura e seguindo os protocolos da cadeia de frio, para chegarem em condições adequadas até o momento da aplicação." },
+  { p: "Quais são as reações mais comuns?", r: "Depende da vacina: febre, irritação, dor, vermelhidão ou inchaço no local. Costumam passar rápido e nossa equipe orienta depois do atendimento. Sintomas fortes, que não passam ou dificuldade para respirar pedem avaliação médica imediata." },
+  { p: "O que preciso ter em mãos?", r: "A carteira de vacinação do bebê, um documento seu e, quando houver, a prescrição médica." },
+  { p: "Quem precisa estar presente?", r: "O bebê precisa estar com um dos pais ou o responsável legal. A família toda é bem-vinda: deixa o momento mais acolhedor." },
+  { p: "Como são marcadas as datas das vacinas?", r: "A enfermagem monta a agenda do bebê respeitando a idade e os intervalos entre as doses, e marca cada atendimento conforme a disponibilidade da família. Os lembretes chegam pelo WhatsApp." },
+  { p: "Quais são as formas de pagamento?", r: "Pix ou cartão de crédito em até 10x. Você pode pagar aqui mesmo pelo site, quando disponível, ou fechar com a Enfermagem no WhatsApp." },
+];
+
+export const CHAMADA_FINAL = {
+  titulo: "Planeje hoje a proteção do seu bebê",
+  texto: "Escolha o plano, coloque no carrinho e conte com a nossa enfermagem em cada fase do crescimento do seu pequeno, com carinho, segurança e tranquilidade.",
+};
+
 export const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

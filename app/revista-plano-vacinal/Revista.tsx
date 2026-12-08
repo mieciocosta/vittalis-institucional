@@ -6,7 +6,7 @@ import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { BRAND } from "@/lib/brand";
 import { ENDERECO, WHATSAPP_EXIBICAO } from "@/lib/config/contato";
 import {
-  AMPLIACAO, API_LOJA, BENEFICIOS, BRINCO, DESTAQUES, GEL, HISTORIA, PASSOS, PLANOS, PRINCIPIOS, reais,
+  AMPLIACAO, API_LOJA, BENEFICIOS, BRINCO, CHAMADA_FINAL, CUIDADO, FAQ, GEL, HERO, HISTORIA, PASSOS, PLANOS, PRINCIPIOS, SEGURANCA, reais,
   type ItemCarrinho, type Opcao, type Plano,
 } from "@/lib/content/revistaPlano";
 import { VIDEOS, VideosFamilias } from "../_landing-vacinas/ProvaSocial";
@@ -84,51 +84,78 @@ export function Revista() {
             : <>⏳ <strong>Ainda não recebemos a confirmação do pagamento.</strong> Se você já pagou, ela chega em instantes. Qualquer dúvida, fale com a Enfermagem no WhatsApp.</>}
         </div>
       )}
-      {/* ── CAPA ─────────────────────────────────────── */}
-      <header className={r.capa}>
-        <div className={r.capaTopo}>
-          <img src="/images/logo-vertical.png" alt="Vittalis Saúde" className={r.logo} />
-          <p className={r.lema}>Cuidar é o nosso propósito</p>
-        </div>
-        <div className={r.capaCorpo}>
-          <div>
-            <p className={r.edicao}>Revista · Edição 2026</p>
-            <h1 className={r.capaTitulo}>
-              Planejamento <span>Vacinal</span>
-            </h1>
-            <p className={r.capaFaixa}>♡ Benefícios exclusivos ♡</p>
-            <ul className={r.destaques}>
-              {DESTAQUES.map((d) => (
-                <li key={d.titulo}>
-                  <span className={r.destaqueIcone} aria-hidden>{d.icone}</span>
-                  <span>
-                    <strong>{d.titulo}</strong>
-                    <small>{d.texto}</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <a href="#planos" className={r.botaoOuro}>Ver os planos e valores ↓</a>
+      {/* ── TOPO FIXO (07/12, referência Beep: menu simples + carrinho sempre à mão) ── */}
+      <nav className={r.topo} aria-label="Navegação da revista">
+        <div className={r.topoDentro}>
+          <img src="/images/logo-vertical.png" alt="Vittalis Saúde" className={r.topoLogo} />
+          <div className={r.topoLinks}>
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#planos">Planos e valores</a>
+            <a href="#duvidas">Dúvidas</a>
           </div>
-          <img src="/images/revista/gemeos.webp" alt="Dois bebês sorrindo" className={r.capaFoto} width={669} height={814} fetchPriority="high" />
+          <button className={r.topoCarrinho} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }} aria-label="Abrir o carrinho">
+            🛒{qtdCarrinho > 0 && <b>{qtdCarrinho}</b>}
+          </button>
+        </div>
+      </nav>
+
+      {/* ── CAPA (texto e imagem gerados no ChatGPT, pedido do master) ── */}
+      <header className={r.hero}>
+        <div className={r.heroDentro}>
+          <div className={r.heroTexto}>
+            <p className={r.heroSelo}>📖 Revista Plano Vacinal · Edição 2026</p>
+            <h1 className={r.heroTitulo}>{HERO.titulo}</h1>
+            <p className={r.heroSub}>{HERO.subtitulo}</p>
+            <div className={r.heroBotoes}>
+              <a href="#planos" className={r.botaoOuro}>Ver os planos e valores</a>
+              <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero falar com a Enfermagem." slug={SLUG} nomeCampanha="Revista: capa" className={r.botaoClaro}>
+                👩‍⚕️ Falar com a Enfermagem
+              </LinkWhatsOrigem>
+            </div>
+            <ul className={r.heroConfianca}>
+              <li>✓ Vacinação humanizada desde 2019</li>
+              <li>✓ Na clínica ou em casa</li>
+              <li>✓ Pix ou cartão em até 10x</li>
+            </ul>
+          </div>
+          <img src="/images/revista/hero.webp" alt="Enfermeira atendendo mãe e bebê em casa" className={r.heroFoto} width={1200} height={800} fetchPriority="high" />
         </div>
       </header>
 
-      {/* ── NOSSA HISTÓRIA ──────────────────────────── */}
+      {/* ── CUIDADO QUE VAI ATÉ VOCÊ ─────────────────── */}
       <section className={r.secao}>
         <div className={r.container}>
-          <p className={r.etiqueta}>Nossa história ♡</p>
-          <h2 className={r.titulo}>Vacinação humanizada desde 2019</h2>
-          <div className={r.historia}>
-            {HISTORIA.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}
-          </div>
-          <p className={r.ampliacao}>{AMPLIACAO}</p>
-          <h3 className={r.subtitulo}>Princípios que guiam a Vittalis Saúde</h3>
-          <ul className={r.principios}>
-            {PRINCIPIOS.map((p) => (
-              <li key={p.titulo}><strong>{p.titulo}</strong><span>{p.texto}</span></li>
+          <p className={r.etiqueta}>Cuidado que vai até você</p>
+          <h2 className={r.titulo}>Vacinar o seu bebê pode ser leve</h2>
+          <ul className={r.cuidado}>
+            {CUIDADO.map((c) => (
+              <li key={c.titulo}>
+                <span className={r.cuidadoIcone} aria-hidden>{c.icone}</span>
+                <strong>{c.titulo}</strong>
+                <span>{c.texto}</span>
+              </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* ── SEGURANÇA EM 3 PASSOS ────────────────────── */}
+      <section id="como-funciona" className={`${r.secao} ${r.secaoBranca}`}>
+        <div className={r.container}>
+          <p className={r.etiqueta}>Como funciona</p>
+          <h2 className={r.titulo}>A segurança que você merece, no ambiente em que você confia</h2>
+          <ol className={r.seguranca}>
+            {SEGURANCA.map((s, i) => (
+              <li key={s.titulo}>
+                <img src={s.foto} alt="" loading="lazy" width={1200} height={800} />
+                <div>
+                  <span className={r.segNumero}>{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{s.titulo}</h3>
+                  <p>{s.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -247,6 +274,24 @@ export function Revista() {
         </div>
       </section>
 
+      {/* ── NOSSA HISTÓRIA ──────────────────────────── */}
+      <section className={r.secao}>
+        <div className={r.container}>
+          <p className={r.etiqueta}>Nossa história ♡</p>
+          <h2 className={r.titulo}>Vacinação humanizada desde 2019</h2>
+          <div className={r.historia}>
+            {HISTORIA.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}
+          </div>
+          <p className={r.ampliacao}>{AMPLIACAO}</p>
+          <h3 className={r.subtitulo}>Princípios que guiam a Vittalis Saúde</h3>
+          <ul className={r.principios}>
+            {PRINCIPIOS.map((p) => (
+              <li key={p.titulo}><strong>{p.titulo}</strong><span>{p.texto}</span></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* ── BRINCO ───────────────────────────────────── */}
       <section className={`${r.secao} ${r.secaoRosa}`}>
         <div className={`${r.container} ${r.brinco}`}>
@@ -284,6 +329,42 @@ export function Revista() {
         </div>
       </section>
 
+      {/* ── DÚVIDAS FREQUENTES ──────────────────────── */}
+      <section id="duvidas" className={`${r.secao} ${r.secaoBranca}`}>
+        <div className={r.container}>
+          <p className={r.etiqueta}>Dúvidas frequentes</p>
+          <h2 className={r.titulo}>Perguntas que as famílias fazem</h2>
+          <div className={r.faq}>
+            {FAQ.map((f, i) => (
+              <details key={f.p} open={i === 0}>
+                <summary>{f.p}</summary>
+                <p>{f.r}</p>
+              </details>
+            ))}
+          </div>
+          <p className={r.faqMais}>
+            Ficou outra dúvida?{" "}
+            <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e tenho uma dúvida." slug={SLUG} nomeCampanha="Revista: dúvidas" className={r.linkAzul}>
+              Pergunte à nossa Enfermagem no WhatsApp
+            </LinkWhatsOrigem>
+          </p>
+        </div>
+      </section>
+
+      {/* ── CHAMADA FINAL ────────────────────────────── */}
+      <section className={r.final}>
+        <div className={r.container}>
+          <h2>{CHAMADA_FINAL.titulo}</h2>
+          <p>{CHAMADA_FINAL.texto}</p>
+          <div className={r.finalBotoes}>
+            <a href="#planos" className={r.botaoOuro}>🛒 Escolher o plano</a>
+            <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero ajuda da Enfermagem pra escolher o plano." slug={SLUG} nomeCampanha="Revista: chamada final" className={r.botaoClaro}>
+              👩‍⚕️ Pedir ajuda à Enfermagem
+            </LinkWhatsOrigem>
+          </div>
+        </div>
+      </section>
+
       {/* ── RODAPÉ ───────────────────────────────────── */}
       <footer className={r.rodape}>
         <div className={r.container}>
@@ -291,7 +372,7 @@ export function Revista() {
           <p><strong>Nosso endereço</strong><br />{BRAND.street}<br />São Luís, MA · <a href={ENDERECO.mapsUrl} target="_blank" rel="noopener noreferrer">Ver no mapa</a></p>
           <p><strong>Agendamentos e vacinas</strong><br />WhatsApp {WHATSAPP_EXIBICAO}</p>
           <p><a href={BRAND.instagram} target="_blank" rel="noopener noreferrer">@vittalissaudeslz</a> · <Link href="/">vittalissaude.com.br</Link></p>
-          <p className={r.legal}>{BRAND.legalName} · CNPJ {BRAND.cnpj}</p>
+          <p className={r.legal}>{BRAND.legalName} · CNPJ {BRAND.cnpj}<br />{BRAND.legalAddress}<br /><Link href="/politica-de-privacidade">Política de privacidade</Link></p>
         </div>
       </footer>
 
@@ -309,13 +390,6 @@ export function Revista() {
           </>
         )}
       </div>
-
-      {/* No computador, o carrinho fica num botão flutuante no alto */}
-      {qtdCarrinho > 0 && (
-        <button className={r.carFlutua} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }} aria-label="Abrir o carrinho">
-          🛒 <b>{qtdCarrinho}</b> · {reais(totalCarrinho(carrinho))}
-        </button>
-      )}
 
       {carrinhoAberto && (
         <Carrinho
