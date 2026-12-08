@@ -1863,3 +1863,26 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
   .aberturaLado .aberturaVeu { background: linear-gradient(180deg, rgba(9, 28, 38, 0) 0px, rgba(9, 28, 38, 0) 285px, #0d2b3a 340px); }
   .aberturaLado .aberturaDentro { margin-top: -10px; padding-top: 0; }
 }
+
+/* Economia dentro de cada plano (08/12): selo da economia + três barras (avulsas, cartão, Pix). */
+.pvValor { text-align: left; padding: 0; overflow: hidden; }
+.pvEco { padding: 18px 16px 16px; text-align: center; background: linear-gradient(135deg, #0d2b3a, #16394b); color: #fff; position: relative; }
+.pvEco::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, #c9a45a, transparent); }
+.pvEco small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #e9d5a6; }
+.pagina.pagina .pvEco strong { display: block; margin: 4px 0 2px; font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 48px; line-height: 1; color: #6ee7a8; text-shadow: 0 6px 24px rgba(110, 231, 168, .25); }
+.pvEco span { font-size: 13px; color: rgba(255, 255, 255, .78); }
+.pvBarras { list-style: none; margin: 0; padding: 16px 16px 14px; display: grid; gap: 14px; }
+.pvBarras p { margin: 0 0 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; color: #4b5d66; }
+.pvBarras p span { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pvBarras p s { color: #8a969b; font-size: 14px; }
+.pagina.pagina .pvBarras p > b { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 20px; color: #0d2b3a; white-space: nowrap; }
+.pvBarras i { display: block; height: 9px; border-radius: 999px; }
+.pvBarraAvulsa { background: repeating-linear-gradient(135deg, #c7ccce 0 6px, #e2e5e6 6px 12px); }
+.pvBarraCartao { background: linear-gradient(90deg, #7fd6d6, #1f8f95); }
+.pvBarraPix { background: linear-gradient(90deg, #f3e4bf, #c9a45a); box-shadow: 0 4px 12px -4px rgba(156, 122, 52, .6); }
+.pvBarraMelhor { padding: 10px 12px; margin: 0 -12px; border-radius: 12px; background: #fff; border: 1px solid #ecdcb5; }
+.pagina.pagina .pvBarraMelhor p > b { font-size: 26px; color: #0d2b3a; }
+.pvBarraMelhor p span { font-weight: 800; color: #9c7a34; }
+@media (max-width: 900px) { .pagina.pagina .pvEco strong { font-size: 40px; } }
+/* 08/12: a comparação foi pra dentro de cada plano; aqui ficou só o "Como contratar". */
+.dtSecao .dtComo { margin-top: 0; }

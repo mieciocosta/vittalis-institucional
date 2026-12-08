@@ -107,10 +107,6 @@ export function Revista() {
     setAcabouDeColocar(true);
     setCarrinhoAberto(true);
   };
-  const verCalendario = (p: Plano["id"], o: Opcao["id"]) => {
-    setPlanoId(p); setOpcaoId(o);
-    document.getElementById("planos")?.scrollIntoView({ behavior: "smooth" });
-  };
 
   const colocarNoCarrinho = () => {
     setCarrinho((v) => {
@@ -352,7 +348,7 @@ export function Revista() {
             <p className={r.lxSubClaro}>Valores especiais de dezembro. Personalize com o anticorpo contra o VSR, que protege contra a bronquiolite.</p>
           </div>
           <div className={r.premiumGrade}>
-            {PLANOS.map((p) => <CartaoPlano key={p.id} plano={p} onComprar={colocarDireto} onVer={verCalendario} />)}
+            {PLANOS.map((p) => <CartaoPlano key={p.id} plano={p} onComprar={colocarDireto} />)}
           </div>
           <ul className={r.premiumInclui}>
             <li><IconeCheck /> Todas as vacinas da faixa, no calendário certo</li>
@@ -360,6 +356,7 @@ export function Revista() {
             <li><IconeCheck /> Sempre 2 vacinadoras</li>
             <li><IconeCheck /> Certificado de coragem e formatura</li>
           </ul>
+          <p className={r.lxNotaPreco}>Valores de dezembro de 2026. Antes de começar, a Enfermagem confere a carteira de vacinação do bebê.</p>
           <CalendarioBebe onComprar={colocarNoCarrinho} />
           <p className={r.lxAjudaClara}>
             Na dúvida sobre qual escolher?{" "}
@@ -376,70 +373,6 @@ export function Revista() {
       <section id="planos" className={r.dtSecao}>
         {/* 08/12, "coloca imagem de fundo e vídeo": o topo roda um vídeo da equipe atrás do título e os
             cartões dos meses ficam em cima da foto da família, desfocada. */}
-        <div className={r.dtVideoFundo} aria-hidden>
-          <VideoFundo src="/videos/vacinacao-plano-vacinal.mp4" poster="/videos/vacinacao-plano-vacinal.jpg" />
-          <span />
-        </div>
-        <div className={r.dtFotoFundo} aria-hidden />
-        <div className={`${r.container} ${r.dtConteudo}`}>
-          <div className={r.lxCabeca}>
-            <p className={r.lxEtiquetaClara}>Detalhes de cada plano</p>
-            <h2 className={r.lxTituloClaro}>Cada vacina, no <em>mês certo</em></h2>
-            <p className={r.lxSubClaro}>Veja quanto custaria cada vacina avulsa e quanto a sua família economiza no plano.</p>
-          </div>
-          <div className={r.dtControles}>
-            <div className={r.dtAbas} role="tablist" aria-label="Faixa do plano">
-              {PLANOS.map((p) => (
-                <button key={p.id} role="tab" aria-selected={p.id === planoId} className={p.id === planoId ? r.dtAbaAtiva : undefined} onClick={() => setPlanoId(p.id)}>
-                  Plano {p.faixa}
-                </button>
-              ))}
-            </div>
-            <div className={r.dtAbas} role="tablist" aria-label="Anticorpo contra o VSR">
-              <button role="tab" aria-selected={opcaoId === "maxima"} className={opcaoId === "maxima" ? r.dtAbaAtiva : undefined} onClick={() => setOpcaoId("maxima")}>Com anticorpo</button>
-              <button role="tab" aria-selected={opcaoId === "essencial"} className={opcaoId === "essencial" ? r.dtAbaAtiva : undefined} onClick={() => setOpcaoId("essencial")}>Sem anticorpo</button>
-            </div>
-          </div>
-
-          <div className={r.dtCompara}>
-            <div className={r.dtBarras}>
-              <div>
-                <p><span>Vacinas avulsas</span><b>{reais(opcao.de)}</b></p>
-                <i className={r.dtBarraAvulsa} style={{ width: "100%" }} />
-              </div>
-              <div>
-                <p><span>No Plano Vacinal, no Pix</span><b>{reais(opcao.avista)}</b></p>
-                <i className={r.dtBarraPlano} style={{ width: `${Math.round((opcao.avista / opcao.de) * 100)}%` }} />
-              </div>
-              <div>
-                <p><span>No cartão, em {opcao.parcelas}x sem juros</span><b>{opcao.parcelas}x {reais(opcao.total / opcao.parcelas)}</b></p>
-                <i className={r.dtBarraCartao} style={{ width: `${Math.round((opcao.total / opcao.de) * 100)}%` }} />
-              </div>
-            </div>
-            <div className={r.dtEconomia}>
-              <small>A sua família economiza</small>
-              <strong>{reais(opcao.de - opcao.avista)}</strong>
-              <span>{Math.round((1 - opcao.avista / opcao.de) * 100)}% a menos que as vacinas avulsas</span>
-              <button className={r.capaBotaoPrincipal} onClick={colocarNoCarrinho}>Colocar na sacola</button>
-            </div>
-          </div>
-
-          <div className={r.dtFechar}>
-            <div>
-              <small>Plano {plano.faixa} · {opcaoId === "maxima" ? "com o anticorpo contra o VSR" : "sem o anticorpo"}</small>
-              <p>Todas essas vacinas, em casa, com 2 vacinadoras, por <strong>{opcao.parcelas}x de {reais(opcao.total / opcao.parcelas)}</strong> sem juros</p>
-              <span>ou {reais(opcao.avista)} à vista no Pix · você economiza {reais(opcao.de - opcao.avista)}</span>
-            </div>
-            <div className={r.dtFecharBotoes}>
-              <button className={r.capaBotaoPrincipal} onClick={colocarNoCarrinho}>Colocar na sacola</button>
-              <LinkWhatsOrigem mensagem={`Olá! Vi a Revista do Plano Vacinal e quero o Plano ${plano.faixa}.`} slug={SLUG} nomeCampanha="Revista: detalhes" className={r.capaBotaoWhats}>
-                <IconeWhats /> Falar com a Enfermagem
-              </LinkWhatsOrigem>
-            </div>
-          </div>
-          <p className={r.lxNotaPreco}>Valores de dezembro de 2026. Antes de começar, a Enfermagem confere a carteira de vacinação do bebê.</p>
-        </div>
-
         <div className={r.dtComo}>
           <div className={r.container}>
             <div className={r.lxCabeca}>
@@ -920,7 +853,7 @@ function VideosCapa() {
 
 /** Cada plano como um produto de vitrine (08/12, "uma verdadeira loja, que gere desejo"):
  *  foto grande, nome, o que vem no plano, preço riscado, parcelas, à vista e a chave do anticorpo contra o VSR. */
-function CartaoPlano({ plano, onComprar, onVer }: { plano: Plano; onComprar: (p: Plano["id"], o: Opcao["id"]) => void; onVer: (p: Plano["id"], o: Opcao["id"]) => void }) {
+function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano["id"], o: Opcao["id"]) => void }) {
   // 08/12, pedido do master: "cada um de uma cor está ruim, não gera desejo, não gostei da organização dos meses".
   // Os dois cartões no mesmo marfim com ouro (o 0 a 18 só ganha a moldura dourada e a fita), o calendário vira
   // uma linha do tempo de bolinhas com as vacinas por mês, e as duas opções viram uma chave simples.
@@ -969,15 +902,31 @@ function CartaoPlano({ plano, onComprar, onVer }: { plano: Plano; onComprar: (p:
         </div>
         <p className={r.pvChaveNota}>{escolha === "maxima" ? "Inclui o anticorpo contra o VSR, que protege da bronquiolite, ao nascer." : "Todas as vacinas do calendário, sem o anticorpo contra o VSR."}</p>
 
+        {/* 08/12, "essa informação teria que estar junto aos planos mostrando a economia": a comparação com as
+            vacinas avulsas (que era uma seção à parte) agora fica dentro de cada plano. */}
         <div className={r.pvValor}>
-          <p className={r.pvDe}>De <s>{reais(o.de)}</s> <b className={r.mlOff}>{off}% OFF</b></p>
-          <p className={r.pvPor}><small>{o.parcelas}x de</small><strong>{reais(o.total / o.parcelas)}</strong><small>sem juros</small></p>
-          <p className={r.pvAvista}>ou <b>{reais(o.avista)}</b> à vista no Pix</p>
-          <p className={r.mlEconomia}>Você economiza {reais(o.de - o.avista)}</p>
+          <div className={r.pvEco}>
+            <small>A sua família economiza</small>
+            <strong>{reais(o.de - o.avista)}</strong>
+            <span>{Math.round((1 - o.avista / o.de) * 100)}% a menos que as vacinas avulsas</span>
+          </div>
+          <ul className={r.pvBarras}>
+            <li>
+              <p><span>Vacinas avulsas</span><s>{reais(o.de)}</s></p>
+              <i className={r.pvBarraAvulsa} style={{ width: "100%" }} />
+            </li>
+            <li>
+              <p><span>No cartão, {o.parcelas}x sem juros <b className={r.mlOff}>{off}% OFF</b></span><b>{o.parcelas}x {reais(o.total / o.parcelas)}</b></p>
+              <i className={r.pvBarraCartao} style={{ width: `${Math.round((o.total / o.de) * 100)}%` }} />
+            </li>
+            <li className={r.pvBarraMelhor}>
+              <p><span>À vista no Pix</span><b>{reais(o.avista)}</b></p>
+              <i className={r.pvBarraPix} style={{ width: `${Math.round((o.avista / o.de) * 100)}%` }} />
+            </li>
+          </ul>
         </div>
 
         <button className={r.pvComprar} onClick={() => onComprar(plano.id, o.id)}>Colocar na sacola</button>
-        <button className={r.premiumVer} onClick={() => onVer(plano.id, o.id)}>Ver o valor de cada vacina</button>
         <p className={r.mlSeguro}><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="currentColor" /></svg> Aplicação em casa sem taxa · Compra segura</p>
       </div>
     </article>
