@@ -65,7 +65,7 @@ const BASE: ItemLoja[] = [
   { id: "dtpa-vip", nome: "dTpa + pólio (VIP)", desc: "1 dose · difteria, tétano, coqueluche e pólio", tipo: "individual", idades: ["crianca", "adolescente", "adulto"], preco: 269 },
   { id: "vsr", nome: "VSR para gestantes e 60+", desc: "1 dose · vírus sincicial respiratório", tipo: "individual", idades: ["gestante", "idoso"], preco: 1249 },
   { id: "hpv", nome: "HPV nonavalente", desc: "1 dose · previne cânceres e verrugas causados pelo HPV", tipo: "individual", idades: ["adolescente", "adulto"], preco: 1039 },
-  { id: "hepab", nome: "Hepatites A e B", desc: "1 dose · vacina combinada", tipo: "individual", idades: ["adolescente", "adulto"], preco: 319 },
+  { id: "hepab", nome: "Hepatites A e B", desc: "1 dose · vacina combinada para adolescentes e adultos", tipo: "individual", idades: ["gestante", "adolescente", "adulto", "idoso"], preco: 319 },
   { id: "hepa-adulto", nome: "Hepatite A adulto", desc: "1 dose", tipo: "individual", idades: ["adolescente", "adulto"], preco: 229 },
   { id: "herpes", nome: "Herpes zóster", desc: "1 dose · a partir dos 50 anos", tipo: "individual", idades: ["adulto", "idoso"], preco: 879 },
   { id: "dengue", nome: "Dengue", desc: "1 dose · a partir dos 4 anos, com avaliação", tipo: "individual", idades: ["crianca", "adolescente", "adulto"], preco: 499 },
