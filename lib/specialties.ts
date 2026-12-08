@@ -55,7 +55,7 @@ const IMG = {
   toAdulta: O("clinica_geral_02"),
   neurofeedback: O("neurofeedback_02"),
   musicoterapia: O("n_psicologia_infantil"),
-  hero: "/images/vittalis_pediatria_2.png",
+  hero: O("inicio_hero"),
   equipe: O("multidisciplinar_01"),
   clinica: "/images/vittalis_vacinacao_1.png",
   vacinacaoHero: "/images/vacinas_02.jpg",
