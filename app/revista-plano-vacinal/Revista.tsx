@@ -389,7 +389,7 @@ export function Revista() {
       {/* ── RODAPÉ ───────────────────────────────────── */}
       <footer className={r.rodape}>
         <div className={r.container}>
-          <img src="/images/logo-horizontal-branco.png" alt="Vittalis Saúde" className={r.logoRodape} />
+          <img src="/images/logo-vertical.png" alt="Vittalis Saúde" className={r.logoRodape} />
           <p><strong>Nosso endereço</strong><br />{BRAND.street}<br />São Luís, MA · <a href={ENDERECO.mapsUrl} target="_blank" rel="noopener noreferrer">Ver no mapa</a></p>
           <p><strong>Agendamentos e vacinas</strong><br />WhatsApp {WHATSAPP_EXIBICAO}</p>
           <p><a href={BRAND.instagram} target="_blank" rel="noopener noreferrer">@vittalissaudeslz</a> · <Link href="/">vittalissaude.com.br</Link></p>

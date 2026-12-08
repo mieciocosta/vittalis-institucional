@@ -310,7 +310,7 @@
 .rodape .container { display: grid; gap: 12px; }
 .rodape strong { color: #fff; }
 .rodape a { color: #7fdde2; }
-.logoRodape { height: 38px; width: auto; }
+.logoRodape { height: 56px; width: auto; filter: brightness(0) invert(1); }
 .legal { font-size: 12px; color: #8f9bc7; }
 
 /* ── Barra fixa ── */
