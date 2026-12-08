@@ -1588,3 +1588,10 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
   .pagina.pagina .desejoFrase { font-size: 19px; }
   .desejoDentro > a { grid-column: 1 / -1; text-align: center; justify-content: center; white-space: normal; }
 }
+/* 08/12, print do master ("quando dá o zoom atrapalha a visualização do vídeo"): no computador o celular
+   fica no alto e encolhe com a altura da janela, para nunca encostar no botão e no balão do WhatsApp. */
+@media (min-width: 901px) {
+  .celular { top: 84px; transform: none; animation: none; width: clamp(110px, calc((100vh - 84px - 250px) * 0.47), 210px); }
+  .celMini { top: 84px; }
+}
+@media (min-width: 901px) and (max-height: 520px) { .celular { display: none; } }
