@@ -41,6 +41,7 @@ export function Revista() {
   const [acabouDeColocar, setAcabouDeColocar] = useState(false);
 
   // Carrinho guardado no aparelho (volta do pagamento ou fecha e abre a página)
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage só existe no navegador (a página é gerada estática)
   useEffect(() => { setCarrinho(lerCarrinho()); }, []);
   useEffect(() => {
     try { localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho)); } catch { /* sem armazenamento: tudo bem */ }
