@@ -36,6 +36,7 @@ export function LojaProvider({ children }: { children: ReactNode }) {
   const [itens, setItens] = useState<ItemCarrinhoVacina[]>([]);
   const [aberto, setAberto] = useState(false);
   const [pagamentoOnline, setPagamentoOnline] = useState<boolean | null>(null);
+  const [resultado, setResultado] = useState<{ status: string; total?: string; pedido?: string } | null>(null);
 
   useEffect(() => {
     try {
@@ -44,6 +45,19 @@ export function LojaProvider({ children }: { children: ReactNode }) {
       if (Array.isArray(v)) setItens(v.filter((i) => i && itemPorId(i.id)).slice(0, 20));
     } catch { /* sem armazenamento: tudo bem */ }
     fetch(`${API_LOJA}/status`).then((x) => x.json()).then((d) => setPagamentoOnline(Boolean(d.pagamento_online))).catch(() => setPagamentoOnline(false));
+  }, []);
+  // Voltou do checkout da InfinitePay: ?pedido=...&transaction_nsu=...&slug=...
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const pedido = q.get("pedido");
+    if (!pedido) return;
+    const extra = new URLSearchParams();
+    for (const k of ["transaction_nsu", "slug"]) { const v = q.get(k); if (v) extra.set(k, v); }
+    fetch(`${API_LOJA}/pedido/${encodeURIComponent(pedido)}?${extra}`).then((x) => x.json()).then((d) => {
+      if (!d?.status) return;
+      setResultado(d);
+      if (d.status === "pago") { setItens([]); trackEvent("purchase", { pedido }); }
+    }).catch(() => {});
   }, []);
   useEffect(() => { try { localStorage.setItem(CHAVE, JSON.stringify(itens)); } catch { /* ok */ } }, [itens]);
 
@@ -63,6 +77,15 @@ export function LojaProvider({ children }: { children: ReactNode }) {
   return (
     <LojaCtx.Provider value={ctx}>
       {children}
+      {resultado && (
+        <div className={l.retorno} role="status">
+          <strong>{resultado.status === "pago" ? "Pagamento confirmado!" : "Pedido recebido"}</strong>
+          <span>{resultado.status === "pago"
+            ? `Recebemos ${resultado.total ?? "o seu pagamento"}. A Enfermagem vai chamar você no WhatsApp para marcar o dia.`
+            : "Ainda não recebemos a confirmação do pagamento. Se já pagou, a Enfermagem confere e chama você no WhatsApp."}</span>
+          <button onClick={() => setResultado(null)} aria-label="Fechar aviso">×</button>
+        </div>
+      )}
       {aberto && <Gaveta onFechar={() => setAberto(false)} pagamentoOnline={pagamentoOnline} />}
     </LojaCtx.Provider>
   );
