@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Revista Plano Vacinal · Vittalis Saúde",
     description: "Planejamento vacinal do bebê: calendário completo, benefícios exclusivos e atendimento em casa.",
-    images: [{ url: "/images/revista/gemeos.webp", width: 669, height: 814 }],
+    images: [{ url: "/images/revista/hero-og.jpg", width: 1200, height: 630 }],
     locale: "pt_BR",
     type: "website",
   },

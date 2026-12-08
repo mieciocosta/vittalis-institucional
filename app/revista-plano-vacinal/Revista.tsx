@@ -9,7 +9,8 @@ import {
   AMPLIACAO, API_LOJA, BENEFICIOS, BRINCO, CHAMADA_FINAL, CUIDADO, FAQ, GEL, HERO, HISTORIA, PASSOS, PLANOS, PRINCIPIOS, SEGURANCA, reais,
   type ItemCarrinho, type Opcao, type Plano,
 } from "@/lib/content/revistaPlano";
-import { VIDEOS, VideosFamilias } from "../_landing-vacinas/ProvaSocial";
+import { NotaGoogle, VIDEOS, VideosFamilias } from "../_landing-vacinas/ProvaSocial";
+import { DEPOIMENTOS } from "@/lib/content/vacinacao";
 import { Carrinho, totalCarrinho } from "./Carrinho";
 import r from "./revista.module.css";
 
@@ -168,6 +169,24 @@ export function Revista() {
         intro="Famílias de verdade e a nossa equipe, na clínica e em casa. Toque pra assistir."
         classes={{ secao: r.secao, container: r.container, cabeca: r.cabecaVideos, etiqueta: r.etiqueta, titulo: r.titulo, intro: r.introVideos }}
       />
+
+      {/* ── O QUE AS FAMÍLIAS DIZEM (avaliações reais do Google, como a Beep faz com os depoimentos) ── */}
+      <section className={`${r.secao} ${r.secaoBranca}`}>
+        <div className={r.container}>
+          <p className={r.etiqueta}>O que as famílias dizem</p>
+          <h2 className={r.titulo}>Quem vacina com a gente recomenda</h2>
+          <div className={r.notaLinha}><NotaGoogle /></div>
+          <ul className={r.depoimentos}>
+            {DEPOIMENTOS.map((d) => (
+              <li key={d.autor}>
+                <span className={r.estrelas} aria-hidden>★★★★★</span>
+                <p>{d.texto}</p>
+                <small><strong>{d.autor}</strong> · {d.detalhe}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* ── PLANOS ───────────────────────────────────── */}
       <section id="planos" className={`${r.secao} ${r.secaoPlanos}`}>
