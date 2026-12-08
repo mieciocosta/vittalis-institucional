@@ -1,5 +1,5 @@
 import type { ConteudoLP } from "../_lp/tipos";
-import { FOTO_EQUIPE, FOTO_MAE, IDADES, LEVAR_BASE, PERGUNTA_ENCAMINHAMENTO, PERGUNTA_ONDE, PERGUNTA_PLANO, foto, msgCom, passos } from "../_lp/comum";
+import { FOTO_EQUIPE, IDADES, LEVAR_BASE, PERGUNTA_ENCAMINHAMENTO, PERGUNTA_ONDE, PERGUNTA_PLANO, foto, msgCom, passos } from "../_lp/comum";
 
 // Psicologia Infantil (02/12, pedido da direção). "Psicólogo" é a busca de
 // saúde mais feita em São Luís entre as áreas da clínica (cerca de 1.900 por
@@ -31,7 +31,7 @@ export const C: ConteudoLP = {
     resumo: "Psicologia infantil pelo brincar, para ansiedade, medos, birras intensas, tristeza, comportamento e adaptação à escola, com orientação próxima para os pais. Sala lúdica e equipe de terapias no mesmo endereço.",
     nota: "A equipe de terapias responde e marca o atendimento · Atendimento particular",
     selos: ["🧸 Atendimento pelo brincar", "🤝 Orientação aos pais", "🔒 Sigilo e acolhimento"],
-    foto: foto("psicologia_infantil_01", 1200, 670, "Psicóloga infantil da Vittalis conversando com uma criança na sala lúdica"),
+    foto: foto("psico_capa", 1500, 1000, "Psicóloga infantil da Vittalis brincando com fantoches com uma menina na sala lúdica"),
   },
   identifica: {
     rotulo: "Mãe, a gente sabe como é",
@@ -46,7 +46,7 @@ export const C: ConteudoLP = {
     ],
     frase: "Criança nem sempre consegue dizer o que sente. Muitas vezes ela mostra com o comportamento. Procurar ajuda não é fracasso de mãe: é cuidado.",
     botao: "Quero tirar minhas dúvidas",
-    foto: FOTO_MAE,
+    foto: foto("n_psicologia_infantil", 1536, 1024, "Psicóloga da Vittalis com uma criança usando cartões de emoções"),
   },
   fases: {
     rotulo: "Emoções em cada fase",

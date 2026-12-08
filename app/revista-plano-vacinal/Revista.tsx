@@ -470,7 +470,7 @@ export function Revista() {
               </div>
             </article>
             <article className={r.svCartao}>
-              <img src="/images/otim/n_desenvolvimento_infantil.webp" alt="Terapeuta da Vittalis brincando com uma criança" loading="lazy" />
+              <img src="/images/otim/psico_capa.webp" alt="Psicóloga da Vittalis brincando com fantoches com uma menina" loading="lazy" />
               <div className={r.svVeu} />
               <div className={r.svTexto}>
                 <p className={r.svArea}>🧩 Terapias</p>
