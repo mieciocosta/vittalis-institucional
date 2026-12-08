@@ -156,17 +156,17 @@ export type Beneficio = { titulo: string; texto: string; foto?: string };
 // 08/12, pedido do master ("mais premium"): sem os recortes da revista; cada benefício vira um cartão limpo.
 export const BENEFICIOS: Beneficio[] = [
   { titulo: "Buzzy®", texto: "A abelhinha Buzzy reduz a dor e traz mais conforto.", foto: "/images/revista/beneficio-buzzy.webp" },
-  { titulo: "Vacinação simultânea", texto: "2 vacinadoras ao mesmo tempo, menos dor e menos tempo.", foto: "/images/revista/hero.webp" },
+  { titulo: "Vacinação simultânea", texto: "2 vacinadoras ao mesmo tempo, menos dor e menos tempo.", foto: "/images/revista/beneficio-simultanea.webp" },
   { titulo: "Massagem para as mamães", texto: "Aparelho de massagem para a mamãe durante a vacinação do bebê.", foto: "/images/revista/beneficio-massagem.webp" },
   { titulo: "Brinquedos musicais", texto: "Diversão que acompanha o cuidado.", foto: "/images/revista/beneficio-brinquedos.webp" },
   { titulo: "Ambiente calmo", texto: "Ruído branco e luz suave para acalmar a mãe e o bebê.", foto: "/images/revista/beneficio-calmo.webp" },
-  { titulo: "Atendimento domiciliar", texto: "A equipe vai até a sua casa.", foto: "/images/revista/cadeia-frio.webp" },
+  { titulo: "Atendimento domiciliar", texto: "A equipe vai até a sua casa.", foto: "/images/revista/beneficio-domiciliar.webp" },
   { titulo: "Vacinas importadas", texto: "De laboratórios internacionais.", foto: "/images/revista/beneficio-importadas.webp" },
   { titulo: "Ambiente totalmente climatizado", texto: "Conforto do começo ao fim.", foto: "/images/revista/beneficio-clinica.webp" },
-  { titulo: "Suporte depois do atendimento", texto: "Orientações para a tranquilidade da família depois das consultas e vacinações.", foto: "/images/revista/acompanhamento.webp" },
+  { titulo: "Suporte depois do atendimento", texto: "Orientações para a tranquilidade da família depois das consultas e vacinações.", foto: "/images/revista/beneficio-suporte.webp" },
   { titulo: "Carteira vacinal salva em nuvem", texto: "Sempre à mão, sem risco de perder.", foto: "/images/revista/beneficio-carteira.webp" },
   { titulo: "Agenda virtual", texto: "Todos os agendamentos do bebê até completar o esquema vacinal.", foto: "/images/revista/jornada.webp" },
-  { titulo: "Certificado de coragem", texto: "Depois de cada vacinação, junto com um lindo balão.", foto: "/images/revista/certificado.webp" },
+  { titulo: "Certificado de coragem", texto: "Depois de cada vacinação, junto com um lindo balão.", foto: "/images/revista/beneficio-certificado.webp" },
   { titulo: "Formatura do planejamento vacinal", texto: "Fotos, beca e certificado para celebrar o ciclo completo de proteção.", foto: "/images/revista/beneficio-formatura.webp" },
 ];
 
