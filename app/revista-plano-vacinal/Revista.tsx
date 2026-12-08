@@ -13,6 +13,7 @@ import { VIDEOS, VideosFamilias } from "../_landing-vacinas/ProvaSocial";
 import { CALENDARIOS_SBIM, DEPOIMENTOS } from "@/lib/content/vacinacao";
 import { getByCategory } from "@/lib/specialties";
 import { Carrinho, totalCarrinho } from "./Carrinho";
+import { GuiaVacina, ListaVacinas } from "./VacinaInfo";
 import r from "./revista.module.css";
 
 const SLUG = "revista-plano-vacinal";
@@ -157,7 +158,7 @@ export function Revista() {
       </nav>
 
       {/* ── CAPA (08/12, pedido do master: imagem e vídeo, sem preço na capa, para pais da alta sociedade) ── */}
-      <header className={r.capaImpacto}>
+      <header id="topo" className={r.capaImpacto}>
         {/* 08/12, pedido do master: na capa só a mãe, o pai e o bebê; o cenário do lado esquerdo
             fica desfocado e escuro pro texto, mas as pessoas ficam nítidas. */}
         <img src="/images/revista/capa-familia.webp" alt="Mãe, pai e bebê sorrindo juntos no sofá de casa" className={r.capaImpactoFoto} width={1568} height={882} fetchPriority="high" />
@@ -187,6 +188,7 @@ export function Revista() {
       {/* Um celular só, que desce junto com a página trocando o vídeo de cada capítulo
           (08/12, pedido do master: "o mesmo celular iria descendo"). */}
       <CelularFlutuante />
+      <GuiaVacina />
 
       {/* ── 01 · NOSSA HISTÓRIA, com as famílias que cuidamos ── */}
       <Abertura
@@ -949,7 +951,7 @@ function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano[
               <li key={e.idade}>
                 <span className={r.pvBola}>{n === 0 ? "✦" : n}</span>
                 <small>{n === 0 ? "Ao nascer" : `${n} ${n === 1 ? "mês" : "meses"}`}</small>
-                <p>{vis.map((d) => d.nome.replace(" (nirsevimabe)", "")).join(" · ")}</p>
+                <p><ListaVacinas nomes={vis.map((d) => d.nome)} /></p>
               </li>
             );
           })}
@@ -1075,7 +1077,7 @@ function CalendarioBebe({ onComprar }: { onComprar: () => void }) {
             <li key={e.idade} className={passou ? r.calBebePassou : undefined}>
               <time>{d ? fmt(m) : e.idade}</time>
               {d && <small>{e.idade}</small>}
-              <span>{e.doses.map((x) => x.nome).join(" · ")}</span>
+              <span><ListaVacinas nomes={e.doses.map((x) => x.nome)} claro /></span>
             </li>
           );
         })}
