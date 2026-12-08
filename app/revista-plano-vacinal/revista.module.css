@@ -329,6 +329,63 @@
 .barra strong { display: block; font-size: 18px; color: var(--rv-ouro2); }
 .barraBotao { padding: 13px 22px; background: linear-gradient(180deg, #1fae5b, #138a45); color: #fff; font-size: 16px; white-space: nowrap; }
 
+/* ── Vídeos ── */
+.cabecaVideos { margin-bottom: 18px; }
+.introVideos { margin-top: 8px; font-size: 16px; color: #4a5680; }
+
+/* ── Voltou do pagamento ── */
+.resultadoOk, .resultadoEspera { padding: 14px 18px; font-size: 15.5px; line-height: 1.5; text-align: center; }
+.resultadoOk { background: #dcfce7; color: #14532d; }
+.resultadoEspera { background: #fef3c7; color: #713f12; }
+
+/* ── Carrinho ── */
+.botaoAjuda {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 100%; margin-top: 10px; min-height: 52px; padding: 0 18px;
+  border-radius: 999px; border: 2px solid var(--rv-azul); background: #fff;
+  color: var(--rv-azul); font-weight: 800; font-size: 16px; text-decoration: none;
+}
+.carFundo {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(8, 14, 48, 0.55);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.car {
+  width: min(520px, 100%); max-height: 92dvh; overflow: auto;
+  background: #fff; color: #1b2346;
+  border-radius: 24px 24px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.25);
+}
+.carCab { display: flex; align-items: center; justify-content: space-between; font-size: 19px; color: var(--rv-marinho); }
+.carX { border: 0; background: transparent; font-size: 28px; line-height: 1; color: #6a74a0; cursor: pointer; padding: 2px 6px; }
+.carAdicionado { margin-top: 10px; padding: 9px 12px; border-radius: 12px; background: #dcfce7; color: #14532d; font-weight: 700; font-size: 14.5px; }
+.carVazio { margin: 18px 0 6px; color: #4a5680; font-size: 15.5px; }
+.carItens { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.carItens li { display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; align-items: center; padding: 12px; border-radius: 16px; border: 1px solid #d6e3fb; background: #f6f9ff; }
+.carNome strong { display: block; color: var(--rv-marinho); font-size: 15.5px; }
+.carNome small { display: block; color: #4a5680; font-size: 13.5px; }
+.carTirar { margin-top: 4px; border: 0; background: transparent; padding: 0; color: #b42318; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.carQtd { display: inline-flex; align-items: center; gap: 8px; }
+.carQtd button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #b9cdf3; background: #fff; color: var(--rv-marinho); font-size: 18px; font-weight: 800; cursor: pointer; }
+.carQtd button:disabled { opacity: 0.4; cursor: default; }
+.carValor { grid-column: 1 / -1; text-align: right; color: var(--rv-azul); font-size: 17px; }
+.carTotal { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--rv-marinho); color: #fff; display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+.carTotal strong { font-size: 24px; color: var(--rv-ouro2); }
+.carTotal small { grid-column: 1 / -1; text-align: right; color: #b9c8f2; font-size: 13px; }
+.carResumo { margin-top: 10px; color: #4a5680; font-size: 15px; }
+.carForm { margin-top: 12px; display: grid; gap: 10px; }
+.carForm label { display: grid; gap: 5px; font-size: 14px; font-weight: 700; color: var(--rv-marinho); }
+.carForm label span { font-weight: 500; color: #6a74a0; }
+.carForm input { font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid #b9cdf3; background: #fff; color: #1b2346; }
+.carForm input:focus { outline: 3px solid rgba(29, 79, 184, 0.25); border-color: var(--rv-azul); }
+.notaLgpd { margin-top: 10px; font-size: 12.5px; color: #6a74a0; }
+.carErro { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #fee2e2; color: #991b1b; font-weight: 700; font-size: 14px; }
+.carVoltar { display: block; margin: 12px auto 0; border: 0; background: transparent; color: var(--rv-azul); font-weight: 700; font-size: 14.5px; cursor: pointer; }
+.botaoContratar:disabled { opacity: 0.6; cursor: default; }
+button.botaoContratar { border: 0; cursor: pointer; font-family: inherit; }
+button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
+.carFlutua { display: none; }
+
 /* ── Telas maiores ── */
 @media (min-width: 760px) {
   .capa { padding: 30px 24px 56px; }
@@ -347,11 +404,21 @@
   .passos li span { grid-row: auto; }
   .contratar { padding: 26px 32px; }
   .botaoContratar { max-width: 460px; }
+  .botaoAjuda { max-width: 460px; }
 }
 /* No computador o botão grande do plano e o WhatsApp flutuante do site já
    bastam: a barra fixa fica só no celular (senão ficava embaixo do botão). */
 @media (min-width: 900px) {
   .barra { display: none; }
+  .carFlutua {
+    display: inline-flex; align-items: center; gap: 6px;
+    position: fixed; top: 18px; right: 18px; z-index: 50;
+    padding: 12px 18px; border-radius: 999px; border: 0; cursor: pointer;
+    background: var(--rv-marinho); color: #fff; font: inherit; font-weight: 800; font-size: 15px;
+    box-shadow: 0 12px 28px rgba(18, 29, 99, 0.3);
+  }
+  .carFundo { align-items: center; }
+  .car { border-radius: 24px; }
   .pagina { padding-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

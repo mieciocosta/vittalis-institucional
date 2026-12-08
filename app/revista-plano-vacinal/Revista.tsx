@@ -1,55 +1,88 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
-import { trackEvent } from "@/lib/analytics";
 import { BRAND } from "@/lib/brand";
 import { ENDERECO, WHATSAPP_EXIBICAO } from "@/lib/config/contato";
 import {
-  AMPLIACAO, BENEFICIOS, BRINCO, DESTAQUES, GEL, HISTORIA, LINKS_PAGAMENTO, PASSOS, PLANOS, PRINCIPIOS, reais,
-  type Opcao, type Plano,
+  AMPLIACAO, API_LOJA, BENEFICIOS, BRINCO, DESTAQUES, GEL, HISTORIA, PASSOS, PLANOS, PRINCIPIOS, reais,
+  type ItemCarrinho, type Opcao, type Plano,
 } from "@/lib/content/revistaPlano";
+import { VIDEOS, VideosFamilias } from "../_landing-vacinas/ProvaSocial";
+import { Carrinho, totalCarrinho } from "./Carrinho";
 import r from "./revista.module.css";
 
 const SLUG = "revista-plano-vacinal";
 
-function mensagemContratar(p: Plano, o: Opcao) {
-  return `Olá! Vi a Revista do Plano Vacinal no site e quero contratar o Plano ${p.faixa} · ${o.nome} (${reais(o.total)}, em até ${o.parcelas}x sem juros).`;
+function mensagemDuvida(p: Plano, o: Opcao) {
+  return `Olá! Vi a Revista do Plano Vacinal no site e tenho uma dúvida sobre o Plano ${p.faixa} · ${o.nome} (${reais(o.total)}).`;
 }
 
-/** Botão de contratar: link de pagamento, se existir; senão o WhatsApp com o plano escolhido. */
-function BotaoContratar({ plano, opcao, className, children }: { plano: Plano; opcao: Opcao; className: string; children: React.ReactNode }) {
-  const pagamento = LINKS_PAGAMENTO[plano.id][opcao.id];
-  if (pagamento) {
-    return (
-      <a
-        href={pagamento}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={className}
-        onClick={() => trackEvent("begin_checkout", { plano: `${plano.id}-${opcao.id}` })}
-      >
-        {children}
-      </a>
-    );
-  }
-  return (
-    <LinkWhatsOrigem mensagem={mensagemContratar(plano, opcao)} slug={SLUG} nomeCampanha={`Revista: ${plano.faixa} ${opcao.nome}`} className={className}>
-      {children}
-    </LinkWhatsOrigem>
-  );
+const CHAVE_CARRINHO = "vt_revista_carrinho";
+function lerCarrinho(): ItemCarrinho[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(CHAVE_CARRINHO) || "[]");
+    return Array.isArray(v) ? v.filter((i) => i && i.plano && i.opcao).slice(0, 6) : [];
+  } catch { return []; }
 }
+
+type Resultado = { status: string; total: string; itens: { descricao: string; qtd: number }[] } | null;
 
 export function Revista() {
   const [planoId, setPlanoId] = useState<Plano["id"]>("ate9");
   const [opcaoId, setOpcaoId] = useState<Opcao["id"]>("essencial");
   const plano = PLANOS.find((p) => p.id === planoId)!;
   const opcao = plano.opcoes.find((o) => o.id === opcaoId)!;
-  const temPagamento = Boolean(LINKS_PAGAMENTO[plano.id][opcao.id]);
+  const [carrinho, setCarrinho] = useState<ItemCarrinho[]>([]);
+  const [carrinhoAberto, setCarrinhoAberto] = useState(false);
+  const [pagamentoOnline, setPagamentoOnline] = useState<boolean | null>(null);
+  const [resultado, setResultado] = useState<Resultado>(null);
+  const [acabouDeColocar, setAcabouDeColocar] = useState(false);
+
+  // Carrinho guardado no aparelho (volta do pagamento ou fecha e abre a página)
+  useEffect(() => { setCarrinho(lerCarrinho()); }, []);
+  useEffect(() => {
+    try { localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho)); } catch { /* sem armazenamento: tudo bem */ }
+  }, [carrinho]);
+  // O pagamento pelo site está ligado? (sem o InfiniteTag no VittaHub, só a ajuda da Enfermagem)
+  useEffect(() => {
+    fetch(`${API_LOJA}/status`).then((x) => x.json()).then((d) => setPagamentoOnline(Boolean(d.pagamento_online))).catch(() => setPagamentoOnline(false));
+  }, []);
+  // Voltou do checkout: ?pedido=...&transaction_nsu=...&slug=...
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const pedido = q.get("pedido");
+    if (!pedido) return;
+    const extra = new URLSearchParams();
+    for (const k of ["transaction_nsu", "slug"]) { const v = q.get(k); if (v) extra.set(k, v); }
+    fetch(`${API_LOJA}/pedido/${encodeURIComponent(pedido)}?${extra}`).then((x) => x.json()).then((d) => {
+      if (!d?.status) return;
+      setResultado(d);
+      if (d.status === "pago") setCarrinho([]);
+    }).catch(() => {});
+  }, []);
+
+  const colocarNoCarrinho = () => {
+    setCarrinho((v) => {
+      const i = v.findIndex((it) => it.plano === planoId && it.opcao === opcaoId);
+      if (i >= 0) return v.map((it, k) => (k === i ? { ...it, qtd: Math.min(4, it.qtd + 1) } : it));
+      return [...v, { plano: planoId, opcao: opcaoId, qtd: 1 }];
+    });
+    setAcabouDeColocar(true);
+    setCarrinhoAberto(true);
+  };
+  const qtdCarrinho = carrinho.reduce((s, it) => s + it.qtd, 0);
 
   return (
     <main className={r.pagina}>
+      {resultado && (
+        <div className={resultado.status === "pago" ? r.resultadoOk : r.resultadoEspera} role="status">
+          {resultado.status === "pago"
+            ? <>✅ <strong>Pagamento confirmado!</strong> {resultado.itens.map((i) => i.descricao).join(" + ")} · {resultado.total}. A nossa Enfermagem vai te chamar no WhatsApp pra montar a agenda do bebê. 💙</>
+            : <>⏳ <strong>Ainda não recebemos a confirmação do pagamento.</strong> Se você já pagou, ela chega em instantes. Qualquer dúvida, fale com a Enfermagem no WhatsApp.</>}
+        </div>
+      )}
       {/* ── CAPA ─────────────────────────────────────── */}
       <header className={r.capa}>
         <div className={r.capaTopo}>
@@ -97,6 +130,14 @@ export function Revista() {
           </ul>
         </div>
       </section>
+
+      {/* ── VÍDEOS (07/12, pedido do master: vídeos de vacinação antes dos valores) ── */}
+      <VideosFamilias
+        videos={[VIDEOS.familia, VIDEOS.plano, VIDEOS.casa]}
+        titulo="Veja como é vacinar com a gente"
+        intro="Famílias de verdade e a nossa equipe, na clínica e em casa. Toque pra assistir."
+        classes={{ secao: r.secao, container: r.container, cabeca: r.cabecaVideos, etiqueta: r.etiqueta, titulo: r.titulo, intro: r.introVideos }}
+      />
 
       {/* ── PLANOS ───────────────────────────────────── */}
       <section id="planos" className={`${r.secao} ${r.secaoPlanos}`}>
@@ -170,9 +211,10 @@ export function Revista() {
             <p className={r.escolhido}>
               Você escolheu: <strong>Plano {plano.faixa} · {opcao.nome}</strong> · {reais(opcao.total)} ou {opcao.parcelas}x de {reais(opcao.total / opcao.parcelas)}
             </p>
-            <BotaoContratar plano={plano} opcao={opcao} className={r.botaoContratar}>
-              {temPagamento ? "Contratar e pagar agora" : "Quero contratar este plano"}
-            </BotaoContratar>
+            <button className={r.botaoContratar} onClick={colocarNoCarrinho}>🛒 Colocar no carrinho</button>
+            <LinkWhatsOrigem mensagem={mensagemDuvida(plano, opcao)} slug={SLUG} nomeCampanha={`Revista: dúvida ${plano.faixa}`} className={r.botaoAjuda}>
+              👩‍⚕️ Tirar dúvida com a Enfermagem
+            </LinkWhatsOrigem>
             <p className={r.notaPreco}>
               Valores de dezembro de 2026. Antes de começar, a enfermagem confere a carteira de vacinação do bebê.
             </p>
@@ -252,13 +294,37 @@ export function Revista() {
         </div>
       </footer>
 
-      {/* Barra fixa com o plano escolhido */}
+      {/* Barra fixa: o carrinho (ou o plano escolhido, com o carrinho vazio) */}
       <div className={r.barra}>
-        <span><small>Plano {plano.faixa}</small><strong>{opcao.parcelas}x {reais(opcao.total / opcao.parcelas)}</strong></span>
-        <BotaoContratar plano={plano} opcao={opcao} className={r.barraBotao}>
-          {temPagamento ? "Contratar" : "Quero contratar"}
-        </BotaoContratar>
+        {qtdCarrinho > 0 ? (
+          <>
+            <span><small>🛒 {qtdCarrinho === 1 ? "1 plano no carrinho" : `${qtdCarrinho} planos no carrinho`}</small><strong>{reais(totalCarrinho(carrinho))}</strong></span>
+            <button className={r.barraBotao} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }}>Ver carrinho</button>
+          </>
+        ) : (
+          <>
+            <span><small>Plano {plano.faixa}</small><strong>{opcao.parcelas}x {reais(opcao.total / opcao.parcelas)}</strong></span>
+            <button className={r.barraBotao} onClick={colocarNoCarrinho}>🛒 Colocar no carrinho</button>
+          </>
+        )}
       </div>
+
+      {/* No computador, o carrinho fica num botão flutuante no alto */}
+      {qtdCarrinho > 0 && (
+        <button className={r.carFlutua} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }} aria-label="Abrir o carrinho">
+          🛒 <b>{qtdCarrinho}</b> · {reais(totalCarrinho(carrinho))}
+        </button>
+      )}
+
+      {carrinhoAberto && (
+        <Carrinho
+          itens={carrinho}
+          setItens={setCarrinho}
+          onFechar={() => setCarrinhoAberto(false)}
+          pagamentoOnline={pagamentoOnline}
+          acabouDeColocar={acabouDeColocar}
+        />
+      )}
     </main>
   );
 }

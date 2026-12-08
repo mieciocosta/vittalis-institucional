@@ -101,14 +101,21 @@ export const PLANOS: Plano[] = [
 ];
 
 /**
- * Link de pagamento de cada opção (Cielo, InfinitePay ou Mercado Pago).
- * Vazio = o botão "Quero contratar" abre o WhatsApp da central já com o
- * plano escolhido. Colou o link aqui, o botão leva direto ao pagamento.
+ * Carrinho (07/12, pedido do master: "colocar no carrinho seu plano vacinal e
+ * comprar pelo site ou pedir ajuda à equipe de Enfermagem"). "Comprar pelo
+ * site" chama o VittaHub, que confere os preços na tabela DELE, guarda o pedido
+ * e abre o checkout da InfinitePay. Se mudar a tabela daqui, mude
+ * backend/src/routes/lojaPlano.js do VittaHub também.
  */
-export const LINKS_PAGAMENTO: Record<Plano["id"], Record<Opcao["id"], string>> = {
-  ate9: { maxima: "", essencial: "" },
-  ate18: { maxima: "", essencial: "" },
-};
+export const API_LOJA = "https://vittahub-backend-production.up.railway.app/api/publico/loja-plano";
+
+export type ItemCarrinho = { plano: Plano["id"]; opcao: Opcao["id"]; qtd: number };
+
+export function detalheItem(it: ItemCarrinho) {
+  const plano = PLANOS.find((p) => p.id === it.plano);
+  const opcao = plano?.opcoes.find((o) => o.id === it.opcao);
+  return plano && opcao ? { plano, opcao } : null;
+}
 
 export const DESTAQUES = [
   { icone: "🐝", titulo: "Aparelho europeu Buzzy", texto: "Mais conforto, menos dor." },
@@ -168,8 +175,8 @@ export const BRINCO = {
 
 export const PASSOS = [
   { titulo: "Escolha o plano", texto: "0 a 9 meses ou 0 a 18 meses, com ou sem o anticorpo contra o VSR." },
-  { titulo: "Toque em Quero contratar", texto: "Você fala com a nossa equipe no WhatsApp, já com o plano escolhido." },
-  { titulo: "Pagamento", texto: "À vista ou em até 10x sem juros no cartão de crédito." },
+  { titulo: "Coloque no carrinho", texto: "Confira o plano e o valor antes de seguir." },
+  { titulo: "Compre ou peça ajuda", texto: "Pague pelo site, com Pix ou cartão, ou toque em Pedir ajuda à Enfermagem e fale com a gente no WhatsApp." },
   { titulo: "Agenda do bebê", texto: "A enfermagem confere a carteira de vacinação e marca todas as datas na agenda virtual." },
 ];
 
