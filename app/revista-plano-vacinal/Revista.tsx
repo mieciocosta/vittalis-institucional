@@ -247,6 +247,8 @@ export function Revista() {
       </section>
 
       {/* ── 02 · BENEFÍCIOS, cada um com a sua foto (08/12, "imagens reais dos benefícios") ── */}
+      <Desejo foto="/images/revista/beneficio-simultanea.webp" frase="Agora imagine tudo isso, do primeiro dia aos 18 meses, sem a sua família se preocupar com nada." chamada="Quero esse cuidado para o meu bebê" />
+
       <Abertura
         num="02" capitulo="Benefícios exclusivos" foto="/images/revista/beneficio-calmo.webp"
         titulo={<>Treze cuidados que transformam a vacina em <em>carinho</em></>}
@@ -282,6 +284,8 @@ export function Revista() {
       </section>
 
       {/* ── 03 · APLICAÇÃO DE BRINCO ── */}
+      <Desejo foto="/images/revista/beneficio-formatura.webp" frase="Treze cuidados em cada vacina, e no final a formatura com beca, fotos e certificado." chamada="Quero o plano com tudo isso" />
+
       <Abertura
         num="03" capitulo="Aplicação de brinco" foto="/images/revista/brinco.webp"
         titulo={<>O primeiro <em>brilho</em> da sua princesa</>}
@@ -293,7 +297,7 @@ export function Revista() {
           <div className={r.brGrade}>
             <div className={r.brVitrine}>
               <img className={r.brJoia} src="/images/revista/brinco-joias.webp" alt="Porta-joias com brincos delicados para bebê" loading="lazy" width={800} height={1000} />
-              <img className={r.brBebe} src={BRINCO.foto} alt="Bebê no colo da mãe na aplicação do brinco" loading="lazy" width={1200} height={800} />
+              <img className={r.brBebe} src="/images/revista/brinco-zoom.webp" alt="Brinco de ouro já aplicado na orelhinha da bebê" loading="lazy" width={700} height={700} />
             </div>
             <div>
               <p className={r.lxEtiquetaClara}><span>03</span> {BRINCO.subtitulo}</p>
@@ -314,6 +318,8 @@ export function Revista() {
           </div>
         </div>
       </section>
+
+      <Desejo foto="/images/revista/brinco-zoom.webp" frase="O brinco é a lembrança. A proteção do Plano Vacinal é o presente que fica para a vida toda." chamada="Ver a coleção Plano Vacinal" />
 
       {/* ── 04 · PLANOS VACINAIS: a loja (08/12, "uma verdadeira loja, que gere desejo") ── */}
       <Abertura
@@ -457,6 +463,8 @@ export function Revista() {
       </section>
 
       {/* ── 05 · TODOS OS NOSSOS SERVIÇOS ── */}
+      <Desejo foto="/images/revista/beneficio-carteira.webp" frase="A família escolhe o plano, a Enfermagem cuida de cada data. Vocês só aproveitam." chamada="Escolher o plano do meu bebê" />
+
       <Abertura
         num="05" capitulo="Tudo num lugar só" foto="/images/revista/beneficio-clinica.webp"
         titulo={<>Da primeira vacina a cada fase do <em>crescimento</em></>}
@@ -494,6 +502,8 @@ export function Revista() {
       </section>
 
       {/* ── 06 · SBIm ── */}
+      <Desejo foto="/images/revista/beneficio-calmo.webp" frase="Uma clínica completa ao lado da sua família, e o primeiro passo começa pelo Plano Vacinal." chamada="Começar pelo Plano Vacinal" />
+
       <section id="sbim" className={r.lxSecao}>
         <div className={r.container}>
           <div className={r.sbimTopo}>
@@ -525,6 +535,8 @@ export function Revista() {
       </section>
 
       {/* ── DÚVIDAS FREQUENTES ──────────────────────── */}
+      <Desejo foto="/images/revista/beneficio-certificado.webp" frase="Seguir a SBIm com duas vacinadoras, em casa e com menos dor. É assim que a Vittalis cuida." chamada="Garantir o plano do meu bebê" />
+
       <section id="duvidas" className={r.lxSecaoCreme}>
         <div className={r.container}>
           <p className={r.lxEtiqueta}>Dúvidas frequentes</p>
@@ -744,6 +756,24 @@ function VideoFundo({ src, poster }: { src: string; poster: string }) {
     return () => io.disconnect();
   }, []);
   return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" />;
+}
+
+
+/** Faixa de desejo entre os capítulos (08/12, pedido do master: "gera desejo em todas as páginas, o intuito é
+ *  vender"). Foto pequena, uma frase que leva ao plano, a prova da nota e o botão para a coleção. */
+function Desejo({ foto, frase, chamada }: { foto: string; frase: string; chamada: string }) {
+  return (
+    <aside className={r.desejo}>
+      <div className={`${r.container} ${r.desejoDentro}`}>
+        <img src={foto} alt="" aria-hidden loading="lazy" width={160} height={160} />
+        <div>
+          <p className={r.desejoFrase}>{frase}</p>
+          <p className={r.desejoProva}><span aria-hidden>★★★★★</span> 4,9 no Google · Atendimento em casa · 2 vacinadoras</p>
+        </div>
+        <a href="#escolha" className={r.capaBotaoPrincipal}>{chamada}</a>
+      </div>
+    </aside>
+  );
 }
 
 const VIDEOS_CAPA = [
