@@ -119,18 +119,26 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
   const geral = { mensagem: p.mensagemGeral, slug: p.slug, nomeCampanha: p.nome };
 
   return (
-    <div className={s.pagina}>
+    <div className={`${s.pagina} ${fonteTitulo.variable}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados(variante)) }} />
       <a href="#conteudo" className={s.pular}>Pular para o conteúdo</a>
 
-      <header className={s.topo}>
+      <header className={`${s.topo} ${v.topoFixo}`}>
         <div className={s.topoInterno}>
           <Link href="/" aria-label="Vittalis Saúde, página inicial">
             <Image src="/images/campanhas/logo-topo-compacta.png" alt="Vittalis Saúde" width={600} height={182} className={s.logo} unoptimized loading="eager" />
           </Link>
-          <LinkRastreado href={BRAND.commercialPhoneTel} evento="click_phone" slug={p.slug} nomeCampanha={p.nome} className={s.topoTelefone}>
-            <Ico nome="telefone" tamanho={18} /> {BRAND.commercialPhone}
-          </LinkRastreado>
+          {/* 08/12, pedido do master: os mesmos botões do topo da /vacinas aqui em cima */}
+          <nav className={v.topoAcoes} aria-label="Atalhos">
+            <Link href="/vacinas#loja" className={v.topoLink}>Loja de vacinas</Link>
+            <Link href="/revista-plano-vacinal" className={v.topoLink}>Planos do bebê</Link>
+            <Link href="/vacinas#loja" className={v.topoSacola} aria-label="Ver a loja de vacinas">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2.5 3.5h2.6l2.4 11.2h11l2-8H6.4" /></svg>
+            </Link>
+            <LinkWhatsOrigem {...geral} nomeCampanha={`${p.nome}: topo`} className={v.topoAgendar}>
+              <Ico nome="whats" tamanho={18} /> Agendar vacina
+            </LinkWhatsOrigem>
+          </nav>
         </div>
       </header>
 

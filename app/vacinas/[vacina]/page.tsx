@@ -95,7 +95,7 @@ export default async function PaginaDaVacina({ params }: { params: Promise<{ vac
   ];
 
   return (
-    <div className={s.pagina}>
+    <div className={`${s.pagina} ${fonteTitulo.variable}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dados) }} />
       <a href="#conteudo" className={s.pular}>Pular para o conteúdo</a>
 

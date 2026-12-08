@@ -648,3 +648,14 @@
 
 /* Plano B do formulário: botão do WhatsApp quando o envio falha. */
 .planoB { margin-top: 22px; display: flex; justify-content: center; }
+
+/* ═══ Layout igual ao resto do site (08/12, pedido do master: "essa parte não casa com as demais no layout") ═══
+   Títulos na Plus Jakarta Sans 800 (home, Pediatria, Fono, revista e /vacinas), destaque em turquesa sem itálico,
+   selo turquesa no lugar do dourado. */
+.pagina { --font-display: var(--fonte-tit), "Plus Jakarta Sans", var(--font-body), system-ui, sans-serif; }
+.pagina h1, .pagina h2, .pagina h3 { font-family: var(--font-display); }
+.titulo { font-weight: 800; font-size: clamp(31px, 7.6vw, 54px); line-height: 1.08; letter-spacing: -0.025em; color: #10394a; }
+.titulo em { font-style: normal; color: #0e8a91; }
+.selo { color: #0a6f75; background: #fff; border: 1px solid #cfeaec; letter-spacing: .08em; }
+.secaoTitulo { font-weight: 800; font-size: clamp(26px, 5.6vw, 38px); letter-spacing: -0.02em; color: #10394a; }
+.secaoTitulo em { font-style: normal; color: #0e8a91; }

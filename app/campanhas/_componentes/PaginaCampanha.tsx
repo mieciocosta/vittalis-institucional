@@ -38,7 +38,7 @@ export function PaginaCampanha({ campanha: c }: { campanha: Campanha }) {
   const nome = nomeDaCampanha(c);
 
   return (
-    <div className={s.pagina}>
+    <div className={`${s.pagina} ${fonteTitulo.variable}`}>
       <a href="#conteudo" className={s.pular}>Pular para o conteúdo</a>
 
       <header className={s.topo}>

@@ -87,7 +87,7 @@ export function VacinasFamilia() {
           </Link>
           {/* Botões em cima (08/12, pedido do master: "senti falta de botões em cima") */}
           <a href="#loja" className={s.topoLink}>Loja de vacinas</a>
-          <Link href="/planos-vacinais" className={`${s.topoLink} ${s.topoLink2}`}>Planos do bebê</Link>
+          <Link href="/revista-plano-vacinal" className={`${s.topoLink} ${s.topoLink2}`}>Planos do bebê</Link>
           <BotaoCarrinho />
           <Whats mensagem={MENSAGEM_GERAL} nome="topo" className={s.topoBotao}>Agendar vacina</Whats>
         </div>
