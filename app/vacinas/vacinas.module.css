@@ -248,7 +248,7 @@
   color: #8a6420; background: #fbf1dc; border: 1px solid #f0dfb8;
   padding: 7px 14px; border-radius: 999px; margin: 0 0 18px;
 }
-.fase .faixa::before { content: "🗓"; }
+.fase .faixa::before { content: none; }
 .fase .faseDescricao { border-left: 4px solid var(--tq); padding-left: 18px; margin-bottom: 26px; }
 .fase .listaTitulo { display: flex; align-items: center; gap: 10px; }
 .fase .listaTitulo::after { content: ""; flex: 1; height: 1px; background: #dcebef; }
@@ -646,3 +646,9 @@
   .capa { padding-top: 300px; }
   .capaFoto { top: 0; }
 }
+/* Sem emojis (08/12, pedido do master): a inicial da fase num círculo da marca */
+.faseAtalhoIcone, .procuradaIcone, .faseIcone {
+  font-family: var(--fonte-capa), var(--font-body), sans-serif; font-weight: 800; font-style: normal;
+  color: #fff; background: linear-gradient(135deg, var(--tq), var(--pt2)); display: grid; place-items: center;
+}
+.faseAtalhoIcone, .procuradaIcone { font-size: 20px; }

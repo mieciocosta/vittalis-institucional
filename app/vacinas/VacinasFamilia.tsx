@@ -44,16 +44,14 @@ function SecaoFase({ f, i }: { f: Fase; i: number }) {
         ) : f.imagem ? (
           <Image src={f.imagem} alt={f.alt ?? ""} width={1200} height={900} className={s.faseImagem} sizes="(max-width: 900px) 100vw, 520px" />
         ) : (
-          <div className={s.faseIcone} aria-hidden>{f.icone}</div>
+          <div className={s.faseIcone} aria-hidden>{f.rotulo.replace("Saúde d", "").replace(/^[ao] /, "").charAt(0)}</div>
         )}
         <p className={s.faseFrase}>
-          <span className={s.faseFraseIcone} aria-hidden>{f.frase.icone}</span>
           <span>{f.frase.texto}</span>
         </p>
       </div>
       <div className={s.faseTexto}>
         <h2 id={`t-${f.id}`} className={s.faseNome}>
-          <span className={s.faseNomeIcone} aria-hidden>{f.icone}</span>
           {f.rotulo}
         </h2>
         <p className={s.faseChamada}>{f.titulo}</p>
@@ -98,7 +96,7 @@ export function VacinasFamilia() {
             <div className={s.capaVeu} />
           </div>
           <div className={s.capaConteudo}>
-            <span className={s.capaSelo}>⭐ 4,9 no Google · 💉 Vacinação particular em São Luís</span>
+            <span className={s.capaSelo}>4,9 no Google · Vacinação particular em São Luís</span>
             <h1 id="titulo-capa" className={s.capaTitulo}>
               Vacinas para <em>toda a família</em>
             </h1>
@@ -113,7 +111,7 @@ export function VacinasFamilia() {
           </div>
           <div className={s.capaVideo}>
             <video src="/videos/vacinacao-loop.mp4" poster="/videos/vacinacao-loop.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Momentos de vacinação na clínica Vittalis" />
-            <span>Na Vittalis 💙</span>
+            <span>Na Vittalis</span>
           </div>
         </section>
 
@@ -124,7 +122,7 @@ export function VacinasFamilia() {
           <div className={s.fasesGrade}>
             {FASES.map((f) => (
               <a key={f.id} href={`#${f.id}`} className={s.faseAtalho}>
-                <span className={s.faseAtalhoIcone} aria-hidden>{f.icone}</span>
+                <span className={s.faseAtalhoIcone} aria-hidden>{f.rotulo.replace("Saúde d", "").replace(/^[ao] /, "").charAt(0)}</span>
                 <span className={s.faseAtalhoTexto}>
                   <strong>{f.rotulo}</strong>
                   <small>{f.faixa}</small>
@@ -190,7 +188,6 @@ export function VacinasFamilia() {
           </div>
           <div>
             <h2 id="t-casa" className={s.faseNome}>
-              <span className={s.faseNomeIcone} aria-hidden>🏠</span>
               Vacinação Domiciliar
             </h2>
             <p className={s.faseChamada}>A gente vai até você</p>
@@ -211,7 +208,7 @@ export function VacinasFamilia() {
             {MAIS_PROCURADAS.map((v) => (
               <li key={v.nome}>
                 <a href={`#${v.ancora}`} className={s.procurada}>
-                  <span className={s.procuradaIcone} aria-hidden>{v.icone}</span>
+                  <span className={s.procuradaIcone} aria-hidden>{v.nome.replace(/^Vacinas? (da |do |contra )?/i, "").charAt(0).toUpperCase()}</span>
                   <span>
                     <strong>{v.nome} em São Luís</strong>
                     <small>{v.para}</small>
