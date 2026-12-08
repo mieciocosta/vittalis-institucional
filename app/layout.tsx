@@ -107,7 +107,7 @@ const jsonLd = {
   geo: { "@type": "GeoCoordinates", latitude: -2.4966, longitude: -44.2826 },
   openingHoursSpecification: [
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday"], opens: "08:00", closes: "18:00" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "12:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "16:00" },
   ],
   medicalSpecialty: ["Pediatrics","Gynecology","Dermatology","Pulmonology","Psychology","SpeechTherapy","PhysicalTherapy","OccupationalTherapy"],
   priceRange: "$$$",

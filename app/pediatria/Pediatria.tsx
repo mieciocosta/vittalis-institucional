@@ -463,7 +463,7 @@ export function Pediatria() {
             </div>
             <ul className={s.finalSelos}>
               <li>⭐ {NOTA_GOOGLE.nota} no Google</li>
-              <li>🕗 Seg a sex 8h às 18h · Sáb 8h às 12h</li>
+              <li>🕗 Seg a sex 8h às 18h · Sáb 8h às 16h</li>
               <li>📍 Jardim Renascença, São Luís</li>
             </ul>
           </div>

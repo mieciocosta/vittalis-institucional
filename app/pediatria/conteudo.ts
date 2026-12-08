@@ -87,7 +87,7 @@ export const BUSCAS = [
   { busca: "Pediatra em São Luís", resposta: "Consultório de pediatria no Jardim Renascença, perto da Cohama, do Calhau e da Ponta d'Areia." },
   { busca: "Pediatra particular", resposta: "Consulta particular de 1 hora, com retorno combinado com a família." },
   { busca: "Pediatra para recém-nascido", resposta: "Primeira consulta do bebê logo na primeira semana de vida e puericultura no primeiro ano." },
-  { busca: "Pediatra que atende sábado", resposta: "Atendimento de segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 12h." },
+  { busca: "Pediatra que atende sábado", resposta: "Atendimento de segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 16h." },
   { busca: "Clínica pediátrica e infantil", resposta: "Pediatria, neuropediatria, fono, psicologia infantil, nutrição e terapia ocupacional no mesmo endereço." },
   { busca: "Pediatra e vacinação infantil", resposta: "A caderneta é conferida na consulta e as vacinas são aplicadas na clínica ou em casa." },
   { busca: "Pediatra para TDAH e autismo", resposta: "Avaliação do desenvolvimento e encaminhamento para neuropediatria e terapias da própria Vittalis." },
@@ -134,11 +134,11 @@ export const PERGUNTAS = [
   },
   {
     pergunta: "Qual é o horário de atendimento?",
-    resposta: "De segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 12h.",
+    resposta: "De segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 16h.",
   },
   {
     pergunta: "A pediatria atende aos sábados?",
-    resposta: "Sim. Aos sábados o atendimento é das 8h às 12h. De segunda a sexta, das 8h às 18h.",
+    resposta: "Sim. Aos sábados o atendimento é das 8h às 16h. De segunda a sexta, das 8h às 18h.",
   },
   {
     pergunta: "Onde fica a clínica? Atendem famílias de outros bairros e cidades?",

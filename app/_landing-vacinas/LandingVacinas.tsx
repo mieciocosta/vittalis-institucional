@@ -93,7 +93,7 @@ function dadosEstruturados(slug: SlugVariante) {
       geo: { "@type": "GeoCoordinates", latitude: BRAND.lat, longitude: BRAND.lng },
       openingHoursSpecification: [
         { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
-        { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "12:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "16:00" },
       ],
       areaServed: [
         { "@type": "City", name: "São Luís" },

@@ -52,7 +52,7 @@ export const BUSCAS = [
   { busca: "Clínico geral", resposta: "Check-up, prevenção e acompanhamento da saúde do adulto.", href: "/clinica-geral" },
   { busca: "Musicoterapia", resposta: "Sessões com música para crianças com autismo, TDAH ou atraso.", href: "/musicoterapia" },
   { busca: "Vacinação particular", resposta: "Vacinas para todas as idades, na clínica ou em casa.", href: "/vacinas" },
-  { busca: "Clínica que atende sábado", resposta: "Segunda a sexta, das 8h às 18h, e sábado, das 8h às 12h.", href: "#localizacao" },
+  { busca: "Clínica que atende sábado", resposta: "Segunda a sexta, das 8h às 18h, e sábado, das 8h às 16h.", href: "#localizacao" },
   { busca: "Clínica em São Luís", resposta: "No Jardim Renascença, perto da Cohama, do Calhau e da Ponta d'Areia.", href: "#localizacao" },
 ];
 
@@ -60,7 +60,7 @@ export const PERGUNTAS = [
   { pergunta: "Quais especialidades a Vittalis atende?", resposta: "Pediatria, neuropediatria, ginecologia, clínica geral, dermatologia e pneumologia; psicologia infantil, ABA e adulto, neuropsicologia, psicopedagogia, fonoaudiologia, nutrição, fisioterapia, terapia ocupacional, musicoterapia e neurofeedback; e vacinação particular." },
   { pergunta: "Vocês atendem por plano de saúde?", resposta: "O atendimento é particular. Pelo WhatsApp a equipe explica como funciona cada atendimento e os horários disponíveis." },
   { pergunta: "A vacinação pode ser feita em casa?", resposta: "Sim. A Vittalis tem sala de vacinação na clínica e também equipe que vai até a sua casa, com hora marcada." },
-  { pergunta: "Qual é o horário de atendimento?", resposta: "De segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 12h." },
+  { pergunta: "Qual é o horário de atendimento?", resposta: "De segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 16h." },
   { pergunta: "Onde fica a clínica?", resposta: "Na Av. Coronel Colares Moreira, no Jardim Renascença, em São Luís, perto da Cohama, do Calhau e da Ponta d'Areia." },
   { pergunta: "Atendem adultos e idosos?", resposta: "Sim. Além das crianças, a clínica atende adolescentes, adultos, gestantes e idosos nas consultas, terapias e vacinas." },
   { pergunta: "Como agendar?", resposta: "Pelo WhatsApp. É só tocar em qualquer botão desta página e a equipe responde com os horários disponíveis." },

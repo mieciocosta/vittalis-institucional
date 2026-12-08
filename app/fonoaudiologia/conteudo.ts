@@ -201,6 +201,6 @@ export const PERGUNTAS = [
   },
   {
     pergunta: "Onde fica a clínica e qual o horário?",
-    resposta: "Na Av. Coronel Colares Moreira, no Jardim Renascença, em São Luís. Atendimento de segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 12h. Recebemos famílias de toda a Ilha.",
+    resposta: "Na Av. Coronel Colares Moreira, no Jardim Renascença, em São Luís. Atendimento de segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 16h. Recebemos famílias de toda a Ilha.",
   },
 ];

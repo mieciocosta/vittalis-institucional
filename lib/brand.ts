@@ -68,7 +68,7 @@ export const BRAND = {
   // Horários
   hours: {
     week: "Segunda a Sexta — 08h às 18h",
-    sat: "Sábado — 08h às 12h",
+    sat: "Sábado — 08h às 16h",
   },
   
   // Redes Sociais

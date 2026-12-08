@@ -27,7 +27,7 @@ export const LEVAR_BASE = ["Relatórios da escola ou de outros profissionais, se
 
 export const PERGUNTA_PLANO = { pergunta: "Vocês atendem por plano de saúde? Quanto custa?", resposta: "O atendimento é particular. Pelo WhatsApp a equipe explica como funciona, os horários e os valores." };
 
-export const PERGUNTA_ONDE = { pergunta: "Onde fica a clínica e qual o horário?", resposta: "Na Av. Coronel Colares Moreira, no Jardim Renascença, em São Luís. Atendimento de segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 12h. Recebemos famílias de toda a Ilha." };
+export const PERGUNTA_ONDE = { pergunta: "Onde fica a clínica e qual o horário?", resposta: "Na Av. Coronel Colares Moreira, no Jardim Renascença, em São Luís. Atendimento de segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 16h. Recebemos famílias de toda a Ilha." };
 
 export const PERGUNTA_ENCAMINHAMENTO = { pergunta: "Preciso de encaminhamento ou de laudo para marcar?", resposta: "Não. Você pode agendar direto pelo WhatsApp. Se já tiver relatórios, exames ou laudos, leve no dia." };
 

@@ -94,7 +94,7 @@ export const ENDERECO = {
 
 export const HORARIOS = {
   semana: "Segunda a sexta, das 8h às 18h",
-  sabado: "Sábado, das 8h às 12h",
+  sabado: "Sábado, das 8h às 16h",
 };
 
 function formatarInternacional(numero: string): string {
