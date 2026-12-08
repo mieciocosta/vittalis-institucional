@@ -10,7 +10,8 @@ import {
   type ItemCarrinho, type Opcao, type Plano,
 } from "@/lib/content/revistaPlano";
 import { NotaGoogle, VIDEOS, VideosFamilias } from "../_landing-vacinas/ProvaSocial";
-import { DEPOIMENTOS } from "@/lib/content/vacinacao";
+import { CALENDARIOS_SBIM, DEPOIMENTOS } from "@/lib/content/vacinacao";
+import { getByCategory } from "@/lib/specialties";
 import { Carrinho, totalCarrinho } from "./Carrinho";
 import r from "./revista.module.css";
 
@@ -106,9 +107,11 @@ export function Revista() {
         <div className={r.topoDentro}>
           <img src="/images/logo-vertical.png" alt="Vittalis Saúde" className={r.topoLogo} />
           <div className={r.topoLinks}>
-            <a href="#como-funciona">Como funciona</a>
-            <a href="#planos">Planos e valores</a>
-            <a href="#duvidas">Dúvidas</a>
+            <a href="#historia">História</a>
+            <a href="#beneficios">Benefícios</a>
+            <a href="#escolha">Planos e valores</a>
+            <a href="#sbim">SBIm</a>
+            <a href="#servicos">Serviços</a>
           </div>
           <button className={r.topoCarrinho} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }} aria-label="Abrir o carrinho">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2.5 3.5h2.6l2.4 11.2h11l2-8H6.4" /></svg>{qtdCarrinho > 0 && <b>{qtdCarrinho}</b>}
@@ -157,28 +160,11 @@ export function Revista() {
         </div>
       </header>
 
-      {/* Ordem da revista (08/12, pedido do master): capa e benefícios exclusivos, nossa história, brinco, planos, benefícios; depois vídeos, avaliações e como funciona. */}
-      {/* ── CUIDADO QUE VAI ATÉ VOCÊ ─────────────────── */}
-      <section className={r.secao}>
-        <div className={r.container}>
-          <p className={r.etiqueta}>Cuidado que vai até você</p>
-          <h2 className={r.titulo}>Vacinar o seu bebê pode ser leve</h2>
-          <ul className={r.cuidado}>
-            {CUIDADO.map((c, i) => (
-              <li key={c.titulo}>
-                <span className={r.cuidadoIcone} aria-hidden><IconeCuidado n={i} /></span>
-                <strong>{c.titulo}</strong>
-                <span>{c.texto}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
+      {/* Ordem (08/12, pedido do master): 1 capa com imagem e vídeo, 2 história com as famílias, 3 benefícios, 4 brinco, 5 planos, depois SBIm e todos os serviços. */}
       {/* ── NOSSA HISTÓRIA ──────────────────────────── */}
-      <section className={r.secao}>
+      <section id="historia" className={r.secao}>
         <div className={r.container}>
-          <p className={r.etiqueta}>Nossa história</p>
+          <p className={r.etiqueta}><span className={r.capitulo}>01</span> Nossa história</p>
           <h2 className={r.titulo}>Vacinação humanizada desde 2019</h2>
           <div className={r.historia}>
             {HISTORIA.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}
@@ -193,12 +179,100 @@ export function Revista() {
         </div>
       </section>
 
+      {/* ── VÍDEOS (07/12, pedido do master: vídeos de vacinação antes dos valores) ── */}
+      <VideosFamilias
+        videos={[VIDEOS.familia, VIDEOS.plano, VIDEOS.casa]}
+        titulo="As famílias que cuidamos"
+        intro="Clientes de verdade contando como foi, na clínica e em casa. Toque pra assistir."
+        classes={{ secao: r.secao, container: r.container, cabeca: r.cabecaVideos, etiqueta: r.etiqueta, titulo: r.titulo, intro: r.introVideos }}
+      />
+
+      {/* ── O QUE AS FAMÍLIAS DIZEM (avaliações reais do Google, como a Beep faz com os depoimentos) ── */}
+      <section className={`${r.secao} ${r.secaoBranca}`}>
+        <div className={r.container}>
+          <p className={r.etiqueta}>O que as famílias dizem</p>
+          <h2 className={r.titulo}>Quem vacina com a gente recomenda</h2>
+          <div className={r.notaLinha}><NotaGoogle /></div>
+          <ul className={r.depoimentos}>
+            {DEPOIMENTOS.map((d) => (
+              <li key={d.autor}>
+                <span className={r.estrelas} aria-hidden>★★★★★</span>
+                <p>{d.texto}</p>
+                <small><strong>{d.autor}</strong> · {d.detalhe}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── CUIDADO QUE VAI ATÉ VOCÊ ─────────────────── */}
+      <section id="beneficios" className={r.secao}>
+        <div className={r.container}>
+          <p className={r.etiqueta}><span className={r.capitulo}>02</span> Nossos benefícios</p>
+          <h2 className={r.titulo}>Vacinar o seu bebê pode ser leve</h2>
+          <ul className={r.cuidado}>
+            {CUIDADO.map((c, i) => (
+              <li key={c.titulo}>
+                <span className={r.cuidadoIcone} aria-hidden><IconeCuidado n={i} /></span>
+                <strong>{c.titulo}</strong>
+                <span>{c.texto}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── BENEFÍCIOS ───────────────────────────────── */}
+      <section className={`${r.secao} ${r.secaoEscura}`}>
+        <div className={r.container}>
+          <p className={r.etiquetaClara}>Porque somos referência</p>
+          <h2 className={r.tituloClaro}>Alguns dos nossos benefícios</h2>
+          <ul className={r.beneficios}>
+            {BENEFICIOS.map((b, i) => (
+              <li key={b.titulo} className={b.foto ? r.beneficioFoto : undefined}>
+                {b.foto && <img src={b.foto} alt="" loading="lazy" />}
+                <span className={r.beneficioNum} aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+                <strong>{b.titulo}</strong>
+                <span>{b.texto}</span>
+              </li>
+            ))}
+          </ul>
+          <div className={r.gel}>
+            <img src={GEL.foto} alt="Bebê com gel adesivo na testa" loading="lazy" />
+            <div>
+              <h3>{GEL.titulo}</h3>
+              <p>{GEL.texto}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── SEGURANÇA EM 3 PASSOS ────────────────────── */}
+      <section id="como-funciona" className={`${r.secao} ${r.secaoBranca}`}>
+        <div className={r.container}>
+          <p className={r.etiqueta}>Como funciona</p>
+          <h2 className={r.titulo}>A segurança que você merece, no ambiente em que você confia</h2>
+          <ol className={r.seguranca}>
+            {SEGURANCA.map((s, i) => (
+              <li key={s.titulo}>
+                <img src={s.foto} alt="" loading="lazy" width={1200} height={800} />
+                <div>
+                  <span className={r.segNumero}>{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{s.titulo}</h3>
+                  <p>{s.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* ── BRINCO ───────────────────────────────────── */}
-      <section className={`${r.secao} ${r.secaoRosa}`}>
+      <section id="brinco" className={`${r.secao} ${r.secaoRosa}`}>
         <div className={`${r.container} ${r.brinco}`}>
           <img src={BRINCO.foto} alt="Menina sorrindo com brinco e ursinho" loading="lazy" />
           <div>
-            <p className={r.etiquetaRosa}>{BRINCO.subtitulo}</p>
+            <p className={r.etiquetaRosa}><span className={r.capitulo}>03</span> {BRINCO.subtitulo}</p>
             <h2 className={r.tituloRosa}>{BRINCO.titulo}</h2>
             <ul>{BRINCO.itens.map((i) => <li key={i}>{i}</li>)}</ul>
             <LinkWhatsOrigem
@@ -216,7 +290,7 @@ export function Revista() {
       {/* ── ESCOLHA RÁPIDA: os 4 planos lado a lado, cada um com o botão de comprar ── */}
       <section id="escolha" className={`${r.secao} ${r.secaoEscolha}`}>
         <div className={r.container}>
-          <p className={`${r.etiqueta} ${r.centro}`}>Promoção de dezembro</p>
+          <p className={`${r.etiqueta} ${r.centro}`}><span className={r.capitulo}>04</span> Planos Vacinais · promoção de dezembro</p>
           <h2 className={`${r.titulo} ${r.centro}`}>Qual plano é o do seu bebê?</h2>
           <p className={r.escolhaSub}>Escolha a faixa de idade. Quer a proteção mais completa? Inclua o anticorpo contra o VSR, que protege contra a bronquiolite.</p>
           <div className={r.premiumGrade}>
@@ -321,77 +395,6 @@ export function Revista() {
         </div>
       </section>
 
-      {/* ── BENEFÍCIOS ───────────────────────────────── */}
-      <section className={`${r.secao} ${r.secaoEscura}`}>
-        <div className={r.container}>
-          <p className={r.etiquetaClara}>Porque somos referência</p>
-          <h2 className={r.tituloClaro}>Alguns dos nossos benefícios</h2>
-          <ul className={r.beneficios}>
-            {BENEFICIOS.map((b, i) => (
-              <li key={b.titulo} className={b.foto ? r.beneficioFoto : undefined}>
-                {b.foto && <img src={b.foto} alt="" loading="lazy" />}
-                <span className={r.beneficioNum} aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-                <strong>{b.titulo}</strong>
-                <span>{b.texto}</span>
-              </li>
-            ))}
-          </ul>
-          <div className={r.gel}>
-            <img src={GEL.foto} alt="Bebê com gel adesivo na testa" loading="lazy" />
-            <div>
-              <h3>{GEL.titulo}</h3>
-              <p>{GEL.texto}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── VÍDEOS (07/12, pedido do master: vídeos de vacinação antes dos valores) ── */}
-      <VideosFamilias
-        videos={[VIDEOS.familia, VIDEOS.plano, VIDEOS.casa]}
-        titulo="Veja como é vacinar com a gente"
-        intro="Famílias de verdade e a nossa equipe, na clínica e em casa. Toque pra assistir."
-        classes={{ secao: r.secao, container: r.container, cabeca: r.cabecaVideos, etiqueta: r.etiqueta, titulo: r.titulo, intro: r.introVideos }}
-      />
-
-      {/* ── O QUE AS FAMÍLIAS DIZEM (avaliações reais do Google, como a Beep faz com os depoimentos) ── */}
-      <section className={`${r.secao} ${r.secaoBranca}`}>
-        <div className={r.container}>
-          <p className={r.etiqueta}>O que as famílias dizem</p>
-          <h2 className={r.titulo}>Quem vacina com a gente recomenda</h2>
-          <div className={r.notaLinha}><NotaGoogle /></div>
-          <ul className={r.depoimentos}>
-            {DEPOIMENTOS.map((d) => (
-              <li key={d.autor}>
-                <span className={r.estrelas} aria-hidden>★★★★★</span>
-                <p>{d.texto}</p>
-                <small><strong>{d.autor}</strong> · {d.detalhe}</small>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ── SEGURANÇA EM 3 PASSOS ────────────────────── */}
-      <section id="como-funciona" className={`${r.secao} ${r.secaoBranca}`}>
-        <div className={r.container}>
-          <p className={r.etiqueta}>Como funciona</p>
-          <h2 className={r.titulo}>A segurança que você merece, no ambiente em que você confia</h2>
-          <ol className={r.seguranca}>
-            {SEGURANCA.map((s, i) => (
-              <li key={s.titulo}>
-                <img src={s.foto} alt="" loading="lazy" width={1200} height={800} />
-                <div>
-                  <span className={r.segNumero}>{String(i + 1).padStart(2, "0")}</span>
-                  <h3>{s.titulo}</h3>
-                  <p>{s.texto}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       {/* ── COMO CONTRATAR ───────────────────────────── */}
       <section className={r.secao}>
         <div className={r.container}>
@@ -404,7 +407,71 @@ export function Revista() {
           </ol>
           <div className={r.formatura}>
             <img src="/images/revista/certificado.webp" alt="Bebê com o certificado de coragem" loading="lazy" />
-            <p><strong>Você é muito corajoso!</strong> Cada vacina vira uma conquista, com certificado e balão.</p>
+            <div>
+              <strong>Você é muito corajoso!</strong>
+              <p>Cada vacina vira uma conquista. As duas vacinadoras entregam o Certificado de Coragem e um balão, e no fim do plano o bebê ganha a formatura, com foto, beca e certificado.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 05 · SBIm (08/12, pedido do master: "dizer e mostrar que seguimos as diretrizes da SBIm") ── */}
+      <section id="sbim" className={`${r.secao} ${r.secaoSbim}`}>
+        <div className={r.container}>
+          <div className={r.sbimTopo}>
+            <div>
+              <p className={r.etiqueta}><span className={r.capitulo}>05</span> Diretrizes oficiais</p>
+              <h2 className={r.titulo}>O calendário do seu bebê segue a SBIm</h2>
+              <p className={r.sbimTexto}>Cada vacina do plano tem a idade e o intervalo recomendados pela Sociedade Brasileira de Imunizações (SBIm) e pelo Ministério da Saúde. Antes de começar, a nossa Enfermagem confere a carteira de vacinação e ajusta o calendário ao que o bebê já tomou.</p>
+            </div>
+            <ul className={r.sbimPilares}>
+              <li><strong>Idade certa</strong><span>Cada dose no mês que a SBIm recomenda</span></li>
+              <li><strong>Intervalos respeitados</strong><span>Entre as doses da mesma vacina</span></li>
+              <li><strong>Carteira conferida</strong><span>Pela Enfermagem, antes da 1ª dose</span></li>
+              <li><strong>Cadeia de frio</strong><span>Vacina guardada e levada entre 2 °C e 8 °C</span></li>
+            </ul>
+          </div>
+          <p className={r.sbimDocs}>Consulte os calendários oficiais da SBIm:</p>
+          <ul className={r.sbimGrade}>
+            {CALENDARIOS_SBIM.map((c) => (
+              <li key={c.titulo}>
+                <a href={c.url} target="_blank" rel="noopener noreferrer">
+                  <span className={r.sbimSigla} aria-hidden>{c.sigla}</span>
+                  <span><strong>{c.titulo}</strong><small>{c.para}</small></span>
+                  <em>Abrir PDF</em>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── 06 · TODOS OS NOSSOS SERVIÇOS (08/12, pedido do master: "lista de todos os nossos serviços") ── */}
+      <section id="servicos" className={`${r.secao} ${r.secaoBranca}`}>
+        <div className={r.container}>
+          <p className={r.etiqueta}><span className={r.capitulo}>06</span> Tudo num lugar só</p>
+          <h2 className={r.titulo}>Todos os nossos serviços</h2>
+          <p className={r.servicosSub}>Da primeira vacina às consultas e terapias: a Vittalis acompanha o crescimento do seu filho.</p>
+          <div className={r.servicos}>
+            <div className={r.servicosGrupo}>
+              <h3>Vacinação</h3>
+              <ul>
+                <li><a href="#escolha">Planos Vacinais do bebê</a></li>
+                <li><Link href="/vacinas">Vacinas avulsas para toda a família</Link></li>
+                <li><Link href="/pacotes-de-vacinas">Pacotes de vacinas</Link></li>
+                <li><Link href="/vacinas">Vacinação em casa ou na clínica</Link></li>
+                <li><a href="#brinco">Aplicação de brinco humanizada</a></li>
+                <li><a href="#beneficios">Gel adesivo para aliviar a febre</a></li>
+              </ul>
+            </div>
+            <div className={r.servicosGrupo}>
+              <h3>Consultas médicas</h3>
+              <ul>{getByCategory("medica").map((e) => <li key={e.slug}><Link href={`/${e.slug}`}>{e.name}</Link></li>)}</ul>
+            </div>
+            <div className={r.servicosGrupo}>
+              <h3>Terapias</h3>
+              <ul>{getByCategory("terapia").map((e) => <li key={e.slug}><Link href={`/${e.slug}`}>{e.name}</Link></li>)}</ul>
+            </div>
           </div>
         </div>
       </section>

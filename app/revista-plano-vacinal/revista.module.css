@@ -874,3 +874,82 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
   .premiumPor strong { font-size: 36px; }
   .premiumInclui { flex-direction: column; align-items: flex-start; max-width: 340px; }
 }
+
+/* Certificado de Coragem em destaque (08/12, foto nova do ChatGPT no lugar do recorte da revista) */
+.formatura.formatura { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; padding: 0; overflow: hidden; border: 1px solid rgba(233,213,166,.4); margin-top: 34px; }
+.formatura.formatura img { width: 100%; height: 100%; min-height: 280px; aspect-ratio: 3 / 2; border-radius: 0; }
+.formatura.formatura > div { padding: 26px 28px 26px 0; }
+.formatura.formatura strong { font-size: 30px; margin-bottom: 10px; }
+.formatura.formatura p { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.85); }
+@media (max-width: 720px) {
+  .formatura.formatura { grid-template-columns: 1fr; gap: 0; }
+  .formatura.formatura img { min-height: 0; }
+  .formatura.formatura > div { padding: 20px 20px 24px; }
+  .formatura.formatura strong { font-size: 25px; }
+}
+
+/* ── Capítulos da revista (08/12: 01 história, 02 benefícios, 03 brinco, 04 planos, 05 SBIm, 06 serviços) ── */
+.capitulo {
+  display: inline-grid; place-items: center; min-width: 30px; height: 30px; margin-right: 10px; padding: 0 6px;
+  border: 1px solid currentColor; border-radius: 999px; font-size: 12px; letter-spacing: .04em; vertical-align: middle;
+}
+
+/* ── 05 · SBIm ── */
+.secaoSbim { background: linear-gradient(180deg, #f7f3ec 0%, #fff 100%); }
+.sbimTopo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.sbimTexto { margin: 14px 0 0; font-size: 17px; line-height: 1.65; color: #3f4c53; }
+.sbimPilares { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sbimPilares li {
+  background: #0d2b3a; color: #fff; border-radius: 16px; padding: 18px 16px; display: flex; flex-direction: column; gap: 4px;
+  border: 1px solid rgba(233,213,166,.35);
+}
+.sbimPilares strong { color: #e9d5a6; font-size: 16px; }
+.sbimPilares span { font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.8); }
+.sbimDocs { margin: 38px 0 14px; font-weight: 700; color: #0d2b3a; }
+.sbimGrade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sbimGrade a {
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: 4px 14px; align-items: center;
+  padding: 16px; border-radius: 16px; background: #fff; border: 1px solid #e8dcc0; text-decoration: none; color: #0d2b3a;
+  box-shadow: 0 10px 24px -18px rgba(13,43,58,.45); transition: transform .15s, border-color .15s;
+}
+.sbimGrade a:hover { transform: translateY(-2px); border-color: #b8913f; }
+.sbimGrade strong { display: block; font-size: 15px; }
+.sbimGrade small { display: block; font-size: 13px; color: #5d6b72; line-height: 1.4; }
+.sbimGrade em { grid-column: 2; font-style: normal; font-size: 12.5px; font-weight: 700; color: #b8913f; text-decoration: underline; text-underline-offset: 3px; }
+.sbimSigla {
+  grid-row: 1 / span 2; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px;
+  background: linear-gradient(135deg, #e9d5a6, #b8913f); color: #0d2b3a; font-weight: 800; font-size: 14px;
+}
+
+/* ── 06 · Todos os serviços ── */
+.servicosSub { margin: 12px 0 0; font-size: 17px; color: #3f4c53; }
+.servicos { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.servicosGrupo { border-radius: 20px; border: 1px solid #e8dcc0; background: #fcfaf5; padding: 22px 22px 18px; }
+.servicosGrupo h3 { margin: 0 0 12px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #b8913f; }
+.servicosGrupo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.servicosGrupo a {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0;
+  border-bottom: 1px solid #efe6d3; color: #0d2b3a; text-decoration: none; font-weight: 600; font-size: 15px;
+}
+.servicosGrupo li:last-child a { border-bottom: 0; }
+.servicosGrupo a::after { content: "›"; color: #b8913f; font-size: 20px; line-height: 1; }
+.servicosGrupo a:hover { color: #b8913f; }
+
+@media (max-width: 860px) {
+  .sbimTopo { grid-template-columns: 1fr; gap: 24px; }
+  .sbimGrade, .servicos { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .sbimPilares { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sbimPilares li { padding: 14px 12px; }
+}
+
+/* Gel com a foto nova (08/12): foto inteira, 3:2, maior */
+.gel.gel { padding: 0; overflow: hidden; gap: 0; border: 1px solid rgba(233,213,166,.6); margin-top: 26px; }
+.gel.gel img { height: auto; aspect-ratio: 3 / 2; border-radius: 0; }
+.gel.gel > div { padding: 20px 22px 22px; }
+.gel.gel h3 { font-size: 24px; }
+@media (min-width: 760px) {
+  .gel.gel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .gel.gel > div { padding: 24px 30px; }
+}

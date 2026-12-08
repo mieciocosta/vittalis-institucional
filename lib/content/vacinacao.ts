@@ -355,3 +355,13 @@ export const PERGUNTAS_SEO: Pergunta[] = [
     resposta: "Sim. Organizamos as vacinas do adulto e do 50+, como gripe, pneumocócica, herpes-zóster e VSR, a partir da carteira de vacinação.",
   },
 ];
+
+/** Calendários oficiais da SBIm 2026-27 (só o link pro PDF: o conteúdo é da SBIm). Usado em /vacinas e na revista. */
+export const CALENDARIOS_SBIM = [
+  { sigla: "0-10", titulo: "Criança", para: "Do nascimento aos 10 anos", url: "https://sbim.org.br/images/crianca-Calend-SBIm-2026-27-260619.pdf_2026-06-19.pdf" },
+  { sigla: "0-19", titulo: "Criança e adolescente", para: "Do nascimento aos 19 anos", url: "https://sbim.org.br/images/calend-0-19-2026-27-260617.pdf_2026-06-19.pdf" },
+  { sigla: "20+", titulo: "Adulto", para: "De 20 a 59 anos", url: "https://sbim.org.br/images/adulto-Calend-SBIm-2026-27-260422.pdf_2026-04-22.pdf" },
+  { sigla: "60+", titulo: "Idoso", para: "A partir dos 60 anos", url: "https://sbim.org.br/images/idoso-Calend-SBIm-2026-27-260204-260422.pdf_2026-04-22.pdf" },
+  { sigla: "+", titulo: "Pacientes especiais", para: "Doenças crônicas, imunidade baixa, câncer, HIV e outros", url: "https://sbim.org.br/images/calend-vacinacao-pacientes-especiais-2026-27-260626.pdf_2026-06-29.pdf" },
+  { sigla: "0-100", titulo: "Calendário da família", para: "Todas as idades num só documento", url: "https://sbim.org.br/images/calend-sbim-0-100-2026-27-260619.pdf_2026-06-19.pdf" },
+];
