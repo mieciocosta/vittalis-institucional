@@ -145,16 +145,18 @@ export function Revista() {
               <li><IconeCheck /> 4,9 no Google</li>
             </ul>
           </div>
-          <VideosCapa />
         </div>
       </header>
+
+      {/* Um celular só, que desce junto com a página trocando o vídeo de cada capítulo
+          (08/12, pedido do master: "o mesmo celular iria descendo"). */}
+      <CelularFlutuante />
 
       {/* ── 01 · NOSSA HISTÓRIA, com as famílias que cuidamos ── */}
       <Abertura
         num="01" capitulo="Nossa história" foto="/images/revista/hero.webp"
         titulo={<>Quem cuida do seu bebê também cuida de <em>você</em></>}
         frase="Duas vacinadoras, o tempo que for preciso e um carinho que as famílias de São Luís conhecem desde 2019."
-        video={{ src: "/videos/vacinacao-clinica.mp4", poster: "/videos/vacinacao-clinica.jpg", legenda: "Na clínica" }}
       />
       {/* 01 · NOSSA HISTÓRIA (08/12, pedido do master: "essa parte está muito simples").
           Colagem de fotos com o selo de 2019, texto de revista com letra capitular, números da casa,
@@ -249,7 +251,6 @@ export function Revista() {
         num="02" capitulo="Benefícios exclusivos" foto="/images/revista/beneficio-calmo.webp"
         titulo={<>Treze cuidados que transformam a vacina em <em>carinho</em></>}
         frase="Menos dor, mais calma e um ambiente pensado para a mãe e para o bebê, do começo ao fim."
-        video={{ src: "/videos/vacinacao-crianca.mp4", poster: "/videos/vacinacao-crianca.jpg", legenda: "2 vacinadoras, menos dor" }}
       />
       <section id="beneficios" className={r.lxSecao}>
         <div className={r.container}>
@@ -319,7 +320,6 @@ export function Revista() {
         num="04" capitulo="A coleção Plano Vacinal" foto="/images/revista/beneficio-formatura.webp"
         titulo={<>Do primeiro dia à <em>formatura</em></>}
         frase="Cada vacina no mês certo, em casa, com a mesma equipe, até o dia de celebrar com beca e certificado."
-        video={{ src: "/videos/vacinacao-plano-vacinal.mp4", poster: "/videos/vacinacao-plano-vacinal.jpg", legenda: "Tudo planejado" }}
       />
       <section id="escolha" className={r.lxLoja}>
         <div className={r.container}>
@@ -348,50 +348,91 @@ export function Revista() {
       </section>
 
       {/* ── DETALHES DE CADA PLANO + COMO CONTRATAR (organizado: só o calendário e os 4 passos) ── */}
-      <section id="planos" className={r.lxSecao}>
+      {/* DETALHES (08/12, "muito morto, não gera desejo"): o quanto o plano compensa em barras, cada mês num
+          cartão com o valor avulso e o "como contratar" numa faixa escura com os passos ligados. */}
+      <section id="planos" className={r.dtSecao}>
         <div className={r.container}>
           <div className={r.lxCabeca}>
             <p className={r.lxEtiqueta}>Detalhes de cada plano</p>
             <h2 className={r.lxTitulo}>Cada vacina, no <em>mês certo</em></h2>
-            <p className={r.lxSub}>O valor de cada vacina avulsa, para você ver o quanto o plano compensa.</p>
+            <p className={r.lxSub}>Veja quanto custaria cada vacina avulsa e quanto a sua família economiza no plano.</p>
           </div>
-          <div className={r.lxAbas} role="tablist" aria-label="Faixa do plano">
-            {PLANOS.map((p) => (
-              <button key={p.id} role="tab" aria-selected={p.id === planoId} className={p.id === planoId ? r.lxAbaAtiva : r.lxAba} onClick={() => setPlanoId(p.id)}>
-                Plano {p.faixa}
-              </button>
-            ))}
-          </div>
-          <ol className={r.lxCalendario}>
-            {plano.etapas.map((e) => (
-              <li key={e.idade}>
-                <span className={r.lxIdade}>{e.idade}</span>
-                <ul>
-                  {e.doses.map((d) => (
-                    <li key={d.nome}>
-                      <span>{d.nome}{d.nota && <em> ({d.nota})</em>}{d.soMaxima && <em> · com o anticorpo do VSR</em>}</span>
-                      {d.valor ? <b>{reais(d.valor)}</b> : null}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
-          <div className={r.lxResumoPlano}>
-            <p>Plano {plano.faixa}: de <s>{reais(opcao.de)}</s> por <strong>{opcao.parcelas}x de {reais(opcao.total / opcao.parcelas)}</strong> ou {reais(opcao.avista)} à vista no Pix</p>
-            <button className={r.lxBotaoEscuro} onClick={colocarNoCarrinho}>Colocar na sacola</button>
+          <div className={r.dtControles}>
+            <div className={r.dtAbas} role="tablist" aria-label="Faixa do plano">
+              {PLANOS.map((p) => (
+                <button key={p.id} role="tab" aria-selected={p.id === planoId} className={p.id === planoId ? r.dtAbaAtiva : undefined} onClick={() => setPlanoId(p.id)}>
+                  Plano {p.faixa}
+                </button>
+              ))}
+            </div>
+            <div className={r.dtAbas} role="tablist" aria-label="Anticorpo contra o VSR">
+              <button role="tab" aria-selected={opcaoId === "maxima"} className={opcaoId === "maxima" ? r.dtAbaAtiva : undefined} onClick={() => setOpcaoId("maxima")}>Com anticorpo</button>
+              <button role="tab" aria-selected={opcaoId === "essencial"} className={opcaoId === "essencial" ? r.dtAbaAtiva : undefined} onClick={() => setOpcaoId("essencial")}>Sem anticorpo</button>
+            </div>
           </div>
 
-          <div className={r.lxCabeca} style={{ marginTop: 110 }}>
-            <p className={r.lxEtiqueta}>Simples assim</p>
-            <h2 className={r.lxTitulo}>Como <em>contratar</em></h2>
+          <div className={r.dtCompara}>
+            <div className={r.dtBarras}>
+              <div>
+                <p><span>Vacinas avulsas</span><b>{reais(opcao.de)}</b></p>
+                <i className={r.dtBarraAvulsa} style={{ width: "100%" }} />
+              </div>
+              <div>
+                <p><span>No Plano Vacinal, no Pix</span><b>{reais(opcao.avista)}</b></p>
+                <i className={r.dtBarraPlano} style={{ width: `${Math.round((opcao.avista / opcao.de) * 100)}%` }} />
+              </div>
+              <div>
+                <p><span>No cartão, em {opcao.parcelas}x sem juros</span><b>{opcao.parcelas}x {reais(opcao.total / opcao.parcelas)}</b></p>
+                <i className={r.dtBarraCartao} style={{ width: `${Math.round((opcao.total / opcao.de) * 100)}%` }} />
+              </div>
+            </div>
+            <div className={r.dtEconomia}>
+              <small>A sua família economiza</small>
+              <strong>{reais(opcao.de - opcao.avista)}</strong>
+              <span>{Math.round((1 - opcao.avista / opcao.de) * 100)}% a menos que as vacinas avulsas</span>
+              <button className={r.capaBotaoPrincipal} onClick={colocarNoCarrinho}>Colocar na sacola</button>
+            </div>
           </div>
-          <ol className={r.lxPassos}>
-            {PASSOS.map((p, i) => (
-              <li key={p.titulo}><span>{String(i + 1).padStart(2, "0")}</span><strong>{p.titulo}</strong><small>{p.texto}</small></li>
-            ))}
+
+          <ol className={r.dtMeses}>
+            {plano.etapas.map((e) => {
+              const visiveis = e.doses.filter((d) => opcaoId === "maxima" || !d.soMaxima);
+              const soma = visiveis.reduce((n, d) => n + (d.valor ?? 0), 0);
+              const n = mesesDaIdade(e.idade);
+              return (
+                <li key={e.idade} className={n === 0 ? r.dtMesNascer : undefined}>
+                  <div className={r.dtMesTopo}>
+                    <b>{n === 0 ? "✦" : n}</b>
+                    <span>{n === 0 ? "Ao nascer" : n === 1 ? "mês" : "meses"}</span>
+                  </div>
+                  <ul>
+                    {visiveis.map((d) => (
+                      <li key={d.nome} className={d.soMaxima ? r.dtAnticorpo : undefined}>
+                        <span>{d.nome}{d.nota && <em> ({d.nota})</em>}</span>
+                        {d.valor ? <b>{reais(d.valor)}</b> : null}
+                      </li>
+                    ))}
+                  </ul>
+                  {soma > 0 && <p className={r.dtMesSoma}>Avulso neste mês <b>{reais(soma)}</b></p>}
+                </li>
+              );
+            })}
           </ol>
           <p className={r.lxNotaPreco}>Valores de dezembro de 2026. Antes de começar, a Enfermagem confere a carteira de vacinação do bebê.</p>
+        </div>
+
+        <div className={r.dtComo}>
+          <div className={r.container}>
+            <div className={r.lxCabeca}>
+              <p className={r.lxEtiquetaClara}>Simples assim</p>
+              <h2 className={r.lxTituloClaro}>Como <em>contratar</em></h2>
+            </div>
+            <ol className={r.dtPassos}>
+              {PASSOS.map((p, i) => (
+                <li key={p.titulo}><span>{i + 1}</span><strong>{p.titulo}</strong><small>{p.texto}</small></li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -400,7 +441,6 @@ export function Revista() {
         num="05" capitulo="Tudo num lugar só" foto="/images/revista/beneficio-clinica.webp"
         titulo={<>Da primeira vacina a cada fase do <em>crescimento</em></>}
         frase="Consultas, terapias e vacinas para toda a família, na clínica ou na sua casa."
-        video={{ src: "/videos/vacinacao-depoimento-zoster.mp4", poster: "/videos/vacinacao-depoimento-zoster.jpg", legenda: "Vacinas para adultos também" }}
       />
       <section id="servicos" className={r.lxSecaoCreme}>
         <div className={r.container}>
@@ -602,6 +642,77 @@ const BRINCO_DETALHES = [
   { titulo: "Lindos modelos", texto: "Vários modelos para você escolher." },
 ];
 
+
+/** O celular que acompanha a leitura (08/12): fica fixo no canto, toca sem som o vídeo do capítulo que
+ *  está na tela e troca sozinho ao rolar. Tocar liga o som; dá pra passar o vídeo e minimizar. */
+const VIDEOS_CELULAR: { secao: string; src: string; poster: string; legenda: string }[] = [
+  { secao: "topo", src: "/videos/vacinacao-crianca.mp4", poster: "/videos/vacinacao-crianca.jpg", legenda: "2 vacinadoras, menos dor" },
+  { secao: "historia", src: "/videos/vacinacao-depoimento-familia.mp4", poster: "/videos/vacinacao-depoimento-familia.jpg", legenda: "A família do Samuel" },
+  { secao: "beneficios", src: "/videos/vacinacao-em-casa.mp4", poster: "/videos/vacinacao-em-casa.jpg", legenda: "Vacinação em casa" },
+  { secao: "escolha", src: "/videos/vacinacao-plano-vacinal.mp4", poster: "/videos/vacinacao-plano-vacinal.jpg", legenda: "Tudo planejado desde o começo" },
+  { secao: "servicos", src: "/videos/vacinacao-clinica.mp4", poster: "/videos/vacinacao-clinica.jpg", legenda: "Na clínica" },
+];
+
+function CelularFlutuante() {
+  const [i, setI] = useState(0);
+  const [som, setSom] = useState(false);
+  const [min, setMin] = useState(false);
+  const ref = useRef<HTMLVideoElement>(null);
+  const manual = useRef(0);
+
+  // Troca o vídeo pelo capítulo que está no meio da tela.
+  useEffect(() => {
+    const ids = VIDEOS_CELULAR.slice(1).map((v) => v.secao);
+    const olhar = () => {
+      if (Date.now() - manual.current < 8000) return;
+      const meio = window.innerHeight * 0.45;
+      let atual = 0;
+      ids.forEach((id, k) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < meio) atual = k + 1;
+      });
+      setI((x) => (x === atual ? x : atual));
+    };
+    olhar();
+    window.addEventListener("scroll", olhar, { passive: true });
+    return () => window.removeEventListener("scroll", olhar);
+  }, []);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || min) return;
+    v.muted = !som;
+    v.play().catch(() => {});
+  }, [i, som, min]);
+
+  const v = VIDEOS_CELULAR[i];
+  const proximo = () => { manual.current = Date.now(); setI((x) => (x + 1) % VIDEOS_CELULAR.length); };
+
+  if (min) {
+    return (
+      <button type="button" className={r.celMini} onClick={() => setMin(false)} aria-label="Abrir os vídeos">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+        <span>Vídeos</span>
+      </button>
+    );
+  }
+  return (
+    <aside className={r.celular} aria-label="Vídeos da Vittalis">
+      <div className={r.celTela}>
+        <span className={r.celNotch} aria-hidden />
+        <video key={v.src} ref={ref} src={v.src} poster={v.poster} autoPlay muted={!som} playsInline preload="metadata" onEnded={proximo} onError={proximo} aria-label={v.legenda} />
+        <span className={r.celLegenda}>{v.legenda}</span>
+        <div className={r.celBotoes}>
+          <button type="button" onClick={() => setSom((x) => !x)} aria-label={som ? "Tirar o som" : "Ligar o som"}>{som ? "🔊" : "🔇"}</button>
+          <button type="button" onClick={proximo} aria-label="Próximo vídeo">›</button>
+        </div>
+        <button type="button" className={r.celFechar} onClick={() => setMin(true)} aria-label="Minimizar os vídeos">–</button>
+      </div>
+      <ol className={r.celPontos} aria-hidden>{VIDEOS_CELULAR.map((x, k) => <li key={x.src} className={k === i ? r.celPontoAtivo : undefined} />)}</ol>
+    </aside>
+  );
+}
+
 const VIDEOS_CAPA = [
   { src: "/videos/vacinacao-crianca.mp4", poster: "/videos/vacinacao-crianca.jpg", legenda: "2 vacinadoras, menos dor" },
   { src: "/videos/vacinacao-em-casa.mp4", poster: "/videos/vacinacao-em-casa.jpg", legenda: "Vacinação em casa" },
@@ -626,15 +737,12 @@ function VideosCapa() {
 /** Cada plano como um produto de vitrine (08/12, "uma verdadeira loja, que gere desejo"):
  *  foto grande, nome, o que vem no plano, preço riscado, parcelas, à vista e a chave do anticorpo contra o VSR. */
 function CartaoPlano({ plano, onComprar, onVer }: { plano: Plano; onComprar: (p: Plano["id"], o: Opcao["id"]) => void; onVer: (p: Plano["id"], o: Opcao["id"]) => void }) {
-  const [vsr, setVsr] = useState(false);
-  const o = plano.opcoes.find((x) => x.id === (vsr ? "maxima" : "essencial")) ?? plano.opcoes[0];
-  const essencial = plano.opcoes.find((x) => x.id === "essencial") ?? plano.opcoes[0];
-  const maxima = plano.opcoes.find((x) => x.id === "maxima") ?? plano.opcoes[0];
-  const extra = (maxima.total - essencial.total) / maxima.parcelas;
+  // 08/12, pedido do master: "que tal aparecer logo o esquema completo, com e sem o anticorpo (0 a 9 e 0 a 18)".
+  // O esquema mês a mês fica à vista no cartão e as duas opções (com e sem o anticorpo) aparecem lado a lado.
+  const [escolha, setEscolha] = useState<Opcao["id"]>("maxima");
+  const o = plano.opcoes.find((x) => x.id === escolha) ?? plano.opcoes[0];
   const doses = plano.etapas.reduce((n, e) => n + e.doses.filter((d) => !d.soMaxima).length, 0);
-  const inclui = plano.id === "ate18"
-    ? [`${plano.etapas.length} etapas e ${doses} doses, do nascimento aos 18 meses`, "Reforços de 1 ano já incluídos", "Atendimento em casa sem taxa", "Formatura com beca, fotos e certificado"]
-    : [`${plano.etapas.length} etapas e ${doses} doses, do nascimento aos 9 meses`, "Os meses mais importantes da proteção", "Atendimento em casa sem taxa", "Certificado de coragem em cada vacina"];
+  const ordem = ["maxima", "essencial"].map((id) => plano.opcoes.find((x) => x.id === id)).filter(Boolean) as Opcao[];
   return (
     <article className={`${r.premiumCartao} ${plano.id === "ate18" ? r.premiumDestaque : ""}`}>
       <div className={r.produtoFoto}>
@@ -644,22 +752,46 @@ function CartaoPlano({ plano, onComprar, onVer }: { plano: Plano; onComprar: (p:
       {plano.id === "ate18" && <span className={r.premiumSelo}>O mais escolhido</span>}
       <p className={r.premiumFaixa}>Plano Vacinal</p>
       <h3 className={r.premiumNome}>{plano.faixa}</h3>
-      <ul className={r.produtoInclui}>{inclui.map((t) => <li key={t}><IconeCheck /> {t}</li>)}</ul>
-      {/* Vitrine no jeito das grandes lojas (08/12, "o Mercado Livre gera desejo de compra"): nota, desconto em %,
-          quanto economiza e a "entrega grátis" (aplicação em casa sem taxa) em verde. Só dados reais. */}
       <p className={r.mlNota}><span aria-hidden>★★★★★</span> 4,9 · famílias no Google</p>
-      <p className={r.premiumDe}>De <s>{reais(o.de)}</s> <b className={r.mlOff}>{Math.round((1 - o.total / o.de) * 100)}% OFF</b></p>
-      <p className={r.premiumPor}><small>por {o.parcelas}x de</small><strong>{reais(o.total / o.parcelas)}</strong><span>sem juros no cartão</span></p>
-      <p className={r.premiumAvista}>ou <b>{reais(o.avista)}</b> à vista no Pix</p>
+
+      <div className={r.esquema}>
+        <p className={r.esquemaTitulo}>Esquema completo · {plano.etapas.length} etapas e {doses} doses</p>
+        <ol>
+          {plano.etapas.map((e) => (
+            <li key={e.idade}>
+              <span className={r.esquemaIdade}>{e.idade}</span>
+              <span className={r.esquemaDoses}>
+                {e.doses.map((d, k) => (
+                  <span key={d.nome} className={d.soMaxima ? r.esquemaAnticorpo : undefined}>
+                    {k > 0 && !d.soMaxima ? " · " : ""}
+                    {d.soMaxima ? <em>+ {d.nome} <b>com anticorpo</b></em> : d.nome}
+                    {d.nota && <small> ({d.nota})</small>}
+                  </span>
+                ))}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <p className={r.opcoesTitulo}>Escolha a sua opção</p>
+      <div className={r.opcoesPlano} role="radiogroup" aria-label={`Opções do plano ${plano.faixa}`}>
+        {ordem.map((x) => (
+          <label key={x.id} className={`${r.opcaoPlano} ${escolha === x.id ? r.opcaoPlanoAtiva : ""}`}>
+            <input type="radio" name={`opcao-${plano.id}`} checked={escolha === x.id} onChange={() => setEscolha(x.id)} />
+            <span className={r.opcaoNome}>{x.id === "maxima" ? "Com o anticorpo contra o VSR" : "Sem o anticorpo"}</span>
+            <span className={r.opcaoDetalhe}>{x.id === "maxima" ? "Proteção Máxima · nirsevimabe ao nascer" : "Proteção Essencial · só as vacinas"}</span>
+            <span className={r.opcaoDe}>De <s>{reais(x.de)}</s> <b className={r.mlOff}>{Math.round((1 - x.total / x.de) * 100)}% OFF</b></span>
+            <span className={r.opcaoPor}>{x.parcelas}x de <strong>{reais(x.total / x.parcelas)}</strong></span>
+            <span className={r.opcaoAvista}>ou {reais(x.avista)} à vista no Pix</span>
+          </label>
+        ))}
+      </div>
+
       <p className={r.mlEconomia}>Você economiza {reais(o.de - o.avista)} no Pix</p>
       <p className={r.mlGratis}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden><path d="M3 12l9-8 9 8v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor" /></svg> Aplicação em casa <b>sem taxa</b></p>
-      <label className={r.premiumVsr}>
-        <input type="checkbox" checked={vsr} onChange={(e) => setVsr(e.target.checked)} />
-        <span className={r.premiumChave} aria-hidden />
-        <span>Incluir o anticorpo contra o VSR <small>+ {reais(extra)} por mês · proteção contra a bronquiolite</small></span>
-      </label>
       <button className={r.premiumComprar} onClick={() => onComprar(plano.id, o.id)}>Colocar na sacola</button>
-      <button className={r.premiumVer} onClick={() => onVer(plano.id, o.id)}>Ver o calendário completo</button>
+      <button className={r.premiumVer} onClick={() => onVer(plano.id, o.id)}>Ver o valor de cada vacina</button>
       <p className={r.mlSeguro}><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="currentColor" /></svg> Compra segura · Enfermagem confere a carteira antes de começar</p>
     </article>
   );
@@ -673,33 +805,50 @@ function mesesDaIdade(idade: string) {
   return m ? Number(m[1]) : 0;
 }
 function CalendarioBebe() {
+  // 08/12, pedido do master: "coloca também data prevista para o parto, pois tem caso que os pais fecham
+  // sem o bebê ter nascido". Com a data prevista, todas as etapas contam a partir do parto.
+  const [nasceu, setNasceu] = useState(true);
   const [nasc, setNasc] = useState("");
   const completo = PLANOS.find((p) => p.id === "ate18") ?? PLANOS[0];
   const d = nasc ? new Date(`${nasc}T12:00:00`) : null;
   const hoje = new Date();
-  const idadeMeses = d ? (hoje.getFullYear() - d.getFullYear()) * 12 + (hoje.getMonth() - d.getMonth()) - (hoje.getDate() < d.getDate() ? 1 : 0) : null;
-  const sugestao = idadeMeses == null || idadeMeses < 0 ? null
+  const hojeISO = hoje.toISOString().slice(0, 10);
+  const idadeMeses = !nasceu || !d ? null : (hoje.getFullYear() - d.getFullYear()) * 12 + (hoje.getMonth() - d.getMonth()) - (hoje.getDate() < d.getDate() ? 1 : 0);
+  const diasParaParto = !nasceu && d ? Math.round((d.getTime() - hoje.getTime()) / 86400000) : null;
+  const sugestao = !nasceu
+    ? (d ? "Fechando antes do parto, o plano já fica pronto para o primeiro dia: a opção com o anticorpo contra o VSR protege desde o nascimento, e a Enfermagem agenda cada etapa a partir da data do parto." : null)
+    : idadeMeses == null || idadeMeses < 0 ? null
     : idadeMeses <= 6 ? "Pela idade, o Plano 0 a 18 meses cobre tudo o que vem pela frente, até os reforços de 1 ano."
     : idadeMeses <= 15 ? "O bebê já passou dos primeiros meses: a Enfermagem confere a carteira e ajusta o plano ao que falta."
     : "Para essa idade, a Enfermagem monta um calendário sob medida com o que ainda falta.";
+  const destaque = !nasceu
+    ? (diasParaParto == null ? "" : diasParaParto > 1 ? `Faltam ${diasParaParto} dias para o parto.` : "O parto está chegando.")
+    : idadeMeses == null || idadeMeses < 0 ? "" : idadeMeses === 0 ? "Recém-nascido." : `${idadeMeses} ${idadeMeses === 1 ? "mês" : "meses"}.`;
   const fmt = (m: number) => {
     if (!d) return "";
     const x = new Date(d); x.setMonth(x.getMonth() + m);
     return x.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }).replace(".", "");
   };
+  const trocar = (v: boolean) => { setNasceu(v); setNasc(""); };
   return (
     <div className={r.calBebe}>
       <div className={r.calBebeTopo}>
         <div>
           <h3>O calendário do seu bebê</h3>
-          <p>Coloque a data de nascimento e veja quando é cada etapa do plano.</p>
+          <p>{nasceu ? "Coloque a data de nascimento e veja quando é cada etapa do plano." : "Ainda na barriga? Coloque a data prevista do parto e veja o calendário desde o primeiro dia."}</p>
+          <div className={r.calBebeAbas} role="tablist" aria-label="O bebê já nasceu?">
+            <button type="button" role="tab" aria-selected={nasceu} className={nasceu ? r.calBebeAbaAtiva : undefined} onClick={() => trocar(true)}>Já nasceu</button>
+            <button type="button" role="tab" aria-selected={!nasceu} className={!nasceu ? r.calBebeAbaAtiva : undefined} onClick={() => trocar(false)}>Ainda vai nascer</button>
+          </div>
         </div>
         <label className={r.calBebeCampo}>
-          Data de nascimento
-          <input type="date" value={nasc} onChange={(e) => setNasc(e.target.value)} max={hoje.toISOString().slice(0, 10)} />
+          {nasceu ? "Data de nascimento" : "Data prevista do parto"}
+          {nasceu
+            ? <input key="nasc" type="date" value={nasc} onChange={(e) => setNasc(e.target.value)} max={hojeISO} />
+            : <input key="parto" type="date" value={nasc} onChange={(e) => setNasc(e.target.value)} min={hojeISO} />}
         </label>
       </div>
-      {sugestao && <p className={r.calBebeSugestao}><strong>{idadeMeses === 0 ? "Recém-nascido." : `${idadeMeses} ${idadeMeses === 1 ? "mês" : "meses"}.`}</strong> {sugestao}</p>}
+      {sugestao && <p className={r.calBebeSugestao}><strong>{destaque}</strong> {sugestao}</p>}
       <ol className={r.calBebeLinha}>
         {completo.etapas.map((e) => {
           const m = mesesDaIdade(e.idade);
@@ -713,7 +862,7 @@ function CalendarioBebe() {
           );
         })}
       </ol>
-      <p className={r.calBebeNota}>Datas aproximadas, pela recomendação da SBIm. A Enfermagem confirma cada uma conferindo a carteira de vacinação.</p>
+      <p className={r.calBebeNota}>{nasceu ? "Datas aproximadas" : "Datas aproximadas, contadas a partir da data prevista do parto"}, pela recomendação da SBIm. A Enfermagem confirma cada uma conferindo a carteira de vacinação.</p>
     </div>
   );
 }

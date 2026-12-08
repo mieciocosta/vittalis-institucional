@@ -1331,3 +1331,138 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
   .aberturaFoto { object-position: 60% 12%; }
 }
 @media (min-width: 901px) { .aberturaVideo { top: 40px; bottom: auto; } }
+
+/* ── Esquema completo e as duas opções no cartão (08/12, "aparecer logo o esquema completo, com e sem") ── */
+.esquema { margin: 8px 0 4px; text-align: left; border-top: 1px solid #ece2cf; padding-top: 14px; }
+.esquemaTitulo { margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #9c7a34; text-align: center; }
+.esquema ol { list-style: none; margin: 0; padding: 0; }
+.esquema li { display: grid; grid-template-columns: 78px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px dashed #ece2cf; font-size: 13px; line-height: 1.45; }
+.esquemaIdade { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 16px; color: #9c7a34; line-height: 1.2; }
+.esquemaDoses { color: #34444c; }
+.esquemaDoses small { color: #8a949a; font-size: 11.5px; }
+.esquemaAnticorpo { display: block; margin-top: 3px; }
+.esquemaAnticorpo em { font-style: normal; color: #0e8a91; font-weight: 600; }
+.esquemaAnticorpo b { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 4px; background: rgba(14, 138, 145, .12); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; }
+.premiumDestaque .esquema { border-color: rgba(233, 213, 166, .25); }
+.premiumDestaque .esquema li { border-color: rgba(233, 213, 166, .18); }
+.premiumDestaque .esquemaIdade, .premiumDestaque .esquemaTitulo { color: #e9d5a6; }
+.premiumDestaque .esquemaDoses { color: rgba(255, 255, 255, .86); }
+.premiumDestaque .esquemaDoses small { color: rgba(255, 255, 255, .55); }
+.premiumDestaque .esquemaAnticorpo em { color: #6fe6ec; }
+.premiumDestaque .esquemaAnticorpo b { background: rgba(111, 230, 236, .14); }
+.opcoesTitulo { margin: 10px 0 2px; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #9c7a34; }
+.premiumDestaque .opcoesTitulo { color: #e9d5a6; }
+.opcoesPlano { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opcaoPlano { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 12px 12px; border: 1px solid #e3d6bb; border-radius: 10px; background: #fbf9f5; cursor: pointer; text-align: left; transition: border-color .2s, box-shadow .2s; }
+.opcaoPlano input { position: absolute; opacity: 0; pointer-events: none; }
+.opcaoPlano::after { content: ""; position: absolute; top: 12px; right: 12px; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #c9a45a; background: #fff; }
+.opcaoPlanoAtiva { border-color: #b8913f; box-shadow: 0 0 0 2px rgba(184, 145, 63, .35); background: #fff; }
+.opcaoPlanoAtiva::after { background: radial-gradient(circle, #b8913f 0 45%, #fff 50%); }
+.opcaoPlano:has(input:focus-visible) { outline: 2px solid #0e8a91; outline-offset: 2px; }
+.opcaoNome { font-size: 13.5px; font-weight: 800; color: #0d2b3a; padding-right: 22px; line-height: 1.25; }
+.opcaoDetalhe { font-size: 11.5px; color: #7b8388; }
+.opcaoDe { font-size: 12px; color: #8a949a; margin-top: 4px; }
+.opcaoDe .mlOff { font-size: 10.5px; padding: 1px 5px; margin-left: 3px; }
+.opcaoPor { font-size: 12.5px; color: #34444c; }
+.pagina.pagina .opcaoPor strong { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-size: 24px; font-weight: 600; color: #0d2b3a; }
+.opcaoAvista { font-size: 12px; color: #34444c; }
+.premiumDestaque .opcaoPlano { background: rgba(255, 255, 255, .05); border-color: rgba(233, 213, 166, .35); }
+.premiumDestaque .opcaoPlanoAtiva { background: rgba(255, 255, 255, .1); border-color: #e9d5a6; box-shadow: 0 0 0 2px rgba(233, 213, 166, .35); }
+.premiumDestaque .opcaoPlano::after { background: transparent; border-color: #e9d5a6; }
+.premiumDestaque .opcaoPlanoAtiva::after { background: radial-gradient(circle, #e9d5a6 0 45%, transparent 50%); }
+.premiumDestaque .opcaoNome, .pagina.pagina .premiumDestaque .opcaoPor strong { color: #fff; }
+.premiumDestaque .opcaoDetalhe, .premiumDestaque .opcaoDe { color: rgba(255, 255, 255, .6); }
+.premiumDestaque .opcaoPor, .premiumDestaque .opcaoAvista { color: rgba(255, 255, 255, .85); }
+@media (max-width: 380px) { .opcoesPlano { grid-template-columns: 1fr; } }
+.calBebeAbas { display: inline-flex; gap: 4px; margin-top: 14px; padding: 4px; border-radius: 999px; background: #f1ead9; }
+.calBebeAbas button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #6b5a33; cursor: pointer; }
+.calBebeAbas .calBebeAbaAtiva { background: #0d2b3a; color: #e9d5a6; }
+
+/* ── DETALHES vivos (08/12, "muito morto, não gera desejo") ── */
+.dtSecao { padding: 110px 0 0; background: radial-gradient(ellipse at 50% 0%, #fff 0%, #f6efe1 70%); }
+.dtControles { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 0 34px; }
+.dtAbas { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid #ece2cf; box-shadow: 0 10px 24px -16px rgba(13, 43, 58, .35); }
+.dtAbas button { border: 0; background: transparent; padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #6b5a33; cursor: pointer; transition: background .2s, color .2s; }
+.dtAbas .dtAbaAtiva { background: #0d2b3a; color: #e9d5a6; }
+.dtCompara { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 40px 44px; border-radius: 18px; background: linear-gradient(135deg, #0d2b3a, #12404f); color: #fff; box-shadow: 0 40px 80px -40px rgba(13, 43, 58, .7); position: relative; overflow: hidden; }
+.dtCompara::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 85% 0%, rgba(233, 213, 166, .22), transparent 55%); pointer-events: none; }
+.dtBarras { position: relative; display: flex; flex-direction: column; gap: 22px; }
+.dtBarras p { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 8px; font-size: 14px; color: rgba(255, 255, 255, .78); }
+.pagina.pagina .dtBarras b { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-size: 24px; font-weight: 600; color: #fff; }
+.dtBarras i { display: block; height: 12px; border-radius: 999px; transition: width .6s ease; }
+.dtBarraAvulsa { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .25) 0 8px, rgba(255, 255, 255, .12) 8px 16px); }
+.dtBarraPlano { background: linear-gradient(90deg, #e9d5a6, #b8913f); box-shadow: 0 0 18px rgba(233, 213, 166, .5); }
+.dtBarraCartao { background: linear-gradient(90deg, #6fe6ec, #0e8a91); }
+.dtEconomia { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 26px 20px; border-radius: 14px; border: 1px solid rgba(233, 213, 166, .45); background: rgba(255, 255, 255, .04); }
+.dtEconomia small { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #e9d5a6; }
+.pagina.pagina .dtEconomia strong { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-size: 52px; line-height: 1; font-weight: 600; color: #4be08c; }
+.dtEconomia span { font-size: 14px; color: rgba(255, 255, 255, .8); margin-bottom: 12px; }
+.dtMeses { list-style: none; margin: 46px 0 18px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.dtMeses > li { display: flex; flex-direction: column; background: #fff; border: 1px solid #ece2cf; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 50px -34px rgba(13, 43, 58, .4); transition: transform .3s ease, box-shadow .3s ease; }
+.dtMeses > li:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -30px rgba(13, 43, 58, .5); }
+.dtMesTopo { display: flex; align-items: baseline; gap: 8px; padding: 16px 18px 12px; background: linear-gradient(135deg, #fbf4e4, #f3e6c6); border-bottom: 1px solid #ecdcb5; }
+.pagina.pagina .dtMesTopo b { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-size: 44px; line-height: .9; font-weight: 600; color: #9c7a34; }
+.dtMesTopo span { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 19px; color: #6b5a33; }
+.dtMesNascer .dtMesTopo { background: linear-gradient(135deg, #0d2b3a, #12404f); border-color: #0d2b3a; }
+.pagina.pagina .dtMesNascer .dtMesTopo b, .dtMesNascer .dtMesTopo span { color: #e9d5a6; }
+.dtMeses ul { list-style: none; margin: 0; padding: 12px 18px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.dtMeses ul li { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; color: #34444c; line-height: 1.35; }
+.dtMeses ul li em { font-style: normal; font-size: 11.5px; color: #8a949a; }
+.dtMeses ul li b { white-space: nowrap; font-weight: 700; color: #0d2b3a; }
+.dtAnticorpo span { color: #0e8a91; font-weight: 600; }
+.dtMesSoma { margin: 0; padding: 10px 18px; border-top: 1px dashed #ece2cf; display: flex; justify-content: space-between; font-size: 12.5px; color: #8a949a; }
+.dtMesSoma b { color: #9c7a34; }
+.dtComo { margin-top: 90px; padding: 90px 0 100px; background: linear-gradient(160deg, #0d2b3a, #0a2230); }
+.dtPassos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; position: relative; }
+.dtPassos::before { content: ""; position: absolute; left: 12%; right: 12%; top: 31px; height: 1px; background: linear-gradient(90deg, transparent, #c9a45a 15%, #c9a45a 85%, transparent); }
+.dtPassos li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.pagina.pagina .dtPassos li > span { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, #f3e4bf, #b8913f 75%); color: #0d2b3a; font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-size: 30px; font-weight: 600; box-shadow: 0 12px 30px -10px rgba(184, 145, 63, .7); position: relative; z-index: 1; }
+.pagina.pagina .dtPassos strong { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-size: 23px; font-weight: 600; color: #fff; margin-top: 6px; }
+.dtPassos small { font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, .72); max-width: 240px; }
+@media (max-width: 900px) {
+  .dtSecao { padding-top: 70px; }
+  .dtCompara { grid-template-columns: 1fr; padding: 28px 22px; gap: 26px; }
+  .pagina.pagina .dtEconomia strong { font-size: 42px; }
+  .dtMeses { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dtMeses ul { padding: 10px 12px; }
+  .dtMeses ul li { flex-direction: column; gap: 0; font-size: 12.5px; }
+  .dtMesTopo { padding: 12px 12px 10px; }
+  .pagina.pagina .dtMesTopo b { font-size: 34px; }
+  .dtMesSoma { padding: 8px 12px; flex-direction: column; }
+  .dtComo { margin-top: 60px; padding: 64px 0 70px; }
+  .dtPassos { grid-template-columns: 1fr 1fr; row-gap: 34px; }
+  .dtPassos::before { display: none; }
+  .dtAbas button { padding: 9px 14px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .dtMeses > li, .dtBarras i { transition: none; } }
+.premiumGrade { align-items: start; }
+
+/* ── O celular que desce junto com a página (08/12) ── */
+.celular { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); z-index: 40; width: 156px; display: flex; flex-direction: column; align-items: center; gap: 8px; animation: celEntra .6s ease both; }
+@keyframes celEntra { from { opacity: 0; transform: translateY(-46%); } to { opacity: 1; transform: translateY(-50%); } }
+.celTela { position: relative; width: 100%; aspect-ratio: 9 / 18.5; border-radius: 26px; overflow: hidden; background: #0a1c26; border: 5px solid #11161a; outline: 1.5px solid #c9a45a; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06) inset; }
+.celTela video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.celNotch { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 46px; height: 12px; border-radius: 999px; background: #11161a; z-index: 2; }
+.celLegenda { position: absolute; left: 10px; right: 10px; bottom: 44px; font-size: 12px; font-weight: 800; line-height: 1.25; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .75); }
+.celBotoes { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; justify-content: space-between; }
+.celBotoes button, .celFechar { width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .9); color: #0d2b3a; font-size: 16px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.celFechar { position: absolute; top: 22px; right: 8px; width: 24px; height: 24px; font-size: 16px; background: rgba(13, 43, 58, .7); color: #fff; }
+.celPontos { list-style: none; margin: 0; padding: 0; display: flex; gap: 5px; }
+.celPontos li { width: 6px; height: 6px; border-radius: 50%; background: rgba(184, 145, 63, .35); }
+.celPontos .celPontoAtivo { background: #b8913f; width: 16px; border-radius: 999px; }
+.celMini { position: fixed; right: 22px; top: 50%; z-index: 40; display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid #c9a45a; background: #0d2b3a; color: #e9d5a6; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5); }
+@media (max-width: 1300px) { .celular { width: 128px; right: 14px; } }
+@media (max-width: 900px) {
+  .celular { top: auto; bottom: 92px; left: 10px; right: auto; transform: none; width: 84px; animation: none; }
+  .celTela { border-width: 3px; border-radius: 16px; }
+  .celNotch { width: 26px; height: 7px; top: 4px; }
+  .celLegenda { display: none; }
+  .celBotoes { bottom: 5px; left: 5px; right: 5px; }
+  .celBotoes button { width: 24px; height: 24px; font-size: 13px; }
+  .celFechar { top: 12px; right: 4px; width: 20px; height: 20px; font-size: 13px; }
+  .celPontos { display: none; }
+  .celMini { top: auto; bottom: 92px; left: 10px; right: auto; padding: 8px 12px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .celular { animation: none; } }
+/* No celular o aparelho fica no lugar que o master escolheu na capa (parte escura, à esquerda) e desce junto. */
+@media (max-width: 900px) { .celular { top: 190px; bottom: auto; } .celMini { top: 190px; bottom: auto; } }
