@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { BRAND } from "@/lib/brand";
@@ -122,7 +122,10 @@ export function Revista() {
 
       {/* ── CAPA (08/12, pedido do master: imagem e vídeo, sem preço na capa, para pais da alta sociedade) ── */}
       <header className={r.capaImpacto}>
-        <img src="/images/revista/hero.webp" alt="Duas vacinadoras da Vittalis atendendo mãe e bebê em casa" className={r.capaImpactoFoto} width={1200} height={800} fetchPriority="high" />
+        {/* 08/12, pedido do master: na capa só a mãe, o pai e o bebê; o cenário do lado esquerdo
+            fica desfocado e escuro pro texto, mas as pessoas ficam nítidas. */}
+        <img src="/images/revista/capa-familia.webp" alt="Mãe, pai e bebê sorrindo juntos no sofá de casa" className={r.capaImpactoFoto} width={1568} height={882} fetchPriority="high" />
+        <img src="/images/revista/capa-familia.webp" alt="" aria-hidden className={r.capaImpactoDesfoque} width={1568} height={882} />
         <div className={r.capaImpactoVeu} />
         <div className={r.capaImpactoDentro}>
           <div className={r.capaImpactoTexto}>
@@ -147,6 +150,12 @@ export function Revista() {
       </header>
 
       {/* ── 01 · NOSSA HISTÓRIA, com as famílias que cuidamos ── */}
+      <Abertura
+        num="01" capitulo="Nossa história" foto="/images/revista/hero.webp"
+        titulo={<>Quem cuida do seu bebê também cuida de <em>você</em></>}
+        frase="Duas vacinadoras, o tempo que for preciso e um carinho que as famílias de São Luís conhecem desde 2019."
+        video={{ src: "/videos/vacinacao-clinica.mp4", poster: "/videos/vacinacao-clinica.jpg", legenda: "Na clínica" }}
+      />
       <section id="historia" className={r.lxSecao}>
         <div className={r.container}>
           <div className={r.lxDupla}>
@@ -168,8 +177,9 @@ export function Revista() {
 
       <VideosFamilias
         videos={[VIDEOS.familia, VIDEOS.plano, VIDEOS.casa]}
+        auto
         titulo="As famílias que cuidamos"
-        intro="Clientes de verdade contando como foi, na clínica e em casa. Toque pra assistir."
+        intro="Clientes de verdade contando como foi, na clínica e em casa. Toque no vídeo pra ouvir com som."
         classes={{ secao: r.lxSecaoCreme, container: r.container, cabeca: r.lxCabeca, etiqueta: r.lxEtiqueta, titulo: r.lxTitulo, intro: r.lxSub }}
       />
 
@@ -189,6 +199,12 @@ export function Revista() {
       </section>
 
       {/* ── 02 · BENEFÍCIOS, cada um com a sua foto (08/12, "imagens reais dos benefícios") ── */}
+      <Abertura
+        num="02" capitulo="Benefícios exclusivos" foto="/images/revista/beneficio-calmo.webp"
+        titulo={<>Treze cuidados que transformam a vacina em <em>carinho</em></>}
+        frase="Menos dor, mais calma e um ambiente pensado para a mãe e para o bebê, do começo ao fim."
+        video={{ src: "/videos/vacinacao-crianca.mp4", poster: "/videos/vacinacao-crianca.jpg", legenda: "2 vacinadoras, menos dor" }}
+      />
       <section id="beneficios" className={r.lxSecao}>
         <div className={r.container}>
           <div className={r.lxCabeca}>
@@ -219,6 +235,11 @@ export function Revista() {
       </section>
 
       {/* ── 03 · APLICAÇÃO DE BRINCO ── */}
+      <Abertura
+        num="03" capitulo="Aplicação de brinco" foto="/images/revista/brinco.webp"
+        titulo={<>O primeiro <em>brilho</em> da sua princesa</>}
+        frase="Método de amenização da dor, brincos de qualidade e um presente para guardar o momento."
+      />
       <section id="brinco" className={r.lxSecaoCreme}>
         <div className={r.container}>
           <div className={`${r.lxDupla} ${r.lxDuplaInvertida}`}>
@@ -238,6 +259,12 @@ export function Revista() {
       </section>
 
       {/* ── 04 · PLANOS VACINAIS: a loja (08/12, "uma verdadeira loja, que gere desejo") ── */}
+      <Abertura
+        num="04" capitulo="A coleção Plano Vacinal" foto="/images/revista/beneficio-formatura.webp"
+        titulo={<>Do primeiro dia à <em>formatura</em></>}
+        frase="Cada vacina no mês certo, em casa, com a mesma equipe, até o dia de celebrar com beca e certificado."
+        video={{ src: "/videos/vacinacao-plano-vacinal.mp4", poster: "/videos/vacinacao-plano-vacinal.jpg", legenda: "Tudo planejado" }}
+      />
       <section id="escolha" className={r.lxLoja}>
         <div className={r.container}>
           <div className={r.lxCabeca}>
@@ -313,6 +340,12 @@ export function Revista() {
       </section>
 
       {/* ── 05 · TODOS OS NOSSOS SERVIÇOS ── */}
+      <Abertura
+        num="05" capitulo="Tudo num lugar só" foto="/images/revista/beneficio-clinica.webp"
+        titulo={<>Da primeira vacina a cada fase do <em>crescimento</em></>}
+        frase="Consultas, terapias e vacinas para toda a família, na clínica ou na sua casa."
+        video={{ src: "/videos/vacinacao-depoimento-zoster.mp4", poster: "/videos/vacinacao-depoimento-zoster.jpg", legenda: "Vacinas para adultos também" }}
+      />
       <section id="servicos" className={r.lxSecaoCreme}>
         <div className={r.container}>
           <div className={r.lxCabeca}>
@@ -466,6 +499,45 @@ function IconeCheck() {
 }
 
 /** Vídeos reais de vacinação passando um atrás do outro na capa (08/12, "quero vídeos"). */
+
+/** Abertura de capítulo no tom da capa (08/12, pedido do master: "gostei mais da capa", "falta gerar desejo nas
+ *  outras páginas" e "manter os vídeos rodando conforme a página vai rolando"). Foto em tela cheia com véu à
+ *  esquerda, título grande e um vídeo que começa sozinho, sem som, quando aparece na tela. */
+function Abertura({ num, capitulo, foto, titulo, frase, video }: {
+  num: string; capitulo: string; foto: string; titulo: ReactNode; frase: string;
+  video?: { src: string; poster: string; legenda: string };
+}) {
+  return (
+    <div className={r.abertura}>
+      <img src={foto} alt="" aria-hidden className={r.aberturaFoto} loading="lazy" width={1200} height={800} />
+      <div className={r.aberturaVeu} />
+      <div className={r.aberturaDentro}>
+        <p className={r.aberturaCapitulo}><span>{num}</span> {capitulo}</p>
+        <p className={r.aberturaTitulo}>{titulo}</p>
+        <p className={r.aberturaFrase}>{frase}</p>
+      </div>
+      {video && <VideoAoRolar {...video} />}
+    </div>
+  );
+}
+
+function VideoAoRolar({ src, poster, legenda }: { src: string; poster: string; legenda: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.4 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className={r.aberturaVideo}>
+      <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" aria-label={legenda} />
+      <span>{legenda}</span>
+    </div>
+  );
+}
+
 const VIDEOS_CAPA = [
   { src: "/videos/vacinacao-crianca.mp4", poster: "/videos/vacinacao-crianca.jpg", legenda: "2 vacinadoras, menos dor" },
   { src: "/videos/vacinacao-em-casa.mp4", poster: "/videos/vacinacao-em-casa.jpg", legenda: "Vacinação em casa" },
@@ -509,9 +581,14 @@ function CartaoPlano({ plano, onComprar, onVer }: { plano: Plano; onComprar: (p:
       <p className={r.premiumFaixa}>Plano Vacinal</p>
       <h3 className={r.premiumNome}>{plano.faixa}</h3>
       <ul className={r.produtoInclui}>{inclui.map((t) => <li key={t}><IconeCheck /> {t}</li>)}</ul>
-      <p className={r.premiumDe}>De <s>{reais(o.de)}</s></p>
+      {/* Vitrine no jeito das grandes lojas (08/12, "o Mercado Livre gera desejo de compra"): nota, desconto em %,
+          quanto economiza e a "entrega grátis" (aplicação em casa sem taxa) em verde. Só dados reais. */}
+      <p className={r.mlNota}><span aria-hidden>★★★★★</span> 4,9 · famílias no Google</p>
+      <p className={r.premiumDe}>De <s>{reais(o.de)}</s> <b className={r.mlOff}>{Math.round((1 - o.total / o.de) * 100)}% OFF</b></p>
       <p className={r.premiumPor}><small>por {o.parcelas}x de</small><strong>{reais(o.total / o.parcelas)}</strong><span>sem juros no cartão</span></p>
       <p className={r.premiumAvista}>ou <b>{reais(o.avista)}</b> à vista no Pix</p>
+      <p className={r.mlEconomia}>Você economiza {reais(o.de - o.avista)} no Pix</p>
+      <p className={r.mlGratis}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden><path d="M3 12l9-8 9 8v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor" /></svg> Aplicação em casa <b>sem taxa</b></p>
       <label className={r.premiumVsr}>
         <input type="checkbox" checked={vsr} onChange={(e) => setVsr(e.target.checked)} />
         <span className={r.premiumChave} aria-hidden />
@@ -519,6 +596,7 @@ function CartaoPlano({ plano, onComprar, onVer }: { plano: Plano; onComprar: (p:
       </label>
       <button className={r.premiumComprar} onClick={() => onComprar(plano.id, o.id)}>Colocar na sacola</button>
       <button className={r.premiumVer} onClick={() => onVer(plano.id, o.id)}>Ver o calendário completo</button>
+      <p className={r.mlSeguro}><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="currentColor" /></svg> Compra segura · Enfermagem confere a carteira antes de começar</p>
     </article>
   );
 }

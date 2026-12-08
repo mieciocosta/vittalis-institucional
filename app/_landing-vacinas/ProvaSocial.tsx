@@ -53,8 +53,10 @@ export const VIDEOS = {
 } satisfies Record<string, VideoFamilia>;
 
 /** Seção de vídeos reais (famílias e equipe da clínica). */
-export function VideosFamilias({ videos, titulo, intro, classes }: {
+export function VideosFamilias({ videos, titulo, intro, classes, auto = false }: {
   videos: VideoFamilia[];
+  /** Começa sozinho, sem som, quando aparece na tela (revista do Plano Vacinal). */
+  auto?: boolean;
   titulo: string;
   intro: string;
   classes: { secao: string; container: string; cabeca: string; etiqueta: string; titulo: string; intro: string };
@@ -68,7 +70,7 @@ export function VideosFamilias({ videos, titulo, intro, classes }: {
           <p className={classes.intro}>{intro}</p>
         </div>
         <div className={v.videosGrade}>
-          {videos.map((x) => <VideoVacina key={x.src} {...x} />)}
+          {videos.map((x) => <VideoVacina key={x.src} {...x} auto={auto} />)}
         </div>
       </div>
     </section>

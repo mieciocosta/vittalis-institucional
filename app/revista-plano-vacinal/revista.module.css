@@ -1157,3 +1157,80 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 .faq.faq details { border-radius: 0; background: #fff; border-color: #e8dfcc; }
 .final.final { background: radial-gradient(circle at 50% 0%, #163f52 0%, #0d2b3a 60%); padding: 110px 0; }
 .final.final p { color: rgba(255,255,255,.78); }
+
+/* ── CAPA SÓ COM A FAMÍLIA (08/12, pedido do master: "deixar a capa somente a mãe, o pai e o bebê;
+   ofuscar o cenário do lado esquerdo, mas não as pessoas") ──
+   Uma cópia desfocada da foto cobre só a esquerda (máscara em degradê) e o véu escuro some antes
+   de chegar na família. O vídeo vai pro canto direito, em cima das almofadas, longe das pessoas. */
+.capaImpactoFoto { object-position: 62% 42%; }
+.capaImpactoDesfoque { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; filter: blur(9px) saturate(.9); transform: scale(1.04); -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 30%, transparent 46%); mask-image: linear-gradient(90deg, #000 0%, #000 30%, transparent 46%); pointer-events: none; }
+.capaImpactoVeu { background: linear-gradient(90deg, rgba(9, 28, 38, .93) 0%, rgba(9, 28, 38, .82) 26%, rgba(9, 28, 38, .45) 40%, rgba(9, 28, 38, .08) 52%, rgba(9, 28, 38, 0) 60%), linear-gradient(0deg, rgba(9, 28, 38, .35) 0%, rgba(9, 28, 38, 0) 28%); }
+@media (min-width: 901px) {
+  .capaImpactoDentro { grid-template-columns: minmax(0, 1fr); max-width: 1240px; }
+  .capaImpactoTexto { max-width: 600px; }
+  .capaVideo { position: absolute; right: 28px; bottom: 28px; width: 150px; border-width: 3px; border-radius: 20px; }
+  .capaVideoLegenda { font-size: 12px; right: 44px; }
+  .capaVideoProximo { width: 28px; height: 28px; font-size: 18px; }
+}
+@media (max-width: 900px) {
+  .capaImpactoDesfoque { display: none; }
+  .capaImpactoFoto { object-position: 82% 35%; }
+}
+
+/* ── ABERTURA DE CAPÍTULO no tom da capa (08/12): foto em tela cheia, véu à esquerda, vídeo rodando à direita ── */
+.abertura { position: relative; overflow: hidden; background: #0d2b3a; color: #fff; min-height: min(78vh, 680px); display: flex; align-items: center; }
+.aberturaFoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 45%; transform: scale(1.02); }
+.aberturaVeu { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 28, 38, .92) 0%, rgba(9, 28, 38, .78) 30%, rgba(9, 28, 38, .35) 52%, rgba(9, 28, 38, .05) 72%), linear-gradient(0deg, rgba(9, 28, 38, .4) 0%, rgba(9, 28, 38, 0) 35%); }
+.aberturaDentro { position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 90px 20px; }
+.aberturaCapitulo { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: #e9d5a6; }
+.aberturaCapitulo span { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 30px; letter-spacing: 0; font-weight: 500; padding-right: 12px; border-right: 1px solid rgba(233, 213, 166, .5); line-height: 1; }
+.pagina.pagina .aberturaTitulo { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(40px, 5.6vw, 74px); line-height: 1.04; letter-spacing: -0.005em; margin: 0 0 20px; max-width: 640px; color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
+.aberturaTitulo em { font-style: italic; color: #e9d5a6; }
+.aberturaFrase { max-width: 520px; margin: 0; font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, .86); }
+.aberturaVideo { position: absolute; right: 28px; bottom: 28px; width: 170px; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; border: 3px solid #e9d5a6; box-shadow: 0 24px 50px rgba(0, 0, 0, .4); background: #0d2b3a; }
+.aberturaVideo video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.aberturaVideo span { position: absolute; left: 10px; right: 10px; bottom: 10px; font-size: 12px; font-weight: 800; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
+@media (min-width: 901px) { .capaVideo { bottom: 110px; } .aberturaVideo { bottom: 110px; } }
+@media (max-width: 900px) {
+  .abertura { min-height: 0; display: block; }
+  .aberturaFoto { position: relative; height: 300px; transform: none; }
+  .aberturaVeu { background: linear-gradient(180deg, rgba(9, 28, 38, 0) 0px, rgba(9, 28, 38, 0) 170px, rgba(9, 28, 38, .92) 285px, #0d2b3a 300px); }
+  .aberturaDentro { margin-top: -70px; padding: 0 18px 40px; }
+  .pagina.pagina .aberturaTitulo { font-size: 36px; }
+  .aberturaFrase { font-size: 16px; }
+  .aberturaVideo { position: relative; right: auto; bottom: auto; width: auto; max-width: none; aspect-ratio: 16 / 10; margin: 0 18px 36px; }
+  /* capa no celular: véu de cima pra baixo (a regra de 08/12 do desktop não vale aqui) */
+  .capaImpactoVeu { background: linear-gradient(180deg, rgba(9, 28, 38, 0) 0px, rgba(9, 28, 38, 0) 200px, rgba(9, 28, 38, .92) 330px, #0d2b3a 360px); }
+}
+
+/* Capa no celular (08/12, pedido do master: "a posição do vídeo pode ficar onde está ofuscado"):
+   o vídeo vira um cartãozinho em pé no canto esquerdo da foto, e a família fica nítida à direita. */
+@media (max-width: 900px) {
+  .capaImpactoFoto { height: 340px; object-position: 56% 35%; }
+  .capaImpactoVeu { background: linear-gradient(180deg, rgba(9, 28, 38, 0) 0px, rgba(9, 28, 38, 0) 230px, rgba(9, 28, 38, .92) 325px, #0d2b3a 340px), linear-gradient(90deg, rgba(9, 28, 38, .55) 0px, rgba(9, 28, 38, 0) 120px); }
+  .capaImpactoDentro { padding-top: 300px; }
+  .capaVideo { position: absolute; left: 12px; top: 14px; width: 92px; max-width: none; aspect-ratio: 9 / 16; border-width: 2px; border-radius: 14px; justify-self: auto; }
+  .capaVideoLegenda { display: none; }
+  .capaVideoProximo { width: 24px; height: 24px; font-size: 16px; right: 6px; bottom: 6px; }
+}
+
+/* ── Vitrine no jeito das grandes lojas (08/12) ── */
+.mlNota { margin: 2px 0 0; font-size: 13px; color: #6b7378; }
+.mlNota span { color: #d4a640; letter-spacing: 1px; margin-right: 4px; }
+.mlOff { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 4px; background: #00a650; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .02em; text-decoration: none; }
+.mlEconomia { margin: 0; font-size: 13.5px; font-weight: 700; color: #00a650; }
+.mlGratis { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 2px 0 4px; font-size: 14px; font-weight: 600; color: #00a650; }
+.mlGratis b { font-weight: 800; }
+.mlSeguro { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 6px 0 0; font-size: 12px; color: #7b8388; }
+.premiumDestaque .mlNota, .premiumDestaque .mlSeguro { color: rgba(255,255,255,.7); }
+.premiumDestaque .mlEconomia, .premiumDestaque .mlGratis { color: #4be08c; }
+@media (max-width: 900px) {
+  .abertura { position: relative; }
+  .aberturaVideo { position: absolute; left: 12px; top: 12px; right: auto; bottom: auto; width: 92px; aspect-ratio: 9 / 16; margin: 0; border-width: 2px; border-radius: 14px; }
+  .aberturaVideo span { display: none; }
+}
+/* 08/12, pedido do master: "desce o vídeo" (fica na parte escura, embaixo à esquerda da foto). */
+@media (max-width: 900px) {
+  .capaVideo { top: 128px; }
+  .aberturaVideo { top: 40px; }
+}
