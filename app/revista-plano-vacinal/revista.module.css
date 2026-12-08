@@ -1595,3 +1595,181 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
   .celMini { top: 84px; }
 }
 @media (min-width: 901px) and (max-height: 520px) { .celular { display: none; } }
+
+/* ── Cartões dos planos, mesma cor e mais desejo (08/12) ── */
+.premiumGrade { gap: 30px; max-width: 980px; }
+.pv { position: relative; display: flex; flex-direction: column; background: #fffdf8; border: 1px solid rgba(201, 164, 90, .45); border-radius: 18px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6); text-align: center; }
+.pvTop { border: 2px solid #c9a45a; box-shadow: 0 0 0 6px rgba(233, 213, 166, .14), 0 50px 90px -40px rgba(0, 0, 0, .7); }
+.pvFita { position: absolute; z-index: 2; top: 16px; right: -44px; transform: rotate(35deg); width: 190px; padding: 7px 0; background: linear-gradient(135deg, #f3e4bf, #b8913f); color: #0d2b3a; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 6px 14px rgba(0, 0, 0, .25); }
+.pvFoto { position: relative; aspect-ratio: 5 / 4; overflow: hidden; background: #f4eee3; }
+.pvFoto img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: transform .8s ease; }
+.pv:hover .pvFoto img { transform: scale(1.04); }
+.pvFoto span { position: absolute; left: 16px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(13, 43, 58, .82); color: #e9d5a6; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; backdrop-filter: blur(6px); }
+.pvCorpo { display: flex; flex-direction: column; gap: 10px; padding: 26px 26px 24px; flex: 1; }
+.pvMarca { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: #b8913f; }
+.pagina.pagina .pvNome { margin: 0; font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 44px; line-height: 1; color: #0d2b3a; }
+.pvInclui { list-style: none; margin: 8px 0 4px; padding: 14px 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #efe5cf; border-bottom: 1px solid #efe5cf; }
+.pvInclui li { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.pvInclui li + li { border-left: 1px solid #efe5cf; }
+.pagina.pagina .pvInclui b { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-size: 28px; line-height: 1; font-weight: 600; color: #9c7a34; }
+.pvInclui span { font-size: 11.5px; color: #5d686e; }
+.pvTitulo { margin: 6px 0 0; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #9c7a34; }
+.pvLinha { list-style: none; margin: 4px 0 0; padding: 0; text-align: left; position: relative; }
+.pvLinha::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 2px; background: linear-gradient(180deg, #e9d5a6, #c9a45a); }
+.pvLinha li { position: relative; display: grid; grid-template-columns: 36px 1fr; column-gap: 12px; align-items: center; padding: 5px 0; }
+.pvBola { grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, #fff7e2, #e9d5a6 70%); border: 1px solid #c9a45a; font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-size: 18px; font-weight: 700; color: #0d2b3a; position: relative; z-index: 1; }
+.pvLinha small { font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #9c7a34; line-height: 1.2; }
+.pvLinha p { margin: 0; font-size: 13px; line-height: 1.4; color: #34444c; }
+.pvChave { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: #f3ecdb; border: 1px solid #e6d6b0; }
+.pvChave button { border: 0; background: transparent; padding: 11px 8px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #6b5a33; cursor: pointer; transition: background .2s, color .2s; }
+.pvChave .pvChaveAtiva { background: #0d2b3a; color: #e9d5a6; box-shadow: 0 6px 14px -6px rgba(13, 43, 58, .6); }
+.pvChaveNota { margin: 0; font-size: 12.5px; color: #6b7378; }
+.pvValor { margin-top: 6px; padding: 18px 14px 14px; border-radius: 14px; background: linear-gradient(180deg, #fbf4e4, #f6ecd6); border: 1px solid #ecdcb5; }
+.pvDe { margin: 0; font-size: 13.5px; color: #7a858a; }
+.pvPor { margin: 6px 0 2px; display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+.pvPor small { font-size: 14px; color: #4b5d66; }
+.pagina.pagina .pvPor strong { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-size: 52px; line-height: 1; font-weight: 600; color: #0d2b3a; }
+.pvAvista { margin: 0 0 4px; font-size: 14px; color: #34444c; }
+.pvComprar { margin-top: 8px; min-height: 58px; border: 0; border-radius: 999px; cursor: pointer; background: linear-gradient(135deg, #f3e4bf, #c9a45a 55%, #a8812f); color: #0d2b3a; font-size: 15px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 16px 30px -14px rgba(168, 129, 47, .9); transition: transform .2s, filter .2s; }
+.pvComprar:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.pv .premiumVer { color: #6b5a33; }
+.pv .mlSeguro { color: #7b8388; }
+@media (max-width: 900px) {
+  .premiumGrade { grid-template-columns: 1fr; gap: 26px; }
+  .pagina.pagina .pvNome { font-size: 38px; }
+  .pagina.pagina .pvPor strong { font-size: 44px; }
+  .pvCorpo { padding: 22px 18px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .pvFoto img, .pvComprar { transition: none; } }
+/* Fita do 0 a 18 vira selo no alto (a faixa diagonal cortava o texto). */
+.pvFita { top: 0; right: 50%; transform: translateX(50%); width: auto; padding: 8px 18px; border-radius: 0 0 12px 12px; }
+
+/* ── 05 · Serviços em vitrines com foto e botões de vidro (08/12) ── */
+.svSecao { padding: 110px 0; background: linear-gradient(180deg, #f4eee3, #fbf9f5); }
+.svGrade { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.svCartao { position: relative; overflow: hidden; border-radius: 20px; min-height: 560px; display: flex; align-items: flex-end; color: #fff; box-shadow: 0 40px 80px -40px rgba(13, 43, 58, .6); isolation: isolate; }
+.svGrande { grid-column: 1 / -1; min-height: 520px; }
+.svCartao > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1s ease; }
+.svCartao:hover > img { transform: scale(1.04); }
+.svVeu { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(9, 28, 38, 0) 20%, rgba(9, 28, 38, .55) 50%, rgba(9, 28, 38, .94) 100%); }
+.svGrande .svVeu { background: linear-gradient(90deg, rgba(9, 28, 38, .94) 0%, rgba(9, 28, 38, .75) 40%, rgba(9, 28, 38, 0) 75%); }
+.svTexto { padding: 34px 32px; max-width: 640px; }
+.svGrande { align-items: center; }
+.svArea { margin: 0 0 10px; display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(233, 213, 166, .16); border: 1px solid rgba(233, 213, 166, .5); color: #e9d5a6; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.pagina.pagina .svTexto h3 { margin: 4px 0 8px; font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.08; color: #fff; }
+.svTexto h3 em { font-style: italic; color: #e9d5a6; }
+.svTexto > p:not(.svArea) { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: rgba(255, 255, 255, .85); }
+.svBotoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.svBotoes a { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .35); color: #fff; font-size: 13.5px; font-weight: 700; text-decoration: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 20px -12px rgba(0, 0, 0, .6); transition: background .2s, transform .2s, border-color .2s; }
+.svBotoes a::after { content: "›"; color: #e9d5a6; font-size: 16px; line-height: 1; }
+.svBotoes a:hover { background: rgba(233, 213, 166, .3); border-color: #e9d5a6; transform: translateY(-2px); }
+.svBotoes a:first-child { background: linear-gradient(135deg, #f3e4bf, #c9a45a); color: #0d2b3a; border-color: transparent; }
+.svBotoes a:first-child::after { color: #0d2b3a; }
+@media (max-width: 900px) {
+  .svSecao { padding: 70px 0; }
+  .svGrade { grid-template-columns: 1fr; gap: 16px; }
+  .svCartao, .svGrande { min-height: 520px; align-items: flex-end; }
+  .svGrande .svVeu { background: linear-gradient(180deg, rgba(9, 28, 38, 0) 15%, rgba(9, 28, 38, .6) 45%, rgba(9, 28, 38, .95) 100%); }
+  .svTexto { padding: 24px 18px; }
+  .pagina.pagina .svTexto h3 { font-size: 32px; }
+  .svBotoes a { font-size: 12.5px; padding: 8px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .svCartao > img, .svBotoes a { transition: none; } }
+
+/* ── 06 · SBIm premium, com a tabela do calendário (08/12) ── */
+.sbSecao { position: relative; padding: 120px 0; background: radial-gradient(900px 500px at 85% 0%, rgba(201, 164, 90, .18), transparent 60%), linear-gradient(180deg, #0b2230, #0d2b3a 55%, #0a1f2b); color: #fff; overflow: hidden; }
+.sbSecao::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(233, 213, 166, .035) 0 1px, transparent 1px 22px); pointer-events: none; }
+.sbSecao > div { position: relative; }
+.sbTopo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+.sbEtiqueta { margin: 0 0 18px; display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: #e9d5a6; }
+.sbEtiqueta span { font-family: var(--font-display), Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: 0; font-size: 15px; padding-right: 12px; border-right: 1px solid rgba(233, 213, 166, .5); }
+.pagina.pagina .sbTitulo { margin: 0; font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.05; color: #fff; max-width: 760px; }
+.sbTitulo em { font-style: italic; background: linear-gradient(135deg, #f3e4bf, #c9a45a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sbTexto { margin: 20px 0 0; max-width: 620px; font-size: 17px; line-height: 1.65; color: rgba(255, 255, 255, .78); }
+.sbSelo { width: 200px; height: 200px; border-radius: 50%; display: grid; place-content: center; text-align: center; gap: 2px; border: 1px solid rgba(233, 213, 166, .6); box-shadow: inset 0 0 0 8px rgba(13, 43, 58, 1), inset 0 0 0 9px rgba(233, 213, 166, .35), 0 30px 60px -30px rgba(0, 0, 0, .7); background: radial-gradient(circle at 35% 30%, #16394b, #0b2230); }
+.pagina.pagina .sbSelo span { font-family: var(--font-display), Georgia, serif; font-size: 44px; line-height: 1; color: #e9d5a6; }
+.sbSelo strong { font-size: 15px; letter-spacing: .12em; color: #fff; }
+.sbSelo small { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: rgba(233, 213, 166, .8); }
+.sbPilares { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(233, 213, 166, .3); border-bottom: 1px solid rgba(233, 213, 166, .3); }
+.sbPilares li { padding: 26px 22px; display: grid; gap: 6px; }
+.sbPilares li + li { border-left: 1px solid rgba(233, 213, 166, .2); }
+.pagina.pagina .sbPilares b { font-family: var(--font-display), Georgia, serif; font-style: italic; font-weight: 500; font-size: 22px; color: #c9a45a; }
+.sbPilares strong { font-size: 16px; color: #fff; }
+.sbPilares span { font-size: 13.5px; line-height: 1.45; color: rgba(255, 255, 255, .65); }
+
+.sbQuadro { margin-top: 56px; background: #fbf9f5; color: #0d2b3a; border-radius: 22px; padding: 34px 32px 30px; box-shadow: 0 50px 100px -50px rgba(0, 0, 0, .8); border: 1px solid rgba(233, 213, 166, .6); }
+.sbQuadroTopo { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 22px; }
+.sbQuadroTopo p { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #9c7a34; }
+.pagina.pagina .sbQuadroTopo h3 { margin: 0; font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 36px; line-height: 1.1; color: #0d2b3a; }
+.sbQuadroTopo h3 em { font-style: italic; color: #b8913f; }
+.sbLegenda { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; font-weight: 600; color: #3f4c53; }
+.sbLegenda li { display: inline-flex; align-items: center; gap: 7px; }
+.sbDose { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3e4bf, #c9a45a 60%, #9c7a34); box-shadow: 0 3px 8px -2px rgba(156, 122, 52, .6); }
+.sbReforco { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #0d2b3a; font-style: normal; font-size: 10.5px; font-weight: 800; color: #0d2b3a; background: #fff; }
+.sbFaixa { display: inline-block; width: 22px; height: 14px; border-radius: 4px; background: rgba(201, 164, 90, .18); border: 1px solid rgba(201, 164, 90, .5); }
+.sbRolagem { overflow-x: auto; border-radius: 14px; border: 1px solid #e3d6bb; background: #fff; -webkit-overflow-scrolling: touch; }
+.sbRolagem:focus-visible { outline: 2px solid #c9a45a; outline-offset: 3px; }
+.sbTabela { width: 100%; min-width: 920px; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.sbTabela thead th { position: sticky; top: 0; padding: 14px 6px; background: #0d2b3a; color: #e9d5a6; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-align: center; white-space: nowrap; }
+.sbTabela thead th.sbNoPlano { background: linear-gradient(180deg, #16394b, #0d2b3a); }
+.sbTabela thead th:first-child { text-align: left; padding-left: 18px; }
+.sbTabela th[scope="row"] { position: sticky; left: 0; z-index: 1; text-align: left; padding: 11px 14px 11px 18px; background: #fff; font-weight: 700; color: #0d2b3a; min-width: 200px; border-right: 1px solid #efe6d3; }
+.sbTabela th[scope="row"] small { display: block; font-size: 11px; font-weight: 500; color: #8a7a5a; margin-top: 2px; }
+.sbTabela thead th:first-child { position: sticky; left: 0; z-index: 2; }
+.sbTabela td { text-align: center; padding: 8px 4px; border-top: 1px solid #f3ecdd; }
+.sbTabela tbody th { border-top: 1px solid #f3ecdd; }
+.sbTabela td.sbNoPlano { background: rgba(201, 164, 90, .07); }
+.sbTabela tbody tr:hover td, .sbTabela tbody tr:hover th { background-color: #fbf4e4; }
+.sbNota { margin: 16px 0 0; font-size: 12.5px; line-height: 1.55; color: #6b7a80; }
+.sbQuadroBotoes { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.sbBotaoLinha { display: inline-flex; align-items: center; padding: 15px 22px; border-radius: 999px; border: 1px solid #c9a45a; color: #0d2b3a; font-weight: 700; text-decoration: none; font-size: 15px; transition: background .2s; }
+.sbBotaoLinha:hover { background: rgba(201, 164, 90, .12); }
+.sbDocs { margin: 64px 0 16px; font-size: 12px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: #e9d5a6; }
+.sbGrade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sbGrade a { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(233, 213, 166, .25); color: #fff; text-decoration: none; transition: background .2s, border-color .2s, transform .2s; }
+.sbGrade a:hover { background: rgba(233, 213, 166, .1); border-color: #e9d5a6; transform: translateY(-2px); }
+.sbGrade strong { display: block; font-size: 15px; }
+.sbGrade small { display: block; font-size: 12.5px; line-height: 1.4; color: rgba(255, 255, 255, .6); }
+.sbGrade em { font-style: normal; font-size: 12px; font-weight: 800; color: #e9d5a6; }
+.sbSigla { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(233, 213, 166, .6); font-family: var(--font-display), Georgia, serif; font-size: 15px; color: #e9d5a6; }
+@media (max-width: 900px) {
+  .sbSecao { padding: 76px 0; }
+  .sbTopo { grid-template-columns: 1fr; gap: 28px; }
+  .sbSelo { width: 140px; height: 140px; }
+  .pagina.pagina .sbSelo span { font-size: 32px; }
+  .sbPilares { grid-template-columns: 1fr 1fr; margin-top: 36px; }
+  .sbPilares li { padding: 18px 14px; }
+  .sbPilares li:nth-child(3) { border-left: none; }
+  .sbPilares li:nth-child(n+3) { border-top: 1px solid rgba(233, 213, 166, .2); }
+  .sbQuadro { padding: 22px 14px 22px; border-radius: 18px; margin-top: 36px; }
+  .pagina.pagina .sbQuadroTopo h3 { font-size: 28px; }
+  .sbTabela th[scope="row"] { min-width: 150px; padding-left: 12px; font-size: 12.5px; }
+  .sbGrade { grid-template-columns: 1fr; }
+  .sbQuadroBotoes > * { width: 100%; justify-content: center; text-align: center; }
+}
+/* Cartões menores têm muitos botões: o véu sobe mais pra o texto ficar legível em qualquer foto. */
+.svCartao:not(.svGrande) .svVeu { background: linear-gradient(180deg, rgba(9, 28, 38, .1) 0%, rgba(9, 28, 38, .7) 30%, rgba(9, 28, 38, .93) 60%, rgba(9, 28, 38, .97) 100%); }
+.svCartao:not(.svGrande) > img { height: 62%; object-position: center 25%; }
+.svCartao:not(.svGrande) { background: #0b2230; }
+.svCartao:not(.svGrande) .svVeu { background: linear-gradient(180deg, rgba(11, 34, 48, 0) 0%, rgba(11, 34, 48, .15) 28%, rgba(11, 34, 48, .85) 48%, #0b2230 60%); }
+.svCartao:not(.svGrande) > img { height: 64%; }
+/* Consultas e terapias: foto em cima, texto embaixo (a lista de terapias é longa e cobria a foto). */
+.svCartao:not(.svGrande) { flex-direction: column; align-items: stretch; justify-content: flex-start; min-height: 0; }
+.svCartao:not(.svGrande) > img { position: relative; inset: auto; z-index: 0; height: 280px; flex: none; }
+.svCartao:not(.svGrande) .svVeu { inset: 0 0 auto 0; height: 280px; z-index: 1; background: linear-gradient(180deg, rgba(11, 34, 48, 0) 45%, #0b2230 100%); }
+.svCartao:not(.svGrande) .svTexto { position: relative; z-index: 2; margin-top: -64px; padding-top: 0; }
+@media (max-width: 900px) {
+  .svCartao:not(.svGrande) > img, .svCartao:not(.svGrande) .svVeu { height: 230px; }
+}
+.svCartao:not(.svGrande) > img { flex: 1 0 280px; height: auto; min-height: 280px; -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+.svCartao:not(.svGrande) .svVeu { display: none; }
+@media (max-width: 900px) { .svCartao:not(.svGrande) > img { flex-basis: 230px; min-height: 230px; } }
+.sbDeslize { display: none; }
+@media (max-width: 900px) {
+  .sbDeslize { display: block; margin: 0 0 10px; font-size: 12px; font-weight: 700; color: #9c7a34; }
+  .sbTabela { min-width: 700px; font-size: 12px; }
+  .sbTabela th[scope="row"] { min-width: 112px; max-width: 112px; padding: 9px 8px 9px 10px; font-size: 11.5px; line-height: 1.25; }
+  .sbTabela th[scope="row"] small { font-size: 9.5px; }
+  .sbTabela thead th { padding: 12px 4px; font-size: 10.5px; }
+  .sbTabela thead th:first-child { padding-left: 10px; }
+}

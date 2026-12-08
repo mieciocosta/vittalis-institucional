@@ -31,6 +31,28 @@ function lerCarrinho(): ItemCarrinho[] {
 
 type Resultado = { status: string; total: string; itens: { descricao: string; qtd: number }[] } | null;
 
+/* Calendário SBIm Criança 2026/2027 (versão de 17/06/2026), principais vacinas até os 6 anos.
+   "d" = dose, "r" = reforço. Pedido do master (08/12): "coloca a tabela mais atualizada da SBIm". */
+const SB_COLUNAS = ["Ao nascer", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "9 m", "12 m", "15 m", "18 m", "4 a 6 anos"];
+const SB_ATE_18 = 11;
+const SB_LINHAS: { v: string; obs?: string; d: Record<number, "d" | "r"> }[] = [
+  { v: "BCG", d: { 0: "d" } },
+  { v: "Hepatite B", obs: "com a vacina combinada", d: { 0: "d", 2: "d", 4: "d", 6: "d" } },
+  { v: "Anticorpo contra o VSR", obs: "nirsevimabe, dose única no 1º ano", d: { 0: "d" } },
+  { v: "Rotavírus", d: { 2: "d", 4: "d", 6: "d" } },
+  { v: "Tríplice bacteriana (DTPa)", d: { 2: "d", 4: "d", 6: "d", 10: "r", 12: "r" } },
+  { v: "Haemophilus influenzae b", d: { 2: "d", 4: "d", 6: "d", 10: "r" } },
+  { v: "Poliomielite inativada", d: { 2: "d", 4: "d", 6: "d", 10: "r", 12: "r" } },
+  { v: "Pneumocócica conjugada", obs: "VPC20 ou VPC15", d: { 2: "d", 4: "d", 6: "d", 9: "r" } },
+  { v: "Meningocócica B", d: { 3: "d", 5: "d", 9: "r" } },
+  { v: "Meningocócica ACWY", d: { 3: "d", 5: "d", 9: "r", 12: "r" } },
+  { v: "Influenza (gripe)", obs: "2 doses no 1º ano, depois todo ano", d: { 6: "d", 7: "d" } },
+  { v: "Febre amarela", d: { 8: "d", 12: "r" } },
+  { v: "Tríplice viral", d: { 9: "d", 10: "d" } },
+  { v: "Varicela", d: { 9: "d", 10: "d" } },
+  { v: "Hepatite A", d: { 9: "d", 11: "d" } },
+];
+
 export function Revista() {
   const [planoId, setPlanoId] = useState<Plano["id"]>("ate9");
   const [opcaoId, setOpcaoId] = useState<Opcao["id"]>("essencial");
@@ -407,30 +429,6 @@ export function Revista() {
             </div>
           </div>
 
-          <ol className={r.dtMeses}>
-            {plano.etapas.map((e) => {
-              const visiveis = e.doses.filter((d) => opcaoId === "maxima" || !d.soMaxima);
-              const soma = visiveis.reduce((n, d) => n + (d.valor ?? 0), 0);
-              const n = mesesDaIdade(e.idade);
-              return (
-                <li key={e.idade} className={n === 0 ? r.dtMesNascer : undefined}>
-                  <div className={r.dtMesTopo}>
-                    <b>{n === 0 ? "✦" : n}</b>
-                    <span>{n === 0 ? "Ao nascer" : n === 1 ? "mês" : "meses"}</span>
-                  </div>
-                  <ul>
-                    {visiveis.map((d) => (
-                      <li key={d.nome} className={d.soMaxima ? r.dtAnticorpo : undefined}>
-                        <span>{d.nome}{d.nota && <em> ({d.nota})</em>}</span>
-                        {d.valor ? <b>{reais(d.valor)}</b> : null}
-                      </li>
-                    ))}
-                  </ul>
-                  {soma > 0 && <p className={r.dtMesSoma}><span>Avulso <s>{reais(soma)}</s></span> <b>✓ incluso</b></p>}
-                </li>
-              );
-            })}
-          </ol>
           <div className={r.dtFechar}>
             <div>
               <small>Plano {plano.faixa} · {opcaoId === "maxima" ? "com o anticorpo contra o VSR" : "sem o anticorpo"}</small>
@@ -470,33 +468,52 @@ export function Revista() {
         titulo={<>Da primeira vacina a cada fase do <em>crescimento</em></>}
         frase="Consultas, terapias e vacinas para toda a família, na clínica ou na sua casa."
       />
-      <section id="servicos" className={r.lxSecaoCreme}>
+      {/* 05 · SERVIÇOS (08/12, "muito seca, não gera desejo; coloca imagem e botões flutuantes que levam às
+          landing pages"). Três vitrines com foto, uma frase e cada serviço como botão de vidro. */}
+      <section id="servicos" className={r.svSecao}>
         <div className={r.container}>
           <div className={r.lxCabeca}>
             <p className={r.lxEtiqueta}><span>05</span> Tudo num lugar só</p>
-            <h2 className={r.lxTitulo}>Todos os nossos <em>serviços</em></h2>
-            <p className={r.lxSub}>Da primeira vacina às consultas e terapias: a Vittalis acompanha o crescimento do seu filho.</p>
+            <h2 className={r.lxTitulo}>Atendimento para <em>toda a família</em></h2>
+            <p className={r.lxSub}>Da primeira vacina às consultas e terapias, a mesma equipe acompanhando cada fase do crescimento do seu filho.</p>
           </div>
-          <div className={r.servicos}>
-            <div className={r.servicosGrupo}>
-              <h3>Vacinação</h3>
-              <ul>
-                <li><a href="#escolha">Planos Vacinais do bebê</a></li>
-                <li><Link href="/vacinas">Vacinas avulsas para toda a família</Link></li>
-                <li><Link href="/pacotes-de-vacinas">Pacotes de vacinas</Link></li>
-                <li><Link href="/vacinas">Vacinação em casa ou na clínica</Link></li>
-                <li><a href="#brinco">Aplicação de brinco humanizada</a></li>
-                <li><a href="#beneficios">Gel adesivo para aliviar a febre</a></li>
-              </ul>
-            </div>
-            <div className={r.servicosGrupo}>
-              <h3>Consultas médicas</h3>
-              <ul>{getByCategory("medica").map((e) => <li key={e.slug}><Link href={`/${e.slug}`}>{e.name}</Link></li>)}</ul>
-            </div>
-            <div className={r.servicosGrupo}>
-              <h3>Terapias</h3>
-              <ul>{getByCategory("terapia").map((e) => <li key={e.slug}><Link href={`/${e.slug}`}>{e.name}</Link></li>)}</ul>
-            </div>
+          <div className={r.svGrade}>
+            <article className={`${r.svCartao} ${r.svGrande}`}>
+              <img src="/images/revista/beneficio-simultanea.webp" alt="Duas vacinadoras da Vittalis vacinando um bebê no colo da mãe" loading="lazy" width={1500} height={1000} />
+              <div className={r.svVeu} />
+              <div className={r.svTexto}>
+                <p className={r.svArea}>💉 Vacinação</p>
+                <h3>Proteção em casa, com <em>menos dor</em></h3>
+                <p>Duas vacinadoras, Buzzy e a caixa térmica a 4 °C, na sua sala ou na clínica.</p>
+                <div className={r.svBotoes}>
+                  <a href="#escolha">Planos Vacinais do bebê</a>
+                  <Link href="/vacinas">Vacinas para toda a família</Link>
+                  <Link href="/pacotes-de-vacinas">Pacotes de vacinas</Link>
+                  <a href="#brinco">Aplicação de brinco</a>
+                  <a href="#beneficios">Gel para febre</a>
+                </div>
+              </div>
+            </article>
+            <article className={r.svCartao}>
+              <img src="/images/pediatria_02.jpg" alt="Pediatra examinando uma criança sorridente" loading="lazy" width={1536} height={864} />
+              <div className={r.svVeu} />
+              <div className={r.svTexto}>
+                <p className={r.svArea}>🩺 Consultas médicas</p>
+                <h3>Especialistas que <em>acolhem</em></h3>
+                <p>Consultas particulares, com tempo para ouvir a sua família.</p>
+                <div className={r.svBotoes}>{getByCategory("medica").map((e) => <Link key={e.slug} href={`/${e.slug}`}>{e.name}</Link>)}</div>
+              </div>
+            </article>
+            <article className={r.svCartao}>
+              <img src="/images/psicologia_infantil_01.jpg" alt="Terapeuta brincando com uma criança no tapete" loading="lazy" width={2752} height={1536} />
+              <div className={r.svVeu} />
+              <div className={r.svTexto}>
+                <p className={r.svArea}>🧩 Terapias</p>
+                <h3>Cada conquista <em>importa</em></h3>
+                <p>Desenvolvimento infantil, ABA, fono, psicologia e muito mais, num só lugar.</p>
+                <div className={r.svBotoes}>{getByCategory("terapia").map((e) => <Link key={e.slug} href={`/${e.slug}`}>{e.name}</Link>)}</div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -504,29 +521,87 @@ export function Revista() {
       {/* ── 06 · SBIm ── */}
       <Desejo foto="/images/revista/beneficio-calmo.webp" frase="Uma clínica completa ao lado da sua família, e o primeiro passo começa pelo Plano Vacinal." chamada="Começar pelo Plano Vacinal" />
 
-      <section id="sbim" className={r.lxSecao}>
+      {/* 06 · SBIm (08/12, "seguimos as diretrizes da SBIm; melhore, deixe premium; coloca a tabela
+          mais atualizada de imunização infantil"). Tabela própria montada do calendário SBIm Criança
+          2026/2027, com as colunas do plano destacadas, e os PDFs oficiais embaixo. */}
+      <section id="sbim" className={r.sbSecao}>
         <div className={r.container}>
-          <div className={r.sbimTopo}>
+          <div className={r.sbTopo}>
             <div>
-              <p className={r.lxEtiqueta}><span>06</span> Diretrizes oficiais</p>
-              <h2 className={r.lxTitulo}>O calendário do seu bebê segue a <em>SBIm</em></h2>
-              <p className={r.sbimTexto}>Cada vacina do plano tem a idade e o intervalo recomendados pela Sociedade Brasileira de Imunizações (SBIm) e pelo Ministério da Saúde. Antes de começar, a nossa Enfermagem confere a carteira de vacinação e ajusta o calendário ao que o bebê já tomou.</p>
+              <p className={r.sbEtiqueta}><span>06</span> Diretrizes oficiais</p>
+              <h2 className={r.sbTitulo}>Seguimos as diretrizes da <em>Sociedade Brasileira de Imunizações</em></h2>
+              <p className={r.sbTexto}>Cada vacina do plano na idade e no intervalo que a SBIm recomenda. Antes da 1ª dose, a nossa Enfermagem confere a carteira do bebê e ajusta o calendário ao que ele já tomou.</p>
             </div>
-            <ul className={r.sbimPilares}>
-              <li><strong>Idade certa</strong><span>Cada dose no mês que a SBIm recomenda</span></li>
-              <li><strong>Intervalos respeitados</strong><span>Entre as doses da mesma vacina</span></li>
-              <li><strong>Carteira conferida</strong><span>Pela Enfermagem, antes da 1ª dose</span></li>
-              <li><strong>Cadeia de frio</strong><span>Vacina guardada e levada entre 2 °C e 8 °C</span></li>
-            </ul>
+            <div className={r.sbSelo} aria-hidden>
+              <span>SBIm</span>
+              <strong>2026/2027</strong>
+              <small>Calendário Criança</small>
+            </div>
           </div>
-          <p className={r.sbimDocs}>Consulte os calendários oficiais da SBIm:</p>
-          <ul className={r.sbimGrade}>
+
+          <ul className={r.sbPilares}>
+            <li><b>01</b><strong>Idade certa</strong><span>Cada dose no mês recomendado</span></li>
+            <li><b>02</b><strong>Intervalos respeitados</strong><span>Entre as doses da mesma vacina</span></li>
+            <li><b>03</b><strong>Carteira conferida</strong><span>Pela Enfermagem, antes de começar</span></li>
+            <li><b>04</b><strong>Cadeia de frio</strong><span>Vacina guardada entre 2 °C e 8 °C</span></li>
+          </ul>
+
+          <div className={r.sbQuadro}>
+            <div className={r.sbQuadroTopo}>
+              <div>
+                <p>Calendário de Vacinação SBIm Criança · 2026/2027</p>
+                <h3>Do nascimento aos <em>6 anos</em></h3>
+              </div>
+              <ul className={r.sbLegenda}>
+                <li><i className={r.sbDose} /> Dose</li>
+                <li><i className={r.sbReforco}>R</i> Reforço</li>
+                <li><i className={r.sbFaixa} /> Dentro do Plano Vacinal Vittalis</li>
+              </ul>
+            </div>
+            <p className={r.sbDeslize} aria-hidden>Deslize para o lado para ver todos os meses →</p>
+            <div className={r.sbRolagem} tabIndex={0} aria-label="Tabela do calendário de vacinação SBIm. Role para o lado.">
+              <table className={r.sbTabela}>
+                <thead>
+                  <tr>
+                    <th scope="col">Vacina</th>
+                    {SB_COLUNAS.map((c, i) => (
+                      <th key={c} scope="col" className={i <= SB_ATE_18 ? r.sbNoPlano : undefined}>{c}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {SB_LINHAS.map((l) => (
+                    <tr key={l.v}>
+                      <th scope="row">{l.v}{l.obs && <small>{l.obs}</small>}</th>
+                      {SB_COLUNAS.map((c, i) => {
+                        const d = l.d[i];
+                        return (
+                          <td key={c} className={i <= SB_ATE_18 ? r.sbNoPlano : undefined}>
+                            {d === "d" && <i className={r.sbDose} aria-label="dose" />}
+                            {d === "r" && <i className={r.sbReforco} aria-label="reforço">R</i>}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className={r.sbNota}>Resumo das principais vacinas do Calendário SBIm Criança 2026/2027, feito pela Vittalis. O documento oficial completo, com todas as observações, está nos PDFs abaixo. A Enfermagem ajusta cada data à carteira do seu bebê.</p>
+            <div className={r.sbQuadroBotoes}>
+              <a href="#escolha" className={r.capaBotaoPrincipal}>Quero esse calendário em casa</a>
+              <a href="https://sbim.org.br/images/crianca-Calend-SBIm-2026-27-260619.pdf_2026-06-19.pdf" target="_blank" rel="noopener noreferrer" className={r.sbBotaoLinha}>Ver o PDF oficial da SBIm ↗</a>
+            </div>
+          </div>
+
+          <p className={r.sbDocs}>Todos os calendários oficiais da SBIm</p>
+          <ul className={r.sbGrade}>
             {CALENDARIOS_SBIM.map((c) => (
               <li key={c.titulo}>
                 <a href={c.url} target="_blank" rel="noopener noreferrer">
-                  <span className={r.sbimSigla} aria-hidden>{c.sigla}</span>
+                  <span className={r.sbSigla} aria-hidden>{c.sigla}</span>
                   <span><strong>{c.titulo}</strong><small>{c.para}</small></span>
-                  <em>Abrir PDF</em>
+                  <em>PDF ↗</em>
                 </a>
               </li>
             ))}
@@ -800,62 +875,65 @@ function VideosCapa() {
 /** Cada plano como um produto de vitrine (08/12, "uma verdadeira loja, que gere desejo"):
  *  foto grande, nome, o que vem no plano, preço riscado, parcelas, à vista e a chave do anticorpo contra o VSR. */
 function CartaoPlano({ plano, onComprar, onVer }: { plano: Plano; onComprar: (p: Plano["id"], o: Opcao["id"]) => void; onVer: (p: Plano["id"], o: Opcao["id"]) => void }) {
-  // 08/12, pedido do master: "que tal aparecer logo o esquema completo, com e sem o anticorpo (0 a 9 e 0 a 18)".
-  // O esquema mês a mês fica à vista no cartão e as duas opções (com e sem o anticorpo) aparecem lado a lado.
+  // 08/12, pedido do master: "cada um de uma cor está ruim, não gera desejo, não gostei da organização dos meses".
+  // Os dois cartões no mesmo marfim com ouro (o 0 a 18 só ganha a moldura dourada e a fita), o calendário vira
+  // uma linha do tempo de bolinhas com as vacinas por mês, e as duas opções viram uma chave simples.
   const [escolha, setEscolha] = useState<Opcao["id"]>("maxima");
   const o = plano.opcoes.find((x) => x.id === escolha) ?? plano.opcoes[0];
   const doses = plano.etapas.reduce((n, e) => n + e.doses.filter((d) => !d.soMaxima).length, 0);
-  const ordem = ["maxima", "essencial"].map((id) => plano.opcoes.find((x) => x.id === id)).filter(Boolean) as Opcao[];
+  const top = plano.id === "ate18";
+  const off = Math.round((1 - o.total / o.de) * 100);
   return (
-    <article className={`${r.premiumCartao} ${plano.id === "ate18" ? r.premiumDestaque : ""}`}>
-      <div className={r.produtoFoto}>
+    <article className={`${r.pv} ${top ? r.pvTop : ""}`}>
+      {top && <span className={r.pvFita}>✦ O mais escolhido</span>}
+      <div className={r.pvFoto}>
         <img src={plano.foto} alt={`Bebê sorrindo · Plano Vacinal ${plano.faixa}`} loading="lazy" width={640} height={800} />
-        <span className={r.produtoSelo}>{plano.id === "ate18" ? "Coleção completa" : "Primeiros meses"}</span>
+        <span>{top ? "Coleção completa" : "Primeiros meses"}</span>
       </div>
-      {plano.id === "ate18" && <span className={r.premiumSelo}>O mais escolhido</span>}
-      <p className={r.premiumFaixa}>Plano Vacinal</p>
-      <h3 className={r.premiumNome}>{plano.faixa}</h3>
-      <p className={r.mlNota}><span aria-hidden>★★★★★</span> 4,9 · famílias no Google</p>
+      <div className={r.pvCorpo}>
+        <p className={r.pvMarca}>Plano Vacinal</p>
+        <h3 className={r.pvNome}>{plano.faixa}</h3>
+        <p className={r.mlNota}><span aria-hidden>★★★★★</span> 4,9 · famílias no Google</p>
 
-      <div className={r.esquema}>
-        <p className={r.esquemaTitulo}>Esquema completo · {plano.etapas.length} etapas e {doses} doses</p>
-        <ol>
-          {plano.etapas.map((e) => (
-            <li key={e.idade}>
-              <span className={r.esquemaIdade}>{e.idade}</span>
-              <span className={r.esquemaDoses}>
-                {e.doses.map((d, k) => (
-                  <span key={d.nome} className={d.soMaxima ? r.esquemaAnticorpo : undefined}>
-                    {k > 0 && !d.soMaxima ? " · " : ""}
-                    {d.soMaxima ? <em>+ {d.nome} <b>com anticorpo</b></em> : d.nome}
-                    {d.nota && <small> ({d.nota})</small>}
-                  </span>
-                ))}
-              </span>
-            </li>
-          ))}
+        <ul className={r.pvInclui}>
+          <li><b>{doses}</b><span>doses</span></li>
+          <li><b>{plano.etapas.length}</b><span>visitas</span></li>
+          <li><b>2</b><span>vacinadoras</span></li>
+          <li><b>🏠</b><span>em casa</span></li>
+        </ul>
+
+        <p className={r.pvTitulo}>O calendário do plano</p>
+        <ol className={r.pvLinha}>
+          {plano.etapas.map((e) => {
+            const n = mesesDaIdade(e.idade);
+            const vis = e.doses.filter((d) => escolha === "maxima" || !d.soMaxima);
+            return (
+              <li key={e.idade}>
+                <span className={r.pvBola}>{n === 0 ? "✦" : n}</span>
+                <small>{n === 0 ? "Ao nascer" : `${n} ${n === 1 ? "mês" : "meses"}`}</small>
+                <p>{vis.map((d) => d.nome.replace(" (nirsevimabe)", "")).join(" · ")}</p>
+              </li>
+            );
+          })}
         </ol>
-      </div>
 
-      <p className={r.opcoesTitulo}>Escolha a sua opção</p>
-      <div className={r.opcoesPlano} role="radiogroup" aria-label={`Opções do plano ${plano.faixa}`}>
-        {ordem.map((x) => (
-          <label key={x.id} className={`${r.opcaoPlano} ${escolha === x.id ? r.opcaoPlanoAtiva : ""}`}>
-            <input type="radio" name={`opcao-${plano.id}`} checked={escolha === x.id} onChange={() => setEscolha(x.id)} />
-            <span className={r.opcaoNome}>{x.id === "maxima" ? "Com o anticorpo contra o VSR" : "Sem o anticorpo"}</span>
-            <span className={r.opcaoDetalhe}>{x.id === "maxima" ? "Proteção Máxima · nirsevimabe ao nascer" : "Proteção Essencial · só as vacinas"}</span>
-            <span className={r.opcaoDe}>De <s>{reais(x.de)}</s> <b className={r.mlOff}>{Math.round((1 - x.total / x.de) * 100)}% OFF</b></span>
-            <span className={r.opcaoPor}>{x.parcelas}x de <strong>{reais(x.total / x.parcelas)}</strong></span>
-            <span className={r.opcaoAvista}>ou {reais(x.avista)} à vista no Pix</span>
-          </label>
-        ))}
-      </div>
+        <div className={r.pvChave} role="radiogroup" aria-label={`Opções do plano ${plano.faixa}`}>
+          <button type="button" role="radio" aria-checked={escolha === "maxima"} className={escolha === "maxima" ? r.pvChaveAtiva : undefined} onClick={() => setEscolha("maxima")}>Com anticorpo VSR</button>
+          <button type="button" role="radio" aria-checked={escolha === "essencial"} className={escolha === "essencial" ? r.pvChaveAtiva : undefined} onClick={() => setEscolha("essencial")}>Sem anticorpo</button>
+        </div>
+        <p className={r.pvChaveNota}>{escolha === "maxima" ? "Inclui o anticorpo contra o VSR, que protege da bronquiolite, ao nascer." : "Todas as vacinas do calendário, sem o anticorpo contra o VSR."}</p>
 
-      <p className={r.mlEconomia}>Você economiza {reais(o.de - o.avista)} no Pix</p>
-      <p className={r.mlGratis}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden><path d="M3 12l9-8 9 8v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor" /></svg> Aplicação em casa <b>sem taxa</b></p>
-      <button className={r.premiumComprar} onClick={() => onComprar(plano.id, o.id)}>Colocar na sacola</button>
-      <button className={r.premiumVer} onClick={() => onVer(plano.id, o.id)}>Ver o valor de cada vacina</button>
-      <p className={r.mlSeguro}><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="currentColor" /></svg> Compra segura · Enfermagem confere a carteira antes de começar</p>
+        <div className={r.pvValor}>
+          <p className={r.pvDe}>De <s>{reais(o.de)}</s> <b className={r.mlOff}>{off}% OFF</b></p>
+          <p className={r.pvPor}><small>{o.parcelas}x de</small><strong>{reais(o.total / o.parcelas)}</strong><small>sem juros</small></p>
+          <p className={r.pvAvista}>ou <b>{reais(o.avista)}</b> à vista no Pix</p>
+          <p className={r.mlEconomia}>Você economiza {reais(o.de - o.avista)}</p>
+        </div>
+
+        <button className={r.pvComprar} onClick={() => onComprar(plano.id, o.id)}>Colocar na sacola</button>
+        <button className={r.premiumVer} onClick={() => onVer(plano.id, o.id)}>Ver o valor de cada vacina</button>
+        <p className={r.mlSeguro}><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="currentColor" /></svg> Aplicação em casa sem taxa · Compra segura</p>
+      </div>
     </article>
   );
 }
