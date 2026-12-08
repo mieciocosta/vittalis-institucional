@@ -32,7 +32,7 @@ export interface Specialty {
 // fono mostrava a foto de vacina e a neuropsicologia, a de dermatologia.
 const O = (n: string) => `/images/otim/${n}.webp`;
 const IMG = {
-  vacinacao: "/images/vittalis_vacinacao_1.png",
+  vacinacao: O("vacinacao_logo"),
   pediatria: O("pediatria_02_logo"),
   // 14/11: a neuropediatria usava a mesma foto da pediatria e as duas
   // páginas pareciam iguais (observação da direção).
@@ -57,7 +57,7 @@ const IMG = {
   musicoterapia: O("n_psicologia_infantil"),
   hero: O("inicio_hero"),
   equipe: O("multidisciplinar_01"),
-  clinica: "/images/vittalis_vacinacao_1.png",
+  clinica: O("vacinacao_logo"),
   vacinacaoHero: "/images/vacinas_02.jpg",
 };
 
