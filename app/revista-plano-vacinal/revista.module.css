@@ -953,3 +953,13 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
   .gel.gel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
   .gel.gel > div { padding: 24px 30px; }
 }
+
+/* Brinco no tom premium (08/12): marfim, azul-noite e dourado no lugar do rosa; foto nova inteira */
+.secaoRosa.secaoRosa { background: linear-gradient(180deg, #fbf8f2 0%, #f4ede0 100%); }
+.brinco > img.brinco, .brinco.brinco > img { aspect-ratio: 3 / 2; max-height: none; object-position: center; border: 1px solid rgba(184,145,63,.45); box-shadow: 0 22px 44px -22px rgba(13,43,58,.45); }
+.brinco.brinco ul li { color: #0d2b3a; border: 1px solid #efe4cc; box-shadow: none; }
+.brinco.brinco ul li::before { content: "✓  "; color: #b8913f; font-weight: 800; }
+.tituloRosa.tituloRosa { color: #0d2b3a; }
+.botaoRosa.botaoRosa { background: #0d2b3a; color: #fff; box-shadow: 0 12px 26px -12px rgba(13,43,58,.7); }
+/* Fotos novas dos planos (08/12): retrato 4:5, o rosto no alto */
+.fotoPlano.fotoPlano { aspect-ratio: 4 / 5; max-height: 420px; object-position: center 20%; }

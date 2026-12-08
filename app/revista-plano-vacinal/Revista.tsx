@@ -270,7 +270,7 @@ export function Revista() {
       {/* ── BRINCO ───────────────────────────────────── */}
       <section id="brinco" className={`${r.secao} ${r.secaoRosa}`}>
         <div className={`${r.container} ${r.brinco}`}>
-          <img src={BRINCO.foto} alt="Menina sorrindo com brinco e ursinho" loading="lazy" />
+          <img src={BRINCO.foto} alt="Vacinadoras da Vittalis aplicando o brinco numa bebê no colo da mãe" loading="lazy" />
           <div>
             <p className={r.etiquetaRosa}><span className={r.capitulo}>03</span> {BRINCO.subtitulo}</p>
             <h2 className={r.tituloRosa}>{BRINCO.titulo}</h2>
