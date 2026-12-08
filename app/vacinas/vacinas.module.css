@@ -667,3 +667,15 @@
   }
   .capaTitulo, .capaLinha, .capaTexto, .capaSelo { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
 }
+/* Calendários oficiais da SBIm (08/12) */
+.sbim { max-width: 1180px; margin: 0 auto; padding: 56px 16px 24px; }
+.sbimEtiqueta { text-align: center; margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--tq); }
+.sbimGrade { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.sbimCartao { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: 4px 14px; align-items: center; height: 100%; padding: 18px; border-radius: 20px; background: #fff; border: 1.5px solid #dcecef; text-decoration: none; color: inherit; box-shadow: 0 10px 26px rgba(18, 87, 110, .06); transition: transform .15s, border-color .15s; }
+.sbimCartao:hover { transform: translateY(-2px); border-color: var(--tq); }
+.sbimSigla { grid-row: 1 / span 2; display: grid; place-items: center; min-width: 58px; height: 58px; padding: 0 8px; border-radius: 16px; background: linear-gradient(135deg, var(--tq), var(--pt2, #12576e)); color: #fff; font-family: var(--fonte-capa), var(--font-body), sans-serif; font-weight: 800; font-size: 17px; }
+.sbimTexto { display: flex; flex-direction: column; }
+.sbimTexto strong { font-size: 17px; color: var(--pt); }
+.sbimTexto small { font-size: 13.5px; color: #5a6f78; line-height: 1.35; }
+.sbimAbrir { grid-column: 2; font-size: 13.5px; font-weight: 800; color: var(--tq); }
+.sbimNota { margin: 18px auto 0; max-width: 760px; text-align: center; font-size: 14.5px; color: #4b6470; }

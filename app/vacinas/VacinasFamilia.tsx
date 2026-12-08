@@ -74,6 +74,15 @@ function SecaoFase({ f, i }: { f: Fase; i: number }) {
   );
 }
 
+const CALENDARIOS_SBIM = [
+  { sigla: "0-10", titulo: "Criança", para: "Do nascimento aos 10 anos", url: "https://sbim.org.br/images/crianca-Calend-SBIm-2026-27-260619.pdf_2026-06-19.pdf" },
+  { sigla: "0-19", titulo: "Criança e adolescente", para: "Do nascimento aos 19 anos", url: "https://sbim.org.br/images/calend-0-19-2026-27-260617.pdf_2026-06-19.pdf" },
+  { sigla: "20+", titulo: "Adulto", para: "De 20 a 59 anos", url: "https://sbim.org.br/images/adulto-Calend-SBIm-2026-27-260422.pdf_2026-04-22.pdf" },
+  { sigla: "60+", titulo: "Idoso", para: "A partir dos 60 anos", url: "https://sbim.org.br/images/idoso-Calend-SBIm-2026-27-260204-260422.pdf_2026-04-22.pdf" },
+  { sigla: "+", titulo: "Pacientes especiais", para: "Doenças crônicas, imunidade baixa, câncer, HIV e outros", url: "https://sbim.org.br/images/calend-vacinacao-pacientes-especiais-2026-27-260626.pdf_2026-06-29.pdf" },
+  { sigla: "0-100", titulo: "Calendário da família", para: "Todas as idades num só documento", url: "https://sbim.org.br/images/calend-sbim-0-100-2026-27-260619.pdf_2026-06-19.pdf" },
+];
+
 export function VacinasFamilia() {
   const [gestante, bebe, crianca, adolescente, mulher, homem, idoso] = FASES;
   return (
@@ -225,6 +234,29 @@ export function VacinasFamilia() {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* CALENDÁRIOS OFICIAIS DA SBIm (08/12, pedido do master: "acho importante essas informações estarem
+            na página principal de vacinação"). Só o link para o PDF oficial: o conteúdo é da SBIm. */}
+        <section className={s.sbim} aria-labelledby="t-sbim">
+          <p className={s.sbimEtiqueta}>Fonte oficial</p>
+          <h2 id="t-sbim" className={s.secaoTitulo}>Os calendários que seguimos</h2>
+          <p className={s.secaoSub}>A Enfermagem monta o calendário de cada pessoa a partir das recomendações da Sociedade Brasileira de Imunizações (SBIm) e do Ministério da Saúde. Consulte os documentos oficiais:</p>
+          <ul className={s.sbimGrade}>
+            {CALENDARIOS_SBIM.map((c) => (
+              <li key={c.titulo}>
+                <a href={c.url} target="_blank" rel="noopener noreferrer" className={s.sbimCartao}>
+                  <span className={s.sbimSigla} aria-hidden>{c.sigla}</span>
+                  <span className={s.sbimTexto}>
+                    <strong>{c.titulo}</strong>
+                    <small>{c.para}</small>
+                  </span>
+                  <span className={s.sbimAbrir}>Abrir PDF da SBIm</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className={s.sbimNota}>Tem uma condição especial de saúde (diabetes, câncer, HIV, doença do pulmão, transplante, gestação de risco)? A SBIm tem calendários próprios e a nossa Enfermagem confere com você qual é o seu.</p>
         </section>
 
         {/* PERGUNTAS */}
