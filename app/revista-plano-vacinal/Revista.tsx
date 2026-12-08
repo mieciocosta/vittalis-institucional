@@ -156,21 +156,67 @@ export function Revista() {
         frase="Duas vacinadoras, o tempo que for preciso e um carinho que as famílias de São Luís conhecem desde 2019."
         video={{ src: "/videos/vacinacao-clinica.mp4", poster: "/videos/vacinacao-clinica.jpg", legenda: "Na clínica" }}
       />
-      <section id="historia" className={r.lxSecao}>
+      {/* 01 · NOSSA HISTÓRIA (08/12, pedido do master: "essa parte está muito simples").
+          Colagem de fotos com o selo de 2019, texto de revista com letra capitular, números da casa,
+          a jornada em 4 passos, a citação em faixa escura e os princípios em cartões. */}
+      <section id="historia" className={r.hsSecao}>
         <div className={r.container}>
-          <div className={r.lxDupla}>
-            <figure className={r.lxFoto}>
-              <img src="/images/revista/historia.webp" alt="Família sendo recebida na recepção da Vittalis Saúde" loading="lazy" width={800} height={1000} />
-            </figure>
+          <div className={r.hsTopo}>
+            <div className={r.hsColagem}>
+              <img className={r.hsFotoGrande} src="/images/revista/historia.webp" alt="Família sendo recebida na recepção da Vittalis Saúde" loading="lazy" width={800} height={1000} />
+              <img className={r.hsFotoPequena} src="/images/revista/beneficio-clinica.webp" alt="Mãe e bebê na sala de vacinação da Vittalis" loading="lazy" width={1200} height={800} />
+              <span className={r.hsSelo}><small>desde</small><b>2019</b><small>São Luís</small></span>
+            </div>
             <div>
               <p className={r.lxEtiqueta}><span>01</span> Nossa história</p>
               <h2 className={r.lxTitulo}>Desde 2019, vacinação com <em>carinho</em> e excelência</h2>
-              <div className={r.lxTexto}>{HISTORIA.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}</div>
+              <p className={r.hsLead}>{HISTORIA[0]}</p>
+              <div className={r.lxTexto}>{HISTORIA.slice(1).map((t) => <p key={t.slice(0, 20)}>{t}</p>)}</div>
             </div>
           </div>
-          <blockquote className={r.lxCitacao}>{AMPLIACAO}</blockquote>
-          <ul className={r.lxPrincipios}>
-            {PRINCIPIOS.map((p) => <li key={p.titulo}><strong>{p.titulo}</strong><span>{p.texto}</span></li>)}
+        </div>
+
+        <div className={r.hsNumeros}>
+          <div className={r.container}>
+            <ul>
+              <li><b>2019</b><span>o começo de tudo, em São Luís</span></li>
+              <li><b>4,9<i>★</i></b><span>nota das famílias no Google</span></li>
+              <li><b>2</b><span>vacinadoras em cada aplicação</span></li>
+              <li><b>Casa</b><span>ou clínica, você escolhe onde</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className={r.container}>
+          <div className={r.lxCabeca} style={{ marginTop: 100 }}>
+            <p className={r.lxEtiqueta}>A nossa jornada</p>
+            <h3 className={r.lxTitulo}>Cada passo pensado para as <em>famílias</em></h3>
+          </div>
+          <ol className={r.hsJornada}>
+            <li><span className={r.hsJornadaAno}>2019</span><strong>O começo</strong><p>Nasce a Vittalis, com a vacinação humanizada, segura e acolhedora como propósito.</p></li>
+            <li><span className={r.hsJornadaAno}>Conforto</span><strong>Menos dor</strong><p>Buzzy, ambientes lúdicos e duas vacinadoras para a criança sofrer menos.</p></li>
+            <li><span className={r.hsJornadaAno}>Em casa</span><strong>A equipe vai até você</strong><p>As vacinas chegam na sua casa, na caixa térmica, com o mesmo cuidado da clínica.</p></li>
+            <li><span className={r.hsJornadaAno}>Hoje</span><strong>Toda a família</strong><p>Consultas médicas, atendimento multidisciplinar e terapias, além das vacinas.</p></li>
+          </ol>
+        </div>
+
+        <figure className={r.hsCitacao}>
+          <div className={r.container}>
+            <span aria-hidden className={r.hsAspas}>&ldquo;</span>
+            <blockquote>{AMPLIACAO}</blockquote>
+            <figcaption>Vittalis Saúde</figcaption>
+          </div>
+        </figure>
+
+        <div className={r.container}>
+          <ul className={r.hsPrincipios}>
+            {PRINCIPIOS.map((p, i) => (
+              <li key={p.titulo}>
+                <span className={r.hsPrincipioNum}>{String(i + 1).padStart(2, "0")}</span>
+                <strong>{p.titulo}</strong>
+                <span>{p.texto}</span>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
@@ -240,17 +286,27 @@ export function Revista() {
         titulo={<>O primeiro <em>brilho</em> da sua princesa</>}
         frase="Método de amenização da dor, brincos de qualidade e um presente para guardar o momento."
       />
-      <section id="brinco" className={r.lxSecaoCreme}>
+      {/* 03 · BRINCO como vitrine de joalheria (08/12, "aqui também não ficou bom"). */}
+      <section id="brinco" className={r.brSecao}>
         <div className={r.container}>
-          <div className={`${r.lxDupla} ${r.lxDuplaInvertida}`}>
-            <figure className={r.lxFoto}>
-              <img src={BRINCO.foto} alt="Vacinadoras da Vittalis aplicando o brinco numa bebê no colo da mãe" loading="lazy" width={1200} height={800} />
-            </figure>
+          <div className={r.brGrade}>
+            <div className={r.brVitrine}>
+              <img className={r.brJoia} src="/images/revista/brinco-joias.webp" alt="Porta-joias com brincos delicados para bebê" loading="lazy" width={800} height={1000} />
+              <img className={r.brBebe} src={BRINCO.foto} alt="Bebê no colo da mãe na aplicação do brinco" loading="lazy" width={1200} height={800} />
+            </div>
             <div>
-              <p className={r.lxEtiqueta}><span>03</span> {BRINCO.subtitulo}</p>
-              <h2 className={r.lxTitulo}>Aplicação de <em>brinco</em></h2>
-              <ul className={r.lxLista}>{BRINCO.itens.map((i) => <li key={i}><IconeCheck /> {i}</li>)}</ul>
-              <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero saber da aplicação de brinco." slug={SLUG} nomeCampanha="Revista: brinco" className={r.lxBotaoEscuro}>
+              <p className={r.lxEtiquetaClara}><span>03</span> {BRINCO.subtitulo}</p>
+              <h2 className={r.lxTituloClaro}>Aplicação de <em>brinco</em></h2>
+              <p className={r.brLead}>O primeiro brilho dela merece o mesmo cuidado da vacina: uma técnica delicada, no conforto da sua casa, e um presente para guardar o momento.</p>
+              <ul className={r.brItens}>
+                {BRINCO_DETALHES.map((d) => (
+                  <li key={d.titulo}>
+                    <span className={r.brIcone} aria-hidden>✦</span>
+                    <div><strong>{d.titulo}</strong><small>{d.texto}</small></div>
+                  </li>
+                ))}
+              </ul>
+              <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero saber da aplicação de brinco." slug={SLUG} nomeCampanha="Revista: brinco" className={r.capaBotaoPrincipal}>
                 Agendar a aplicação de brinco
               </LinkWhatsOrigem>
             </div>
@@ -537,6 +593,14 @@ function VideoAoRolar({ src, poster, legenda }: { src: string; poster: string; l
     </div>
   );
 }
+
+const BRINCO_DETALHES = [
+  { titulo: "Método de amenização da dor", texto: "Técnica delicada para ela sentir o mínimo." },
+  { titulo: "Atendimento domiciliar", texto: "A equipe vai até a sua casa." },
+  { titulo: "Presente personalizado", texto: "Uma lembrança para guardar o dia." },
+  { titulo: "Brincos Studex de qualidade", texto: "Linha feita para a primeira aplicação." },
+  { titulo: "Lindos modelos", texto: "Vários modelos para você escolher." },
+];
 
 const VIDEOS_CAPA = [
   { src: "/videos/vacinacao-crianca.mp4", poster: "/videos/vacinacao-crianca.jpg", legenda: "2 vacinadoras, menos dor" },
