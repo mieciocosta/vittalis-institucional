@@ -6,10 +6,10 @@ import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { BRAND } from "@/lib/brand";
 import { ENDERECO, WHATSAPP_EXIBICAO } from "@/lib/config/contato";
 import {
-  AMPLIACAO, API_LOJA, BENEFICIOS, BRINCO, CHAMADA_FINAL, FAQ, GEL, HISTORIA, PASSOS, PLANOS, PRINCIPIOS, reais,
+  AMPLIACAO, API_LOJA, BENEFICIOS, BRINCO, CHAMADA_FINAL, FAQ, GEL, HISTORIA, PASSOS, PLANOS, reais,
   type ItemCarrinho, type Opcao, type Plano,
 } from "@/lib/content/revistaPlano";
-import { NotaGoogle, VIDEOS, VideosFamilias } from "../_landing-vacinas/ProvaSocial";
+import { VIDEOS, VideosFamilias } from "../_landing-vacinas/ProvaSocial";
 import { CALENDARIOS_SBIM, DEPOIMENTOS } from "@/lib/content/vacinacao";
 import { getByCategory } from "@/lib/specialties";
 import { Carrinho, totalCarrinho } from "./Carrinho";
@@ -51,6 +51,14 @@ const SB_LINHAS: { v: string; obs?: string; d: Record<number, "d" | "r"> }[] = [
   { v: "Tríplice viral", d: { 9: "d", 10: "d" } },
   { v: "Varicela", d: { 9: "d", 10: "d" } },
   { v: "Hepatite A", d: { 9: "d", 11: "d" } },
+];
+
+/* Os quatro capítulos da jornada da Vittalis (seção História). */
+const JORNADA = [
+  { marco: "2019", titulo: "O começo", texto: "Nasce a Vittalis, com a vacinação humanizada, segura e acolhedora como propósito.", foto: "/images/revista/historia.webp", alt: "A história da Vittalis" },
+  { marco: "Conforto", titulo: "Menos dor", texto: "Buzzy, ambientes lúdicos e duas vacinadoras para a criança sofrer menos.", foto: "/images/revista/beneficio-buzzy.webp", alt: "Vacinação com menos dor na Vittalis" },
+  { marco: "Em casa", titulo: "A equipe vai até você", texto: "As vacinas chegam na sua casa, na caixa térmica, com o mesmo cuidado da clínica.", foto: "/images/revista/beneficio-domiciliar.webp", alt: "Vacinação em casa com a Vittalis" },
+  { marco: "Hoje", titulo: "Toda a família", texto: "Consultas médicas, atendimento multidisciplinar e terapias, além das vacinas.", foto: "/images/revista/beneficio-clinica.webp", alt: "A clínica Vittalis" },
 ];
 
 export function Revista() {
@@ -211,17 +219,30 @@ export function Revista() {
           </div>
         </div>
 
-        <div className={r.container}>
-          <div className={r.lxCabeca} style={{ marginTop: 100 }}>
-            <p className={r.lxEtiqueta}>A nossa jornada</p>
-            <h3 className={r.lxTitulo}>Cada passo pensado para as <em>famílias</em></h3>
+        {/* A nossa jornada (08/12, "não gostei, ou um ou outro, mais estilo e premium"): ficou só a
+            jornada, em quatro capítulos com foto; os princípios saíram. */}
+        <div className={r.jrFaixa}>
+          <div className={r.container}>
+            <div className={r.jrCabeca}>
+              <p className={r.sbEtiqueta}><span>✦</span> A nossa jornada</p>
+              <h3 className={r.jrTitulo}>Cada passo pensado para <em>a sua família</em></h3>
+            </div>
+            <ol className={r.jrLista}>
+              {JORNADA.map((j, i) => (
+                <li key={j.marco} className={r.jrItem}>
+                  <div className={r.jrFoto}>
+                    <img src={j.foto} alt={j.alt} loading="lazy" />
+                    <span className={r.jrNum}>{String(i + 1).padStart(2, "0")}</span>
+                  </div>
+                  <div className={r.jrTexto}>
+                    <span className={r.jrMarco}>{j.marco}</span>
+                    <strong>{j.titulo}</strong>
+                    <p>{j.texto}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className={r.hsJornada}>
-            <li><span className={r.hsJornadaAno}>2019</span><strong>O começo</strong><p>Nasce a Vittalis, com a vacinação humanizada, segura e acolhedora como propósito.</p></li>
-            <li><span className={r.hsJornadaAno}>Conforto</span><strong>Menos dor</strong><p>Buzzy, ambientes lúdicos e duas vacinadoras para a criança sofrer menos.</p></li>
-            <li><span className={r.hsJornadaAno}>Em casa</span><strong>A equipe vai até você</strong><p>As vacinas chegam na sua casa, na caixa térmica, com o mesmo cuidado da clínica.</p></li>
-            <li><span className={r.hsJornadaAno}>Hoje</span><strong>Toda a família</strong><p>Consultas médicas, atendimento multidisciplinar e terapias, além das vacinas.</p></li>
-          </ol>
         </div>
 
         <figure className={r.hsCitacao}>
@@ -232,17 +253,6 @@ export function Revista() {
           </div>
         </figure>
 
-        <div className={r.container}>
-          <ul className={r.hsPrincipios}>
-            {PRINCIPIOS.map((p, i) => (
-              <li key={p.titulo}>
-                <span className={r.hsPrincipioNum}>{String(i + 1).padStart(2, "0")}</span>
-                <strong>{p.titulo}</strong>
-                <span>{p.texto}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
 
       <VideosFamilias
@@ -252,21 +262,6 @@ export function Revista() {
         intro="Clientes de verdade contando como foi, na clínica e em casa. Toque no vídeo pra ouvir com som."
         classes={{ secao: r.lxSecaoCreme, container: r.container, cabeca: r.lxCabeca, etiqueta: r.lxEtiqueta, titulo: r.lxTitulo, intro: r.lxSub }}
       />
-
-      <section className={r.lxSecaoCreme} aria-label="Avaliações das famílias">
-        <div className={r.container}>
-          <div className={r.notaLinha}><NotaGoogle /></div>
-          <ul className={r.lxDepoimentos}>
-            {DEPOIMENTOS.slice(0, 6).map((d) => (
-              <li key={d.autor}>
-                <span className={r.lxEstrelas} aria-hidden>★★★★★</span>
-                <p>{d.texto}</p>
-                <small>{d.autor} · {d.detalhe}</small>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
 
       {/* ── 02 · BENEFÍCIOS, cada um com a sua foto (08/12, "imagens reais dos benefícios") ── */}
       <Desejo foto="/images/revista/beneficio-simultanea.webp" frase="Agora imagine tudo isso, do primeiro dia aos 18 meses, sem a sua família se preocupar com nada." chamada="Quero esse cuidado para o meu bebê" />
@@ -630,6 +625,51 @@ export function Revista() {
               Pergunte à nossa Enfermagem no WhatsApp
             </LinkWhatsOrigem>
           </p>
+        </div>
+      </section>
+
+      {/* AVALIAÇÕES no fim, em palco (08/12, "essas avaliações podem ser no final e de forma mais
+          espetacular"): a nota 4,9 grande e as avaliações correndo em duas faixas. */}
+      <section className={r.avSecao} aria-label="Avaliações das famílias no Google">
+        <div className={r.container}>
+          <div className={r.avTopo}>
+            <p className={r.sbEtiqueta}><span>✦</span> O que dizem as famílias</p>
+            <div className={r.avNota}>
+              <strong>4,9</strong>
+              <div>
+                <span className={r.avEstrelas} aria-hidden>★★★★★</span>
+                <p>nota das famílias no Google</p>
+              </div>
+            </div>
+            <h2 className={r.avTitulo}>Quem vacina com a Vittalis <em>volta e indica</em></h2>
+          </div>
+        </div>
+        <div className={r.avFaixas}>
+          {[0, 1].map((linha) => {
+            const lista = linha === 0 ? DEPOIMENTOS : [...DEPOIMENTOS].reverse();
+            return (
+              <div key={linha} className={`${r.avFaixa} ${linha ? r.avVolta : ""}`}>
+                <ul className={r.avTrilho}>
+                  {[...lista, ...lista].map((d, i) => (
+                    <li key={i} className={r.avCartao} aria-hidden={i >= lista.length || undefined}>
+                      <span className={r.avEstrelas} aria-hidden>★★★★★</span>
+                      <p>{d.texto}</p>
+                      <div className={r.avAutor}>
+                        <span aria-hidden>{d.autor.charAt(0)}</span>
+                        <div><strong>{d.autor}</strong><small>Avaliação no Google</small></div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+        <div className={r.container}>
+          <div className={r.avBotoes}>
+            <a href="#escolha" className={r.capaBotaoPrincipal}>Quero fazer parte dessas famílias</a>
+            <a href={ENDERECO.mapsUrl} target="_blank" rel="noopener noreferrer" className={r.avLink}>Ver todas as avaliações no Google ↗</a>
+          </div>
         </div>
       </section>
 
