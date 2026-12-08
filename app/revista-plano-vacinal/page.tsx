@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Revista } from "./Revista";
 
 // Revista Plano Vacinal em forma de site (07/12, pedido do master). Texto e
@@ -18,6 +19,16 @@ export const metadata: Metadata = {
   },
 };
 
+// Títulos em Plus Jakarta Sans, como a página de Pediatria (08/12, pedido do master)
+const fonteTitulos = localFont({
+  src: [
+    { path: "../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2", weight: "800", style: "normal" },
+  ],
+  variable: "--fonte-ped",
+  display: "swap",
+});
+
 export default function Pagina() {
-  return <Revista />;
+  return <div className={fonteTitulos.variable}><Revista /></div>;
 }

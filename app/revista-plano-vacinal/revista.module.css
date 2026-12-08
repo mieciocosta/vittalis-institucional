@@ -576,3 +576,124 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 .depoimentos small { color: #56707c; font-size: 13.5px; }
 @media (min-width: 700px) { .depoimentos { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1000px) { .depoimentos { grid-template-columns: repeat(3, 1fr); } }
+
+/* ═══ Visual da página de Pediatria (08/12, pedido do master: "achei o de
+   pediatria mais lindo"). Mesma paleta (turquesa da logo #0e8a91, creme
+   #fbf1e6, rosa bebê #f0a3b6, rótulos dourados #b88a33) e títulos em
+   Plus Jakarta Sans. Fica por último pra valer sobre o resto. ═══ */
+.pagina {
+  --rv-marinho: #0a6f75;
+  --rv-azul: #0e8a91;
+  --rv-turquesa: #0e8a91;
+  --rv-turquesa2: #0a6f75;
+  --rv-ceu: #fbf1e6;
+  --rv-rosa: #f0a3b6;
+  --rv-ouro: #b88a33;
+  --rv-ouro2: #f3d9a6;
+  --ped-creme: #fbf1e6;
+  --ped-creme2: #fdf7f0;
+  --ped-borda: #efe7e3;
+  --ped-cinza: #5f5a58;
+  background: #fff;
+  color: #1a1a1a;
+}
+.pagina h1, .pagina h2, .pagina h3 { font-family: var(--fonte-ped), "Plus Jakarta Sans", var(--fonte-texto), sans-serif; letter-spacing: -0.025em; }
+
+.topo { background: var(--rv-azul); border-bottom: 0; box-shadow: 0 6px 20px rgba(14, 138, 145, 0.18); backdrop-filter: none; }
+.topoLogo { filter: brightness(0) invert(1); }
+.topoLinks a { color: #fff; font-weight: 500; opacity: 0.92; }
+.topoLinks a:hover { color: #fff; opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.topoCarrinho { background: var(--rv-rosa); border: 0; color: #fff; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); }
+.topoCarrinho b { background: #fff; color: var(--rv-marinho); }
+
+.hero { background: var(--ped-creme); }
+.heroSelo { background: rgba(255, 255, 255, 0.75); border: 0; color: var(--ped-cinza); font-weight: 600; }
+.heroTitulo { color: var(--rv-azul); font-weight: 800; }
+.heroSub { color: var(--ped-cinza); }
+.heroConfianca { gap: 10px; }
+.heroConfianca li { background: #fff; padding: 9px 14px; border-radius: 999px; color: #1a1a1a; font-weight: 600; font-size: 14px; }
+.heroFoto { border: 6px solid #fff; box-shadow: 18px 18px 0 0 var(--rv-rosa), 0 24px 40px rgba(26, 26, 26, 0.12); }
+@media (max-width: 639px) {
+  .heroConfianca { display: flex; flex-wrap: wrap; gap: 8px; }
+  .heroConfianca li { font-size: 13px; padding: 8px 12px; }
+  .heroFoto { box-shadow: 10px 10px 0 0 var(--rv-rosa), 0 18px 30px rgba(26, 26, 26, 0.12); }
+}
+
+.botaoOuro { background: var(--rv-azul); color: #fff; box-shadow: 0 12px 26px rgba(14, 138, 145, 0.28); }
+.botaoOuro:hover { background: var(--rv-marinho); }
+.botaoClaro { background: transparent; color: #1a1a1a; border: 2px solid var(--rv-rosa); }
+.botaoClaro:hover { background: var(--rv-rosa); color: #fff; }
+
+.etiqueta { color: var(--rv-ouro); letter-spacing: 0.22em; }
+.titulo { color: #1a1a1a; font-weight: 800; }
+
+.cuidado li { border: 1px solid var(--ped-borda); border-radius: 28px; box-shadow: 0 14px 34px rgba(26, 26, 26, 0.06); }
+.cuidadoIcone { background: var(--ped-creme2); border-radius: 18px; }
+.cuidado strong { color: #1a1a1a; }
+.cuidado li > span:last-child, .seguranca p, .faq details p, .depoimentos p { color: var(--ped-cinza); }
+.seguranca h3 { color: #1a1a1a; }
+.seguranca img { border-radius: 28px; }
+
+.secaoPlanos { background: var(--ped-creme); }
+.secaoEscura { background: var(--rv-azul); }
+.etiquetaClara { color: #ffd0dc; }
+
+.faq details { border-color: var(--ped-borda); background: var(--ped-creme2); border-radius: 20px; }
+.faq summary { color: #1a1a1a; }
+.faq summary::after { color: var(--rv-rosa); }
+.depoimentos li { background: var(--ped-creme2); border-color: var(--ped-borda); border-radius: 24px; }
+
+.final { background: var(--rv-azul); }
+.final p { color: rgba(255, 255, 255, 0.9); }
+.final .botaoOuro { background: var(--rv-rosa); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18); }
+.final .botaoOuro:hover { background: #e98aa2; }
+.final .botaoClaro { border-color: #fff; color: #fff; }
+.rodape { background: var(--rv-marinho); }
+
+/* Escolha rápida dos 4 planos (08/12) */
+.centro { text-align: center; }
+.secaoEscolha { background: #fff; }
+.escolhaSub { text-align: center; color: var(--ped-cinza); font-size: 16.5px; line-height: 1.6; max-width: 620px; margin: 12px auto 0; }
+.escolhaGrade { margin-top: 28px; display: grid; gap: 16px; }
+.escolhaCartao {
+  position: relative; display: flex; flex-direction: column; gap: 6px;
+  background: #fff; border: 1px solid var(--ped-borda); border-radius: 28px;
+  padding: 26px 22px 22px; box-shadow: 0 14px 34px rgba(26, 26, 26, 0.06);
+}
+.escolhaMax { border: 2px solid var(--rv-azul); box-shadow: 0 18px 40px rgba(14, 138, 145, 0.16); }
+.escolhaSelo {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  background: var(--rv-azul); color: #fff; font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 999px;
+}
+.escolhaFaixa { font-size: 13px; font-weight: 700; color: var(--rv-ouro); text-transform: uppercase; letter-spacing: 0.12em; }
+.escolhaCartao h3 { font-size: 22px; font-weight: 800; color: #1a1a1a; }
+.escolhaDetalhe { font-size: 14px; color: var(--ped-cinza); }
+.escolhaPreco { margin: 10px 0 6px; padding: 14px; border-radius: 18px; background: var(--ped-creme2); display: grid; gap: 2px; }
+.escolhaPreco small { font-size: 13px; color: var(--ped-cinza); }
+.escolhaPreco strong { font-size: 30px; font-weight: 800; color: var(--rv-azul); font-family: var(--fonte-ped), sans-serif; line-height: 1.1; }
+.escolhaPreco span { font-size: 13.5px; color: var(--ped-cinza); }
+.escolhaCartao ul { list-style: none; padding: 0; margin: 4px 0 14px; display: grid; gap: 7px; }
+.escolhaCartao li { position: relative; padding-left: 24px; font-size: 14.5px; color: #1a1a1a; }
+.escolhaCartao li::before {
+  content: "✓"; position: absolute; left: 0; top: 1px; width: 17px; height: 17px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 10px; font-weight: 800; color: #fff; background: var(--rv-azul);
+}
+.escolhaComprar {
+  margin-top: auto; min-height: 52px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--rv-azul); color: #fff; font-weight: 800; font-size: 16.5px;
+  box-shadow: 0 12px 26px rgba(14, 138, 145, 0.28); transition: transform 0.15s, background 0.15s;
+}
+.escolhaComprar:hover { background: var(--rv-marinho); transform: translateY(-1px); }
+.escolhaMax .escolhaComprar { background: var(--rv-rosa); box-shadow: 0 12px 26px rgba(240, 163, 182, 0.4); }
+.escolhaMax .escolhaComprar:hover { background: #e98aa2; }
+.escolhaVer { margin-top: 8px; border: 0; background: none; cursor: pointer; color: var(--rv-azul); font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.escolhaAjuda { margin-top: 22px; text-align: center; color: var(--ped-cinza); }
+@media (min-width: 640px) { .escolhaGrade { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .escolhaGrade { grid-template-columns: repeat(4, 1fr); } }
+.escolhaCartao h3 { font-size: 20px; white-space: nowrap; }
+.escolhaMax .escolhaComprar { background: var(--rv-marinho); box-shadow: 0 12px 26px rgba(10, 111, 117, 0.3); }
+.escolhaMax .escolhaComprar:hover { background: #075459; }
+.escolhaInclui { list-style: none; padding: 0; margin: 18px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 820px; }
+.escolhaInclui li { background: var(--ped-creme); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: #1a1a1a; }
+.escolhaInclui li::before { content: "✓ "; color: var(--rv-azul); font-weight: 800; }
+.escolhaPreco { margin-bottom: 14px; }

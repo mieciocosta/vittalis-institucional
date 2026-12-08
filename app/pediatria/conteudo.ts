@@ -190,7 +190,8 @@ export const PEDIATRA_REAL = {
 // sobrenome. São avaliações da clínica (muitas falam da vacinação), não de uma
 // pediatra: o título da seção diz "sobre a Vittalis". Trocar só por outra
 // avaliação de verdade, nunca escrever uma.
-export const NOTA_GOOGLE = { nota: "4,8", total: 49 };
+// Conferido no Perfil da Empresa no Google em 08/12/2026 (pedido do master: "atualiza o número no google")
+export const NOTA_GOOGLE = { nota: "4,9", total: 60 };
 
 export const AVALIACOES = [
   { nome: "Graziela S.", texto: "Empresa nota 10! Atendimento impecável, profissionais atenciosos e comprometidos, além de oferecerem qualidade e confiança em cada detalhe. ❤️" },

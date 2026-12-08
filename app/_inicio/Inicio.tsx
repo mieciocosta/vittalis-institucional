@@ -94,10 +94,10 @@ export function Inicio() {
             <div className={s.capaTexto}>
               <span className={s.selo}>🩺 Clínica em São Luís · Jardim Renascença</span>
               <h1 id="t-capa" className={s.capaTitulo}>
-                Sua saúde em boas mãos. <em>Cuidado completo</em> para toda a família.
+                Cuidado completo para <em>toda a família</em>.
               </h1>
               <p className={s.capaResumo}>
-                Consultas médicas, vacinação particular e terapias para bebês, crianças, adolescentes, adultos e idosos, num só endereço.
+                Consultas, vacinas e terapias do bebê ao idoso, num só endereço. Na clínica ou na sua casa.
               </p>
               <div className={s.capaAcoes}>
                 <Whats mensagem={MENSAGEM_GERAL} nome="capa">{B}</Whats>

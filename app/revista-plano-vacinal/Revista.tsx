@@ -65,6 +65,22 @@ export function Revista() {
     }).catch(() => {});
   }, []);
 
+  // Compra rápida (08/12, pedido do master: "fácil de comprar"): o cartão já leva o plano certo pro carrinho
+  const colocarDireto = (p: Plano["id"], o: Opcao["id"]) => {
+    setPlanoId(p); setOpcaoId(o);
+    setCarrinho((v) => {
+      const i = v.findIndex((it) => it.plano === p && it.opcao === o);
+      if (i >= 0) return v.map((it, k) => (k === i ? { ...it, qtd: Math.min(4, it.qtd + 1) } : it));
+      return [...v, { plano: p, opcao: o, qtd: 1 }];
+    });
+    setAcabouDeColocar(true);
+    setCarrinhoAberto(true);
+  };
+  const verCalendario = (p: Plano["id"], o: Opcao["id"]) => {
+    setPlanoId(p); setOpcaoId(o);
+    document.getElementById("planos")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   const colocarNoCarrinho = () => {
     setCarrinho((v) => {
       const i = v.findIndex((it) => it.plano === planoId && it.opcao === opcaoId);
@@ -108,7 +124,7 @@ export function Revista() {
             <h1 className={r.heroTitulo}>{HERO.titulo}</h1>
             <p className={r.heroSub}>{HERO.subtitulo}</p>
             <div className={r.heroBotoes}>
-              <a href="#planos" className={r.botaoOuro}>Ver os planos e valores</a>
+              <a href="#escolha" className={r.botaoOuro}>Ver os planos e valores</a>
               <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero falar com a Enfermagem." slug={SLUG} nomeCampanha="Revista: capa" className={r.botaoClaro}>
                 👩‍⚕️ Falar com a Enfermagem
               </LinkWhatsOrigem>
@@ -124,6 +140,40 @@ export function Revista() {
           <img src="/images/revista/hero.webp" alt="Enfermeira atendendo mãe e bebê em casa" className={r.heroFoto} width={1200} height={800} fetchPriority="high" />
         </div>
       </header>
+
+      {/* ── ESCOLHA RÁPIDA: os 4 planos lado a lado, cada um com o botão de comprar ── */}
+      <section id="escolha" className={`${r.secao} ${r.secaoEscolha}`}>
+        <div className={r.container}>
+          <p className={`${r.etiqueta} ${r.centro}`}>Escolha em 1 toque</p>
+          <h2 className={`${r.titulo} ${r.centro}`}>Qual plano é o do seu bebê?</h2>
+          <p className={r.escolhaSub}>Os 4 planos já com o valor. Toque em <strong>Quero este</strong> e ele vai pro carrinho; ou veja o calendário completo antes.</p>
+          <ul className={r.escolhaInclui}>
+            <li>Todas as vacinas da faixa, no calendário</li>
+            <li>Atendimento em casa como bônus</li>
+            <li>Sempre 2 vacinadoras</li>
+            <li>Certificado de coragem e formatura</li>
+          </ul>
+          <div className={r.escolhaGrade}>
+            {PLANOS.flatMap((p) => p.opcoes.map((o) => ({ p, o }))).map(({ p, o }) => (
+              <article key={`${p.id}-${o.id}`} className={`${r.escolhaCartao} ${o.id === "maxima" ? r.escolhaMax : ""}`}>
+                {o.id === "maxima" && <span className={r.escolhaSelo}>🛡️ Proteção mais completa</span>}
+                <p className={r.escolhaFaixa}>{p.id === "ate9" ? "👶" : "🧒"} Plano {p.faixa}</p>
+                <h3>{o.nome}</h3>
+                <p className={r.escolhaDetalhe}>{o.detalhe}</p>
+                <p className={r.escolhaPreco}><small>em até {o.parcelas}x sem juros de</small><strong>{reais(o.total / o.parcelas)}</strong><span>ou {reais(o.total)} no total</span></p>
+                <button className={r.escolhaComprar} onClick={() => colocarDireto(p.id, o.id)}>🛒 Quero este</button>
+                <button className={r.escolhaVer} onClick={() => verCalendario(p.id, o.id)}>Ver o calendário de vacinas ↓</button>
+              </article>
+            ))}
+          </div>
+          <p className={r.escolhaAjuda}>
+            Na dúvida sobre qual escolher?{" "}
+            <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero ajuda pra escolher o plano do meu bebê." slug={SLUG} nomeCampanha="Revista: ajuda pra escolher" className={r.linkAzul}>
+              A Enfermagem te ajuda no WhatsApp
+            </LinkWhatsOrigem>
+          </p>
+        </div>
+      </section>
 
       {/* ── CUIDADO QUE VAI ATÉ VOCÊ ─────────────────── */}
       <section className={r.secao}>
