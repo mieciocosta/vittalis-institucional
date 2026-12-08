@@ -337,7 +337,7 @@ export function Revista() {
             <li><IconeCheck /> Sempre 2 vacinadoras</li>
             <li><IconeCheck /> Certificado de coragem e formatura</li>
           </ul>
-          <CalendarioBebe />
+          <CalendarioBebe onComprar={colocarNoCarrinho} />
           <p className={r.lxAjudaClara}>
             Na dúvida sobre qual escolher?{" "}
             <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero ajuda pra escolher o plano do meu bebê." slug={SLUG} nomeCampanha="Revista: ajuda pra escolher" className={r.lxLinkOuro}>
@@ -837,7 +837,7 @@ function mesesDaIdade(idade: string) {
   const m = idade.match(/(\d+)/);
   return m ? Number(m[1]) : 0;
 }
-function CalendarioBebe() {
+function CalendarioBebe({ onComprar }: { onComprar: () => void }) {
   // 08/12, pedido do master: "coloca também data prevista para o parto, pois tem caso que os pais fecham
   // sem o bebê ter nascido". Com a data prevista, todas as etapas contam a partir do parto.
   const [nasceu, setNasceu] = useState(true);
@@ -860,14 +860,22 @@ function CalendarioBebe() {
   const fmt = (m: number) => {
     if (!d) return "";
     const x = new Date(d); x.setMonth(x.getMonth() + m);
-    return x.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }).replace(".", "");
+    return x.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }).replace(".", "").replace(/ de /g, " ");
   };
   const trocar = (v: boolean) => { setNasceu(v); setNasc(""); };
+  // A próxima etapa (08/12, "não está gerando desejo"): a data da próxima vacina em destaque, com a contagem.
+  const proxima = d ? completo.etapas.find((e) => {
+    const x = new Date(d); x.setMonth(x.getMonth() + mesesDaIdade(e.idade));
+    return x.getTime() >= hoje.getTime() - 86400000;
+  }) : undefined;
+  const diasProxima = d && proxima ? (() => { const x = new Date(d); x.setMonth(x.getMonth() + mesesDaIdade(proxima.idade)); return Math.max(0, Math.ceil((x.getTime() - hoje.getTime()) / 86400000)); })() : null;
   return (
     <div className={r.calBebe}>
+      <div className={r.calBebeFundo} aria-hidden />
       <div className={r.calBebeTopo}>
         <div>
-          <h3>O calendário do seu bebê</h3>
+          <p className={r.calBebeSelo}>✦ Exclusivo Vittalis</p>
+          <h3>O calendário do <em>seu bebê</em></h3>
           <p>{nasceu ? "Coloque a data de nascimento e veja quando é cada etapa do plano." : "Ainda na barriga? Coloque a data prevista do parto e veja o calendário desde o primeiro dia."}</p>
           <div className={r.calBebeAbas} role="tablist" aria-label="O bebê já nasceu?">
             <button type="button" role="tab" aria-selected={nasceu} className={nasceu ? r.calBebeAbaAtiva : undefined} onClick={() => trocar(true)}>Já nasceu</button>
@@ -881,7 +889,22 @@ function CalendarioBebe() {
             : <input key="parto" type="date" value={nasc} onChange={(e) => setNasc(e.target.value)} min={hojeISO} />}
         </label>
       </div>
-      {sugestao && <p className={r.calBebeSugestao}><strong>{destaque}</strong> {sugestao}</p>}
+      {proxima && (
+        <div className={r.calBebeProxima}>
+          <div>
+            <small>{nasceu ? "Próxima etapa" : "Primeira etapa"}</small>
+            <strong>{fmt(mesesDaIdade(proxima.idade))}</strong>
+            <span>{proxima.idade} · {proxima.doses.map((x) => x.nome).join(" · ")}</span>
+          </div>
+          <div className={r.calBebeContagem}>
+            <b>{diasProxima === 0 ? "Hoje" : diasProxima}</b>
+            {diasProxima !== 0 && <small>{diasProxima === 1 ? "dia" : "dias"}</small>}
+          </div>
+          <button className={r.capaBotaoPrincipal} onClick={onComprar}>Garantir todas essas datas</button>
+        </div>
+      )}
+      {!d && <p className={r.calBebeConvite}>👶 Coloque a data e veja, em segundos, o dia de cada vacina do seu bebê até os 18 meses.</p>}
+            {sugestao && <p className={r.calBebeSugestao}><strong>{destaque}</strong> {sugestao}</p>}
       <ol className={r.calBebeLinha}>
         {completo.etapas.map((e) => {
           const m = mesesDaIdade(e.idade);
