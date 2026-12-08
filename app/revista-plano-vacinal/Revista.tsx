@@ -351,11 +351,18 @@ export function Revista() {
       {/* DETALHES (08/12, "muito morto, não gera desejo"): o quanto o plano compensa em barras, cada mês num
           cartão com o valor avulso e o "como contratar" numa faixa escura com os passos ligados. */}
       <section id="planos" className={r.dtSecao}>
-        <div className={r.container}>
+        {/* 08/12, "coloca imagem de fundo e vídeo": o topo roda um vídeo da equipe atrás do título e os
+            cartões dos meses ficam em cima da foto da família, desfocada. */}
+        <div className={r.dtVideoFundo} aria-hidden>
+          <VideoFundo src="/videos/vacinacao-plano-vacinal.mp4" poster="/videos/vacinacao-plano-vacinal.jpg" />
+          <span />
+        </div>
+        <div className={r.dtFotoFundo} aria-hidden />
+        <div className={`${r.container} ${r.dtConteudo}`}>
           <div className={r.lxCabeca}>
-            <p className={r.lxEtiqueta}>Detalhes de cada plano</p>
-            <h2 className={r.lxTitulo}>Cada vacina, no <em>mês certo</em></h2>
-            <p className={r.lxSub}>Veja quanto custaria cada vacina avulsa e quanto a sua família economiza no plano.</p>
+            <p className={r.lxEtiquetaClara}>Detalhes de cada plano</p>
+            <h2 className={r.lxTituloClaro}>Cada vacina, no <em>mês certo</em></h2>
+            <p className={r.lxSubClaro}>Veja quanto custaria cada vacina avulsa e quanto a sua família economiza no plano.</p>
           </div>
           <div className={r.dtControles}>
             <div className={r.dtAbas} role="tablist" aria-label="Faixa do plano">
@@ -413,11 +420,24 @@ export function Revista() {
                       </li>
                     ))}
                   </ul>
-                  {soma > 0 && <p className={r.dtMesSoma}>Avulso neste mês <b>{reais(soma)}</b></p>}
+                  {soma > 0 && <p className={r.dtMesSoma}><span>Avulso <s>{reais(soma)}</s></span> <b>✓ incluso</b></p>}
                 </li>
               );
             })}
           </ol>
+          <div className={r.dtFechar}>
+            <div>
+              <small>Plano {plano.faixa} · {opcaoId === "maxima" ? "com o anticorpo contra o VSR" : "sem o anticorpo"}</small>
+              <p>Todas essas vacinas, em casa, com 2 vacinadoras, por <strong>{opcao.parcelas}x de {reais(opcao.total / opcao.parcelas)}</strong> sem juros</p>
+              <span>ou {reais(opcao.avista)} à vista no Pix · você economiza {reais(opcao.de - opcao.avista)}</span>
+            </div>
+            <div className={r.dtFecharBotoes}>
+              <button className={r.capaBotaoPrincipal} onClick={colocarNoCarrinho}>Colocar na sacola</button>
+              <LinkWhatsOrigem mensagem={`Olá! Vi a Revista do Plano Vacinal e quero o Plano ${plano.faixa}.`} slug={SLUG} nomeCampanha="Revista: detalhes" className={r.capaBotaoWhats}>
+                <IconeWhats /> Falar com a Enfermagem
+              </LinkWhatsOrigem>
+            </div>
+          </div>
           <p className={r.lxNotaPreco}>Valores de dezembro de 2026. Antes de começar, a Enfermagem confere a carteira de vacinação do bebê.</p>
         </div>
 
@@ -711,6 +731,19 @@ function CelularFlutuante() {
       <ol className={r.celPontos} aria-hidden>{VIDEOS_CELULAR.map((x, k) => <li key={x.src} className={k === i ? r.celPontoAtivo : undefined} />)}</ol>
     </aside>
   );
+}
+
+
+function VideoFundo({ src, poster }: { src: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.1 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" />;
 }
 
 const VIDEOS_CAPA = [
