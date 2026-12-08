@@ -5,6 +5,7 @@ import { Perguntas } from "../campanhas/_componentes/Perguntas";
 import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { VideoVacina } from "./VideoVacina";
 import { Flutuantes } from "./Flutuantes";
+import { BotaoCarrinho, Catalogo, LojaProvider, PrecoAdicionar } from "./Loja";
 import { CIDADES, FASES, MAIS_PROCURADAS, MENSAGEM_GERAL, PERGUNTAS, type Fase } from "./conteudo";
 import s from "./vacinas.module.css";
 
@@ -63,6 +64,7 @@ function SecaoFase({ f, i }: { f: Fase; i: number }) {
             <li key={v.nome}>
               <strong>{v.nome}</strong>
               <span>{v.para}</span>
+              {v.loja ? <PrecoAdicionar id={v.loja} /> : <span className={s.valorEnfermagem}>Valor com a enfermagem no WhatsApp</span>}
             </li>
           ))}
         </ul>
@@ -75,6 +77,7 @@ function SecaoFase({ f, i }: { f: Fase; i: number }) {
 export function VacinasFamilia() {
   const [gestante, bebe, crianca, adolescente, mulher, homem, idoso] = FASES;
   return (
+    <LojaProvider>
     <div className={s.pagina}>
       <meta name="color-scheme" content="only light" />
       <header className={s.topo}>
@@ -83,7 +86,9 @@ export function VacinasFamilia() {
             <Image src="/images/otim/logo-vertical.webp" alt="Vittalis Saúde" width={900} height={273} className={s.logo} unoptimized priority />
           </Link>
           {/* Botões em cima (08/12, pedido do master: "senti falta de botões em cima") */}
-          <Link href="/planos-vacinais" className={s.topoLink}>Planos do bebê</Link>
+          <a href="#loja" className={s.topoLink}>Loja de vacinas</a>
+          <Link href="/planos-vacinais" className={`${s.topoLink} ${s.topoLink2}`}>Planos do bebê</Link>
+          <BotaoCarrinho />
           <Whats mensagem={MENSAGEM_GERAL} nome="topo" className={s.topoBotao}>Agendar vacina</Whats>
         </div>
       </header>
@@ -106,7 +111,7 @@ export function VacinasFamilia() {
             </p>
             <div className={s.capaAcoes}>
               <Whats mensagem={MENSAGEM_GERAL} nome="capa">Agendar pelo WhatsApp</Whats>
-              <a href="#fases" className={s.capaBotaoClaro}>Ver vacinas por idade ↓</a>
+              <a href="#loja" className={s.capaBotaoClaro}>Ver preços e comprar</a>
             </div>
           </div>
           <div className={s.capaVideo}>
@@ -114,6 +119,9 @@ export function VacinasFamilia() {
             <span>Na Vittalis</span>
           </div>
         </section>
+
+        {/* LOJA DE VACINAS (08/12) */}
+        <Catalogo />
 
         {/* NAVEGAÇÃO POR FASE */}
         <nav id="fases" className={s.fasesNav} aria-label="Escolha a fase da vida">
@@ -252,5 +260,6 @@ export function VacinasFamilia() {
         <Whats mensagem={MENSAGEM_GERAL} nome="barra" className={s.barraBotao}>Quero montar meu plano vacinal</Whats>
       </div>
     </div>
+    </LojaProvider>
   );
 }

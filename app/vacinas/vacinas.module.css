@@ -652,3 +652,7 @@
   color: #fff; background: linear-gradient(135deg, var(--tq), var(--pt2)); display: grid; place-items: center;
 }
 .faseAtalhoIcone, .procuradaIcone { font-size: 20px; }
+/* Loja (08/12) */
+.valorEnfermagem { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 700; color: #0b7a80 !important; }
+.topoLink2 { margin-left: 0; }
+@media (max-width: 760px) { .topoInterno > button { margin-left: auto; } }

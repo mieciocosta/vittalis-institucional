@@ -1,0 +1,136 @@
+/* Loja de vacinas (08/12): catálogo, botões de compra e o carrinho lateral,
+   na paleta da /vacinas (turquesa da logo e azul petróleo). */
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.topoCarrinho {
+  position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px;
+  border: 1.5px solid rgba(0, 184, 192, 0.35); background: #fff; color: #12576e; cursor: pointer; flex: none;
+}
+.topoCarrinho b {
+  position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  background: #f0a3b6; color: #fff; font-size: 12px; line-height: 20px; font-weight: 800;
+}
+
+.loja { background: #f4fafb; padding: 72px 16px 80px; position: relative; scroll-margin-top: 120px; }
+.lojaInterno { max-width: 1180px; margin: 0 auto; }
+.lojaRotulo { text-align: center; font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #00a3ab; margin: 0; }
+.lojaTitulo {
+  text-align: center; font-family: var(--fonte-capa), var(--font-body), sans-serif; font-weight: 800;
+  font-size: clamp(28px, 3.8vw, 44px); line-height: 1.1; letter-spacing: -.02em; color: #12576e; margin: 10px 0 10px;
+}
+.lojaSub { text-align: center; color: #5b6b73; font-size: 16.5px; max-width: 640px; margin: 0 auto 34px; line-height: 1.55; }
+.lojaGrade { display: grid; gap: 22px; }
+@media (min-width: 960px) { .lojaGrade { grid-template-columns: 270px 1fr; align-items: start; } }
+
+.filtros { background: #fff; border: 1px solid #dfeef1; border-radius: 22px; padding: 18px; }
+@media (min-width: 960px) { .filtros { position: sticky; top: 140px; } }
+.busca input {
+  width: 100%; padding: 13px 14px; border-radius: 14px; border: 1.5px solid #d4e7eb; font-size: 15px; background: #f7fbfc;
+}
+.busca input:focus { outline: 3px solid rgba(0, 184, 192, .2); border-color: #00b8c0; }
+.filtroTitulo { margin: 18px 0 8px; font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #12576e; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip, .chipAtivo { border-radius: 999px; padding: 8px 13px; font-size: 13.5px; font-weight: 700; cursor: pointer; border: 1.5px solid #d4e7eb; background: #fff; color: #12576e; }
+.chipAtivo { background: #12576e; border-color: #12576e; color: #fff; }
+.filtroNota { margin: 18px 0 0; font-size: 13px; color: #5b6b73; line-height: 1.5; }
+
+.contagem { margin: 0 0 10px; font-size: 14px; color: #5b6b73; font-weight: 600; }
+.cartoes { display: grid; gap: 14px; }
+@media (min-width: 640px) { .cartoes { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1180px) { .cartoes { grid-template-columns: 1fr 1fr 1fr; } }
+.cartao {
+  display: flex; flex-direction: column; background: #fff; border: 1px solid #dfeef1; border-radius: 20px; padding: 18px;
+  box-shadow: 0 10px 26px rgba(18, 87, 110, .06); transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.cartao:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(18, 87, 110, .1); }
+.cartaoNoCarrinho { border-color: #00b8c0; box-shadow: 0 0 0 3px rgba(0, 184, 192, .14); }
+.cartaoSelos { display: flex; flex-wrap: wrap; gap: 6px; }
+.selo { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #e3f5f6; color: #0b7a80; }
+.seloPromo { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #fdeaf0; color: #b8436a; }
+.cartao h3 { font-family: var(--fonte-capa), var(--font-body), sans-serif; font-weight: 800; font-size: 18.5px; color: #12576e; margin: 12px 0 4px; line-height: 1.25; letter-spacing: -.01em; }
+.cartaoDesc { font-size: 14px; color: #5b6b73; margin: 0 0 14px; line-height: 1.45; }
+.cartaoPe { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cartaoPreco { display: grid; }
+.cartaoPreco s, .linhaValor s { font-size: 13.5px; color: #8a979d; }
+.cartaoPreco strong { font-size: 24px; font-weight: 800; color: #12576e; line-height: 1.1; }
+.cartaoPreco small { font-size: 12.5px; color: #5b6b73; }
+
+.botaoAdicionar, .botaoAdicionado {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  font-weight: 800; font-size: 14.5px; white-space: nowrap; transition: background .15s, transform .15s;
+}
+.botaoAdicionar { background: #00a3ab; color: #fff; border: 0; box-shadow: 0 8px 18px rgba(0, 163, 171, .28); }
+.botaoAdicionar:hover { background: #12576e; transform: translateY(-1px); }
+.botaoAdicionado { background: #e3f5f6; color: #0b7a80; border: 1.5px solid #9fdde1; }
+.vazio { color: #5b6b73; }
+
+.linhaPreco { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.linhaValor { display: inline-flex; align-items: baseline; gap: 6px; }
+.linhaValor strong { font-size: 16px; font-weight: 800; color: #12576e; }
+.linhaPreco .botaoAdicionar, .linhaPreco .botaoAdicionado { padding: 7px 12px; font-size: 13px; box-shadow: none; }
+
+.barraCarrinho {
+  position: sticky; bottom: 14px; z-index: 20; margin: 26px auto 0; display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; width: min(560px, 100%); padding: 14px 20px; border-radius: 999px; border: 0; cursor: pointer;
+  background: #12576e; color: #fff; font-size: 15px; font-weight: 700; box-shadow: 0 14px 34px rgba(18, 87, 110, .35);
+}
+.barraCarrinho span { display: inline-flex; align-items: center; gap: 8px; }
+
+.fundo { position: fixed; inset: 0; z-index: 1000; background: rgba(8, 30, 38, .45); display: flex; justify-content: flex-end; }
+.gaveta {
+  width: min(440px, 100%); height: 100%; background: #fff; padding: 22px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: -20px 0 50px rgba(0, 0, 0, .2); animation: entra .25s ease-out;
+}
+@keyframes entra { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gaveta { animation: none; } }
+.gavetaCab { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e8f0f2; }
+.gavetaCab strong { display: inline-flex; gap: 8px; align-items: center; font-size: 20px; color: #12576e; }
+.fechar { border: 0; background: none; font-size: 30px; line-height: 1; cursor: pointer; color: #12576e; }
+.gavetaTopo { display: flex; justify-content: space-between; font-size: 14px; color: #5b6b73; }
+.limpar { border: 0; background: none; color: #c0577d; font-weight: 700; cursor: pointer; }
+.gavetaItens { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.gavetaItens li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #eef4f6; }
+.gavetaNome { display: grid; gap: 2px; }
+.gavetaNome strong { color: #13262f; font-size: 15px; }
+.gavetaNome small { color: #5b6b73; font-size: 12.5px; }
+.gavetaDir { display: grid; justify-items: end; gap: 6px; }
+.gavetaDir b { color: #12576e; white-space: nowrap; }
+.qtd { display: inline-flex; align-items: center; gap: 4px; background: #f1f7f8; border-radius: 999px; padding: 2px; }
+.qtd button { width: 28px; height: 28px; border-radius: 999px; border: 0; background: #fff; color: #12576e; font-weight: 800; cursor: pointer; }
+.qtd button:disabled { opacity: .4; }
+.qtd em { font-style: normal; min-width: 18px; text-align: center; font-weight: 700; }
+.gavetaTotal { display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; border-top: 1px solid #e8f0f2; font-size: 18px; font-weight: 800; color: #13262f; }
+.gavetaTotal strong { font-size: 24px; color: #12576e; }
+.gavetaParcela { margin: -6px 0 0; text-align: right; font-size: 13px; color: #5b6b73; }
+.botaoPrincipal, .botaoContorno {
+  display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; border-radius: 14px; cursor: pointer;
+  font-weight: 800; font-size: 16px; text-decoration: none; padding: 12px 16px;
+}
+.botaoPrincipal { background: #00a3ab; color: #fff; border: 0; box-shadow: 0 10px 24px rgba(0, 163, 171, .3); }
+.botaoPrincipal:hover { background: #12576e; }
+.botaoPrincipal:disabled { opacity: .6; }
+.botaoContorno { background: #fff; color: #0b7a80; border: 1.5px solid #00b8c0; }
+.gavetaNota { font-size: 13px; color: #5b6b73; line-height: 1.5; margin: 0; }
+.gavetaVazia { display: grid; gap: 14px; text-align: center; padding: 40px 0; color: #5b6b73; }
+.gavetaResumo { margin: 0; color: #13262f; }
+.form { display: grid; gap: 12px; }
+.form label { display: grid; gap: 5px; font-weight: 700; font-size: 14px; color: #13262f; }
+.form label span { font-weight: 500; color: #8a979d; }
+.form input { padding: 12px 14px; border-radius: 12px; border: 1.5px solid #d4e7eb; font-size: 16px; }
+.erro { margin: 0; padding: 10px 12px; border-radius: 12px; background: #fdecee; color: #a3283d; font-weight: 600; font-size: 14px; }
+
+/* Acabamento: rodapé do cartão sempre igual (preço em cima, botão na largura toda) */
+.cartaoPe { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
+.cartaoPe .botaoAdicionar, .cartaoPe .botaoAdicionado { justify-content: center; width: 100%; }
+
+/* Celular: filtros enxutos, chips deslizam de lado e os produtos aparecem logo */
+@media (max-width: 959px) {
+  .filtros { padding: 14px; border-radius: 18px; }
+  .filtroTitulo { margin: 12px 0 6px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip, .chipAtivo { flex: 0 0 auto; }
+  .filtroNota { display: none; }
+}
+.lojaGrade > * { min-width: 0; }
+@media (max-width: 760px) { .barraCarrinho { bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 41; width: calc(100% - 58px); margin-left: 0; padding: 13px 16px; font-size: 14px; } }
