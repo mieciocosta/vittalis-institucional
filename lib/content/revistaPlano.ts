@@ -236,3 +236,7 @@ export const CHAMADA_FINAL = {
 };
 
 export const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+/** 08/12, pedido do master: "nos pagamentos à vista aplique um desconto de 10%". À vista = Pix ou dinheiro. */
+export const DESCONTO_AVISTA = 0.1;
+export const avista = (v: number) => Math.round(v * (1 - DESCONTO_AVISTA) * 100) / 100;

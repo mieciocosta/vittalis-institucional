@@ -656,3 +656,14 @@
 .valorEnfermagem { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 700; color: #0b7a80 !important; }
 .topoLink2 { margin-left: 0; }
 @media (max-width: 760px) { .topoInterno > button { margin-left: auto; } }
+/* Capa mais clara onde está o pai (08/12, pedido do master: "clarear onde o pai está, só se vê olhando de perto").
+   O véu escuro fica só atrás do texto; a foto ganha brilho e o texto, sombra pra continuar legível. */
+@media (min-width: 761px) {
+  .capaFundo { filter: brightness(1.12) saturate(1.05); }
+  .capaVeu {
+    background:
+      linear-gradient(90deg, rgba(6, 46, 56, 0.78) 0%, rgba(6, 46, 56, 0.55) 30%, rgba(6, 46, 56, 0.18) 55%, rgba(6, 46, 56, 0) 75%),
+      linear-gradient(0deg, rgba(6, 46, 56, 0.35) 0%, rgba(6, 46, 56, 0) 40%);
+  }
+  .capaTitulo, .capaLinha, .capaTexto, .capaSelo { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
+}

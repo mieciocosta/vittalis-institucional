@@ -6,7 +6,7 @@ import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { BRAND } from "@/lib/brand";
 import { ENDERECO, WHATSAPP_EXIBICAO } from "@/lib/config/contato";
 import {
-  AMPLIACAO, API_LOJA, BENEFICIOS, BRINCO, CHAMADA_FINAL, CUIDADO, FAQ, GEL, HERO, HISTORIA, PASSOS, PLANOS, PRINCIPIOS, SEGURANCA, reais,
+  AMPLIACAO, API_LOJA, BENEFICIOS, BRINCO, CHAMADA_FINAL, CUIDADO, FAQ, GEL, HERO, HISTORIA, PASSOS, PLANOS, PRINCIPIOS, SEGURANCA, avista, reais,
   type ItemCarrinho, type Opcao, type Plano,
 } from "@/lib/content/revistaPlano";
 import { NotaGoogle, VIDEOS, VideosFamilias } from "../_landing-vacinas/ProvaSocial";
@@ -160,7 +160,7 @@ export function Revista() {
                 <p className={r.escolhaFaixa}>{p.id === "ate9" ? "👶" : "🧒"} Plano {p.faixa}</p>
                 <h3>{o.nome}</h3>
                 <p className={r.escolhaDetalhe}>{o.detalhe}</p>
-                <p className={r.escolhaPreco}><small>em até {o.parcelas}x sem juros de</small><strong>{reais(o.total / o.parcelas)}</strong><span>ou {reais(o.total)} no total</span></p>
+                <p className={r.escolhaPreco}><small>em até {o.parcelas}x sem juros de</small><strong>{reais(o.total / o.parcelas)}</strong><span>ou {reais(o.total)} no total</span><em className={r.avista}>{reais(avista(o.total))} à vista · 10% off</em></p>
                 <button className={r.escolhaComprar} onClick={() => colocarDireto(p.id, o.id)}>🛒 Quero este</button>
                 <button className={r.escolhaVer} onClick={() => verCalendario(p.id, o.id)}>Ver o calendário de vacinas ↓</button>
               </article>
@@ -299,6 +299,7 @@ export function Revista() {
                   <small>Investimento total</small>
                   <strong>{reais(o.total)}</strong>
                   <span className={r.parcela}>em até {o.parcelas}x sem juros de {reais(o.total / o.parcelas)}</span>
+                  <span className={r.avista}>ou {reais(avista(o.total))} à vista (10% off)</span>
                 </span>
               </button>
             ))}
@@ -308,7 +309,7 @@ export function Revista() {
 
           <div className={r.contratar}>
             <p className={r.escolhido}>
-              Você escolheu: <strong>Plano {plano.faixa} · {opcao.nome}</strong> · {reais(opcao.total)} ou {opcao.parcelas}x de {reais(opcao.total / opcao.parcelas)}
+              Você escolheu: <strong>Plano {plano.faixa} · {opcao.nome}</strong> · {reais(opcao.total)} em até {opcao.parcelas}x de {reais(opcao.total / opcao.parcelas)} ou {reais(avista(opcao.total))} à vista
             </p>
             <button className={r.botaoContratar} onClick={colocarNoCarrinho}>🛒 Colocar no carrinho</button>
             <LinkWhatsOrigem mensagem={mensagemDuvida(plano, opcao)} slug={SLUG} nomeCampanha={`Revista: dúvida ${plano.faixa}`} className={r.botaoAjuda}>

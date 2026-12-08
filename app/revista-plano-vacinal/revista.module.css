@@ -697,3 +697,5 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 .escolhaInclui li { background: var(--ped-creme); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: #1a1a1a; }
 .escolhaInclui li::before { content: "✓ "; color: var(--rv-azul); font-weight: 800; }
 .escolhaPreco { margin-bottom: 14px; }
+/* 10% à vista (08/12, pedido do master) */
+.avista { display: block; font-style: normal; margin-top: 4px; font-size: 13.5px; font-weight: 800; color: #0f7a43; }

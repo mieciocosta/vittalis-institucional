@@ -142,3 +142,23 @@
 .retorno strong { font-size: 17px; }
 .retorno span { grid-column: 1; font-size: 14.5px; color: #3e5560; line-height: 1.45; }
 .retorno button { grid-column: 2; grid-row: 1 / span 2; align-self: start; border: 0; background: none; font-size: 22px; color: #12576e; cursor: pointer; }
+
+/* 10% à vista (08/12, pedido do master) */
+.avista { display: block; margin-top: 6px; font-size: 13px; color: #0f7a43; font-weight: 600; }
+.avista b { font-size: 15px; font-weight: 800; }
+.avistaMini { display: block; font-style: normal; font-size: 12px; font-weight: 700; color: #0f7a43; }
+.gavetaAvista { margin: 2px 0 6px; font-size: 14.5px; color: #0f7a43; font-weight: 600; text-align: right; }
+.gavetaAvista b { font-size: 17px; font-weight: 800; }
+.gavetaAvista span { display: inline-block; margin-left: 6px; background: #e3f6ea; border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+.linhaValor { flex-wrap: wrap; column-gap: 6px; row-gap: 0; }
+
+/* Vídeo que gira embaixo dos filtros (08/12) — só no computador */
+.videoGiro { display: none; }
+@media (min-width: 960px) {
+  .videoGiro { display: block; position: relative; margin-top: 16px; border-radius: 18px; overflow: hidden; background: #0a3a45; aspect-ratio: 4 / 5; }
+  .videoGiro video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .videoLegenda { position: absolute; left: 10px; bottom: 10px; right: 52px; color: #fff; font-weight: 800; font-size: 13.5px; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+  .videoSom { position: absolute; top: 10px; left: 10px; border: 0; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.9); color: #12576e; cursor: pointer; }
+  .videoProximo { position: absolute; right: 10px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: #12576e; font-size: 22px; line-height: 1; cursor: pointer; }
+  .filtros { max-height: calc(100vh - 160px); overflow-y: auto; scrollbar-width: thin; }
+}

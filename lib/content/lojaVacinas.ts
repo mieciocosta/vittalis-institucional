@@ -119,4 +119,8 @@ export const parcelas = (v: number) => (v >= 1000 ? 10 : v >= 500 ? 5 : 1);
 
 export const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
+/** 08/12, pedido do master: "nos pagamentos à vista aplique um desconto de 10%". À vista = Pix ou dinheiro. */
+export const DESCONTO_AVISTA = 0.1;
+export const avista = (v: number) => Math.round(v * (1 - DESCONTO_AVISTA) * 100) / 100;
+
 export type ItemCarrinhoVacina = { id: string; qtd: number };

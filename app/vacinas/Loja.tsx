@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { trackEvent } from "@/lib/analytics";
 import { API_LOJA } from "@/lib/content/revistaPlano";
-import { CATALOGO, IDADES, TIPOS, itemPorId, parcelas, reais, type Idade, type ItemCarrinhoVacina, type Tipo } from "@/lib/content/lojaVacinas";
+import { CATALOGO, IDADES, TIPOS, avista, itemPorId, parcelas, reais, type Idade, type ItemCarrinhoVacina, type Tipo } from "@/lib/content/lojaVacinas";
 import l from "./loja.module.css";
 
 // ═══════════════════════════════════════════════════════════════
@@ -114,6 +114,7 @@ export function PrecoAdicionar({ id }: { id: string }) {
       <span className={l.linhaValor}>
         {it.de && <s>{reais(it.de)}</s>}
         <strong>{reais(it.preco)}</strong>
+        <em className={l.avistaMini}>{reais(avista(it.preco))} à vista</em>
       </span>
       <button className={ja ? l.botaoAdicionado : l.botaoAdicionar} onClick={() => adicionar(id)}>
         {ja ? "✓ No carrinho" : <><IconeCarrinho /> Adicionar</>}
@@ -139,7 +140,8 @@ function Cartao({ id }: { id: string }) {
         <div className={l.cartaoPreco}>
           {it.de && <s>{reais(it.de)}</s>}
           <strong>{reais(it.preco)}</strong>
-          <small>{p > 1 ? `ou ${p}x de ${reais(it.preco / p)} no cartão` : "no Pix ou no cartão"}</small>
+          <small>{p > 1 ? `em até ${p}x de ${reais(it.preco / p)} no cartão` : "no cartão"}</small>
+          <span className={l.avista}><b>{reais(avista(it.preco))}</b> à vista no Pix · 10% off</span>
         </div>
         <button className={ja ? l.botaoAdicionado : l.botaoAdicionar} onClick={() => adicionar(id)}>
           {ja ? "✓ Adicionado" : <><IconeCarrinho /> Adicionar</>}
@@ -190,6 +192,7 @@ export function Catalogo() {
               ))}
             </div>
             <p className={l.filtroNota}>Pix ou cartão. Atendimento em São Luís, São José de Ribamar e Paço do Lumiar.</p>
+            <VideoGiratorio />
           </aside>
 
           <div>
@@ -216,7 +219,8 @@ function textoWhats(itens: ItemCarrinhoVacina[], paciente?: string) {
     const i = itemPorId(it.id);
     return i ? `• ${it.qtd > 1 ? `${it.qtd}x ` : ""}${i.nome} (${reais(i.preco * it.qtd)})` : "";
   }).filter(Boolean);
-  return `Olá! Montei meu carrinho na loja de vacinas do site e quero agendar${paciente ? ` para ${paciente}` : ""}:\n${linhas.join("\n")}\nTotal: ${reais(totalDe(itens))}`;
+  const t = totalDe(itens);
+  return `Olá! Montei meu carrinho na loja de vacinas do site e quero agendar${paciente ? ` para ${paciente}` : ""}:\n${linhas.join("\n")}\nTotal: ${reais(t)} no cartão ou ${reais(avista(t))} à vista (10% de desconto)`;
 }
 
 function Gaveta({ onFechar, pagamentoOnline }: { onFechar: () => void; pagamentoOnline: boolean | null }) {
@@ -299,6 +303,7 @@ function Gaveta({ onFechar, pagamentoOnline }: { onFechar: () => void; pagamento
             </ul>
             <a href="#loja" className={l.botaoContorno} onClick={onFechar}>Adicionar mais itens +</a>
             <div className={l.gavetaTotal}><span>Total:</span><strong>{reais(total)}</strong></div>
+            <p className={l.gavetaAvista}>À vista no Pix ou dinheiro: <b>{reais(avista(total))}</b> <span>10% de desconto</span></p>
             {total >= 500 && <p className={l.gavetaParcela}>ou {parcelas(total)}x de {reais(total / parcelas(total))} no cartão</p>}
             {pagamentoOnline ? (
               <>
@@ -335,5 +340,44 @@ function IconeCarrinho() {
       <circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" />
       <path d="M2.5 3h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 7H6" />
     </svg>
+  );
+}
+
+/** Vídeos de vacinação passando um atrás do outro, embaixo dos filtros
+ * (08/12, pedido do master: "no canto esquerdo sempre passando um vídeo diferente de vacinação"). */
+const VIDEOS_GIRO = [
+  { src: "/videos/vacinacao-clinica.mp4", poster: "/videos/vacinacao-clinica.jpg", legenda: "Vacinação na clínica" },
+  { src: "/videos/vacinacao-em-casa.mp4", poster: "/videos/vacinacao-em-casa.jpg", legenda: "Vacinação em casa" },
+  { src: "/videos/vacinacao-crianca.mp4", poster: "/videos/vacinacao-crianca.jpg", legenda: "Com 2 vacinadoras, menos dor" },
+  { src: "/videos/vacinacao-rotavirus.mp4", poster: "/videos/vacinacao-rotavirus.jpg", legenda: "Rotavírus, a vacina de gotinha" },
+  { src: "/videos/vacinacao-planejamento.mp4", poster: "/videos/vacinacao-planejamento.jpg", legenda: "Calendário planejado" },
+  { src: "/videos/vacinacao-loop.mp4", poster: "/videos/vacinacao-loop.jpg", legenda: "Momentos na Vittalis" },
+];
+
+function VideoGiratorio() {
+  const [i, setI] = useState(0);
+  const [som, setSom] = useState(false);
+  const v = VIDEOS_GIRO[i];
+  const proximo = () => setI((x) => (x + 1) % VIDEOS_GIRO.length);
+  return (
+    <div className={l.videoGiro}>
+      <video
+        key={v.src}
+        src={v.src}
+        poster={v.poster}
+        autoPlay
+        muted={!som}
+        playsInline
+        preload="metadata"
+        onEnded={proximo}
+        onError={proximo}
+        aria-label={v.legenda}
+      />
+      <span className={l.videoLegenda}>{v.legenda}</span>
+      <button className={l.videoSom} onClick={() => setSom((x) => !x)} aria-label={som ? "Tirar o som" : "Ligar o som"}>
+        {som ? "Som ligado" : "Ligar o som"}
+      </button>
+      <button className={l.videoProximo} onClick={proximo} aria-label="Próximo vídeo">›</button>
+    </div>
   );
 }

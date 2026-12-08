@@ -16,6 +16,8 @@ import { fonteTitulo } from "../campanhas/_componentes/fonteTitulo";
 import { FormularioVacina } from "./FormularioVacina";
 import { LinkWhatsOrigem } from "./LinkWhatsOrigem";
 import { PAGINAS_VACINAS } from "@/lib/content/vacinasPaginas";
+import { CATALOGO, avista, itemPorId, parcelas, reais, type Idade } from "@/lib/content/lojaVacinas";
+import { PLANOS } from "@/lib/content/revistaPlano";
 import { NotaGoogle, VideosFamilias, VIDEOS } from "./ProvaSocial";
 import s from "../campanhas/_componentes/campanha.module.css";
 import v from "./vacinas.module.css";
@@ -113,6 +115,56 @@ function dadosEstruturados(slug: SlugVariante) {
   ];
 }
 
+// ═══ Preços na landing (08/12, pedido do master: "tudo com preço" e "10% de desconto à vista") ═══
+// Mesmos valores da loja da /vacinas (lib/content/lojaVacinas.ts) e da revista (lib/content/revistaPlano.ts).
+const menorPreco = (f: (i: (typeof CATALOGO)[number]) => boolean) => Math.min(...CATALOGO.filter(f).map((i) => i.preco));
+const temIdade = (i: (typeof CATALOGO)[number], ...idades: Idade[]) => idades.some((x) => i.idades.includes(x));
+const planoMenor = Math.min(...PLANOS.flatMap((pl) => pl.opcoes.map((o) => o.total)));
+const comAvista = (v: number) => `a partir de ${reais(v)} · ${reais(avista(v))} à vista`;
+const VALOR_PRODUTO: Record<string, string> = {
+  "plano-bebe": `a partir de 10x de ${reais(planoMenor / 10)} · ${reais(avista(planoMenor))} à vista`,
+  "idade-certa": `vacinas a partir de ${reais(menorPreco((i) => i.tipo === "individual" && temIdade(i, "crianca", "adolescente")))}`,
+  "pacote-mensal": `pacotes a partir de ${reais(menorPreco((i) => i.tipo === "pacote" && temIdade(i, "bebe")))} por mês`,
+  gestante: `vacinas a partir de ${reais(menorPreco((i) => temIdade(i, "gestante")))}`,
+  "adulto-50": `vacinas a partir de ${reais(menorPreco((i) => temIdade(i, "idoso")))}`,
+  domicilio: "taxa de domicílio isenta no Plano Vacinal",
+};
+/** Vacina da lista "Vacinas que aplicamos" → item da loja (preço). */
+const LOJA_POR_VACINA: Record<string, string> = {
+  "Vacina contra Hepatite B": "hepb-infantil",
+  "Vacina Hexavalente acelular": "hexa",
+  "Vacina Pentavalente acelular": "penta",
+  "Vacina contra Rotavírus": "rota",
+  "Vacina Pneumocócica conjugada": "pneumo15",
+  "Vacina Meningocócica B": "menb",
+  "Vacina Meningocócica ACWY": "menacwy",
+  "Anticorpo contra o VSR": "vsr-bebe",
+  "Vacina contra Gripe (Influenza)": "gripe",
+  "Vacina contra Febre Amarela": "febre-amarela",
+  "Vacina Tríplice Viral e Tetra Viral": "triplice-viral",
+  "Vacina contra Varicela (catapora)": "varicela",
+  "Vacina contra Hepatite A": "hepa-infantil",
+  "Vacina HPV": "hpv",
+  "Vacina contra Dengue": "dengue",
+  "Vacina dTpa (tríplice bacteriana)": "dtpa",
+  "Vacina dTpa na gestação": "dtpa",
+  "Vacina contra Gripe na gestação": "gripe",
+  "Vacina contra o VSR na gestação": "vsr",
+  "Vacina contra Herpes-zóster": "herpes",
+  "Vacina Pneumocócica para adultos": "pneumo20",
+  "Vacina contra o VSR para adultos": "vsr",
+  "Vacina contra Hepatite A e B": "hepab",
+  "Vacinas para viagem": "febre-amarela",
+};
+const ATALHOS = [
+  { href: "#planos", rotulo: "Planos e pacotes" },
+  { href: "#precos-planos", rotulo: "Preços dos planos" },
+  { href: "#vacinas-aplicadas", rotulo: "Vacinas e preços" },
+  { href: "#como-funciona", rotulo: "Como funciona" },
+  { href: "#onde-estamos", rotulo: "Na clínica ou em casa" },
+  { href: "#perguntas", rotulo: "Dúvidas" },
+];
+
 export function LandingVacinas({ variante }: { variante: SlugVariante }) {
   const p = VARIANTES[variante];
   const produtos = p.ordem.map((id) => PRODUTOS.find((x) => x.id === id)).filter((x) => x !== undefined);
@@ -144,7 +196,9 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
 
       <main id="conteudo">
         {/* 1. Topo: título, 3 pontos, WhatsApp e o mini-formulário à vista */}
-        <section className={s.hero} aria-labelledby="titulo-vacinacao">
+        <section className={`${s.hero} ${v.heroImpacto}`} aria-labelledby="titulo-vacinacao">
+          {/* 08/12, pedido do master: "a primeira parte tem que causar impacto" (igual à /vacinas) */}
+          <Image src="/images/otim/vac_familia.webp" alt="" fill priority sizes="100vw" className={v.heroFundo} />
           <div className={`${s.container} ${s.heroGrade}`}>
             <div>
               <p className={s.selo}>{p.selo}</p>
@@ -173,6 +227,14 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
           </div>
         </section>
 
+        {/* Menu das partes da página, logo abaixo da capa e grudado no topo ao rolar (08/12, pedido do master) */}
+        <nav className={v.atalhos} aria-label="Partes da página">
+          <div className={v.atalhosTrilho}>
+            {ATALHOS.map((x) => <a key={x.href} href={x.href} className={v.atalho}>{x.rotulo}</a>)}
+            <Link href="/vacinas#loja" className={`${v.atalho} ${v.atalhoLoja}`}>Loja de vacinas</Link>
+          </div>
+        </nav>
+
         {/* 2. Um card por produto, cada um com o próprio WhatsApp */}
         <section className={s.secao} aria-labelledby="planos">
           <div className={s.container}>
@@ -194,7 +256,7 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
                       <li key={item}><Ico nome="check" tamanho={18} /> {item}</li>
                     ))}
                   </ul>
-                  {x.valor && <p className={v.produtoValor}>{x.valor}</p>}
+                  {(x.valor || VALOR_PRODUTO[x.id]) && <p className={v.produtoValor}>{x.valor || VALOR_PRODUTO[x.id]}</p>}
                   <LinkWhatsOrigem
                     mensagem={x.mensagem}
                     slug={p.slug}
@@ -208,6 +270,38 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
               ))}
             </ul>
             <p className={s.ressalva}><Ico nome="info" tamanho={20} /> {RESSALVA}</p>
+          </div>
+        </section>
+
+        {/* 2-preços. Os dois planos do bebê com preço (08/12, pedido do master: "tudo com preço") */}
+        <section className={`${s.secao} ${s.secaoClara}`} aria-labelledby="precos-planos">
+          <div className={s.container}>
+            <div className={s.secaoCabeca}>
+              <p className={s.etiqueta}>Planos vacinais do bebê</p>
+              <h2 id="precos-planos" className={s.secaoTitulo}>Quanto custa o <em>Plano Vacinal</em></h2>
+              <p className={s.secaoIntro}>Em até 10x sem juros no cartão, ou um valor menor à vista no Pix.</p>
+            </div>
+            <ul className={v.planosPreco}>
+              {PLANOS.flatMap((pl) => pl.opcoes.map((o) => ({ pl, o }))).map(({ pl, o }) => (
+                <li key={`${pl.id}-${o.id}`} className={`${v.planoPreco} ${o.id === "maxima" ? v.planoPrecoMax : ""}`}>
+                  {o.id === "maxima" && <span className={v.planoSelo}>Proteção mais completa</span>}
+                  <p className={v.planoFaixa}>Plano {pl.faixa}</p>
+                  <h3 className={v.planoNome}>{o.nome}</h3>
+                  <p className={v.planoDetalhe}>{o.detalhe}</p>
+                  <p className={v.planoValor}><small>em até {o.parcelas}x sem juros de</small><strong>{reais(o.total / o.parcelas)}</strong><span>ou {reais(o.total)} no total</span></p>
+                  <p className={v.planoAvista}>À vista no Pix: <b>{reais(avista(o.total))}</b></p>
+                  <LinkWhatsOrigem
+                    mensagem={`Olá! Quero o Plano Vacinal ${pl.faixa} · ${o.nome}.`}
+                    slug={p.slug}
+                    nomeCampanha={`${p.nome}: plano ${pl.faixa} ${o.nome}`}
+                    className={`${s.botao} ${s.botaoPrimario} ${v.produtoBotao}`}
+                  >
+                    <Ico nome="whats" tamanho={20} /> Quero este plano
+                  </LinkWhatsOrigem>
+                  <Link href="/revista-plano-vacinal#planos" className={v.vacinaLink}>Ver todas as vacinas deste plano</Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -244,6 +338,7 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
                       <h4 className={v.vacinaNome}>{x.nome}</h4>
                       <p className={v.vacinaPara}>{x.para}</p>
                       <p className={s.cardTexto}>{x.texto}</p>
+                      <PrecoVacina nome={x.nome} />
                       {x.pagina && <Link href={`/vacinas/${x.pagina}`} className={v.vacinaLink}>Saiba mais sobre a {x.nome.replace("Vacina ", "vacina ")} em São Luís</Link>}
                       <LinkWhatsOrigem mensagem={`Olá! Vi a página de vacinação da Vittalis e quero agendar: ${x.nome}.`} slug={p.slug} nomeCampanha={`${p.nome}: vacina ${x.nome}`} className={v.vacinaBotao}>
                         <Ico nome="whats" tamanho={18} /> Agendar esta vacina
@@ -410,5 +505,19 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
         </LinkWhatsOrigem>
       </nav>
     </div>
+  );
+}
+
+function PrecoVacina({ nome }: { nome: string }) {
+  if (nome === "Vacina BCG") return <p className={v.vacinaPreco}><span>Indisponível na rede privada no momento</span></p>;
+  const it = itemPorId(LOJA_POR_VACINA[nome] ?? "");
+  if (!it) return null;
+  const n = parcelas(it.preco);
+  return (
+    <p className={v.vacinaPreco}>
+      <strong>{reais(it.preco)}</strong>
+      <span>{n > 1 ? `em até ${n}x · ` : ""}{reais(avista(it.preco))} à vista</span>
+      <Link href="/vacinas#loja" className={v.vacinaLoja}>Ver na loja de vacinas</Link>
+    </p>
   );
 }
