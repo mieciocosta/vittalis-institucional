@@ -304,9 +304,9 @@ export function Revista() {
       <Desejo foto="/images/revista/beneficio-formatura.webp" frase="Treze cuidados em cada vacina, e no final a formatura com beca, fotos e certificado." chamada="Quero o plano com tudo isso" />
 
       <Abertura
-        num="03" capitulo="Aplicação de brinco" foto="/images/revista/brinco.webp"
+        num="03" capitulo="Aplicação de brinco" foto="/images/revista/brinco.webp" ladoEsquerdo
         titulo={<>O primeiro <em>brilho</em> da sua princesa</>}
-        frase="Método de amenização da dor, brincos de qualidade e um presente para guardar o momento."
+        frase="Laserterapia, brincos estéreis em ouro 18 quilates de marcas mundiais e um presente para guardar o momento."
       />
       {/* 03 · BRINCO como vitrine de joalheria (08/12, "aqui também não ficou bom"). */}
       <section id="brinco" className={r.brSecao}>
@@ -746,12 +746,14 @@ function IconeCheck() {
 /** Abertura de capítulo no tom da capa (08/12, pedido do master: "gostei mais da capa", "falta gerar desejo nas
  *  outras páginas" e "manter os vídeos rodando conforme a página vai rolando"). Foto em tela cheia com véu à
  *  esquerda, título grande e um vídeo que começa sozinho, sem som, quando aparece na tela. */
-function Abertura({ num, capitulo, foto, titulo, frase, video }: {
+function Abertura({ num, capitulo, foto, titulo, frase, video, ladoEsquerdo }: {
   num: string; capitulo: string; foto: string; titulo: ReactNode; frase: string;
   video?: { src: string; poster: string; legenda: string };
+  /** Texto à esquerda e foto limpa à direita (brinco: o véu de baixo escondia a orelha da bebê). */
+  ladoEsquerdo?: boolean;
 }) {
   return (
-    <div className={r.abertura}>
+    <div className={`${r.abertura} ${ladoEsquerdo ? r.aberturaLado : ""}`}>
       <img src={foto} alt="" aria-hidden className={r.aberturaFoto} loading="lazy" width={1200} height={800} />
       <div className={r.aberturaVeu} />
       <div className={r.aberturaDentro}>
@@ -782,10 +784,14 @@ function VideoAoRolar({ src, poster, legenda }: { src: string; poster: string; l
 }
 
 const BRINCO_DETALHES = [
+  // 08/12, pedido do master: "laserterapia, marcas mundiais e brincos estéreis e 18 quilates".
+  { titulo: "Laserterapia", texto: "Laser de baixa intensidade para mais conforto na aplicação." },
+  { titulo: "Ouro 18 quilates", texto: "Brincos nobres, delicados para a pele do bebê." },
+  { titulo: "Brincos estéreis", texto: "Embalados um a um, abertos na hora da aplicação." },
+  { titulo: "Marcas mundiais", texto: "As mesmas linhas usadas nas melhores clínicas do mundo." },
   { titulo: "Método de amenização da dor", texto: "Técnica delicada para ela sentir o mínimo." },
   { titulo: "Atendimento domiciliar", texto: "A equipe vai até a sua casa." },
   { titulo: "Presente personalizado", texto: "Uma lembrança para guardar o dia." },
-  { titulo: "Brincos Studex de qualidade", texto: "Linha feita para a primeira aplicação." },
   { titulo: "Lindos modelos", texto: "Vários modelos para você escolher." },
 ];
 

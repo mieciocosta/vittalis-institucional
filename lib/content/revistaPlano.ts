@@ -179,7 +179,7 @@ export const GEL = {
 export const BRINCO = {
   titulo: "Aplicação de brinco",
   subtitulo: "Sua princesa mais linda!",
-  itens: ["Método de amenização da dor", "Atendimento domiciliar", "Presente personalizado", "Brincos Studex de qualidade", "Lindos modelos"],
+  itens: ["Laserterapia", "Ouro 18 quilates", "Brincos estéreis", "Marcas mundiais", "Método de amenização da dor", "Atendimento domiciliar", "Presente personalizado", "Lindos modelos"],
   foto: "/images/revista/brinco.webp",
 };
 
