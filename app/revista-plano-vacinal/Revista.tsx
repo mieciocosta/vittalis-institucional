@@ -6,7 +6,7 @@ import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { BRAND } from "@/lib/brand";
 import { ENDERECO, WHATSAPP_EXIBICAO } from "@/lib/config/contato";
 import {
-  AMPLIACAO, API_LOJA, BENEFICIOS, BRINCO, CHAMADA_FINAL, CUIDADO, FAQ, GEL, HERO, HISTORIA, PASSOS, PLANOS, PRINCIPIOS, SEGURANCA, reais,
+  AMPLIACAO, API_LOJA, BENEFICIOS, BRINCO, CHAMADA_FINAL, FAQ, GEL, HISTORIA, PASSOS, PLANOS, PRINCIPIOS, reais,
   type ItemCarrinho, type Opcao, type Plano,
 } from "@/lib/content/revistaPlano";
 import { NotaGoogle, VIDEOS, VideosFamilias } from "../_landing-vacinas/ProvaSocial";
@@ -102,56 +102,42 @@ export function Revista() {
             : <>⏳ <strong>Ainda não recebemos a confirmação do pagamento.</strong> Se você já pagou, ela chega em instantes. Qualquer dúvida, fale com a Enfermagem no WhatsApp.</>}
         </div>
       )}
-      {/* ── TOPO FIXO (07/12, referência Beep: menu simples + carrinho sempre à mão) ── */}
+      {/* ── TOPO FIXO ── */}
       <nav className={r.topo} aria-label="Navegação da revista">
         <div className={r.topoDentro}>
           <img src="/images/logo-vertical.png" alt="Vittalis Saúde" className={r.topoLogo} />
           <div className={r.topoLinks}>
             <a href="#historia">História</a>
             <a href="#beneficios">Benefícios</a>
-            <a href="#escolha">Planos e valores</a>
-            <a href="#sbim">SBIm</a>
+            <a href="#brinco">Brinco</a>
+            <a href="#escolha">Planos</a>
             <a href="#servicos">Serviços</a>
+            <a href="#sbim">SBIm</a>
           </div>
-          <button className={r.topoCarrinho} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }} aria-label="Abrir o carrinho">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2.5 3.5h2.6l2.4 11.2h11l2-8H6.4" /></svg>{qtdCarrinho > 0 && <b>{qtdCarrinho}</b>}
+          <button className={r.topoCarrinho} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }} aria-label="Abrir a sacola">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></svg>{qtdCarrinho > 0 && <b>{qtdCarrinho}</b>}
           </button>
         </div>
       </nav>
 
-      {/* ── CAPA (texto e imagem gerados no ChatGPT, pedido do master) ── */}
+      {/* ── CAPA (08/12, pedido do master: imagem e vídeo, sem preço na capa, para pais da alta sociedade) ── */}
       <header className={r.capaImpacto}>
-        {/* 08/12, pedido do master: "quero uma imagem de impacto", "quero vídeos" e "a página precisa vender por si só" */}
         <img src="/images/revista/hero.webp" alt="Duas vacinadoras da Vittalis atendendo mãe e bebê em casa" className={r.capaImpactoFoto} width={1200} height={800} fetchPriority="high" />
         <div className={r.capaImpactoVeu} />
         <div className={r.capaImpactoDentro}>
           <div className={r.capaImpactoTexto}>
-            <p className={r.capaImpactoSelo}>Promoção de dezembro · Plano Vacinal do bebê</p>
-            <h1 className={r.capaImpactoTitulo}>Todas as vacinas do seu bebê, <em>com menos dor</em> e sem sair de casa</h1>
-            <p className={r.capaImpactoSub}>{HERO.subtitulo}</p>
-            <div className={r.ofertas}>
-              {PLANOS.map((p) => {
-                const o = p.opcoes.find((x) => x.id === "essencial") ?? p.opcoes[0];
-                const de = o.de;
-                return (
-                  <a key={p.id} href="#escolha" className={r.oferta}>
-                    <span className={r.ofertaFaixa}>Plano {p.faixa}</span>
-                    <span className={r.ofertaDe}>De <s>{reais(de)}</s> por</span>
-                    <strong className={r.ofertaPor}>{o.parcelas}x {reais(o.total / o.parcelas)}</strong>
-                    <span className={r.ofertaAvista}>ou {reais(o.avista)} à vista</span>
-                  </a>
-                );
-              })}
-            </div>
+            <p className={r.capaImpactoSelo}>Plano Vacinal do bebê · Vittalis Saúde</p>
+            <h1 className={r.lxCapaTitulo}>O primeiro cuidado da vida dele merece ser <em>inesquecível</em></h1>
+            <p className={r.capaImpactoSub}>Todas as vacinas do bebê, com menos dor, duas vacinadoras e o conforto da sua casa. Um calendário pensado em cada detalhe pela nossa enfermagem.</p>
             <div className={r.capaImpactoBotoes}>
-              <a href="#escolha" className={r.capaBotaoPrincipal}>Escolher meu plano</a>
+              <a href="#escolha" className={r.capaBotaoPrincipal}>Conhecer os planos</a>
               <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero falar com a Enfermagem." slug={SLUG} nomeCampanha="Revista: capa" className={r.capaBotaoWhats}>
                 <IconeWhats /> Falar com a Enfermagem
               </LinkWhatsOrigem>
             </div>
             <ul className={r.capaSelos}>
               <li><IconeCheck /> 2 vacinadoras, menos dor</li>
-              <li><IconeCheck /> Na clínica ou em casa</li>
+              <li><IconeCheck /> Em casa ou na clínica</li>
               <li><IconeCheck /> Desde 2019 em São Luís</li>
               <li><IconeCheck /> 4,9 no Google</li>
             </ul>
@@ -160,86 +146,71 @@ export function Revista() {
         </div>
       </header>
 
-      {/* Ordem (08/12, pedido do master): 1 capa com imagem e vídeo, 2 história com as famílias, 3 benefícios, 4 brinco, 5 planos, depois SBIm e todos os serviços. */}
-      {/* ── NOSSA HISTÓRIA ──────────────────────────── */}
-      <section id="historia" className={r.secao}>
+      {/* ── 01 · NOSSA HISTÓRIA, com as famílias que cuidamos ── */}
+      <section id="historia" className={r.lxSecao}>
         <div className={r.container}>
-          <p className={r.etiqueta}><span className={r.capitulo}>01</span> Nossa história</p>
-          <h2 className={r.titulo}>Vacinação humanizada desde 2019</h2>
-          <div className={r.historia}>
-            {HISTORIA.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}
+          <div className={r.lxDupla}>
+            <figure className={r.lxFoto}>
+              <img src="/images/revista/historia.webp" alt="Família sendo recebida na recepção da Vittalis Saúde" loading="lazy" width={800} height={1000} />
+            </figure>
+            <div>
+              <p className={r.lxEtiqueta}><span>01</span> Nossa história</p>
+              <h2 className={r.lxTitulo}>Desde 2019, vacinação com <em>carinho</em> e excelência</h2>
+              <div className={r.lxTexto}>{HISTORIA.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}</div>
+            </div>
           </div>
-          <p className={r.ampliacao}>{AMPLIACAO}</p>
-          <h3 className={r.subtitulo}>Princípios que guiam a Vittalis Saúde</h3>
-          <ul className={r.principios}>
-            {PRINCIPIOS.map((p) => (
-              <li key={p.titulo}><strong>{p.titulo}</strong><span>{p.texto}</span></li>
-            ))}
+          <blockquote className={r.lxCitacao}>{AMPLIACAO}</blockquote>
+          <ul className={r.lxPrincipios}>
+            {PRINCIPIOS.map((p) => <li key={p.titulo}><strong>{p.titulo}</strong><span>{p.texto}</span></li>)}
           </ul>
         </div>
       </section>
 
-      {/* ── VÍDEOS (07/12, pedido do master: vídeos de vacinação antes dos valores) ── */}
       <VideosFamilias
         videos={[VIDEOS.familia, VIDEOS.plano, VIDEOS.casa]}
         titulo="As famílias que cuidamos"
         intro="Clientes de verdade contando como foi, na clínica e em casa. Toque pra assistir."
-        classes={{ secao: r.secao, container: r.container, cabeca: r.cabecaVideos, etiqueta: r.etiqueta, titulo: r.titulo, intro: r.introVideos }}
+        classes={{ secao: r.lxSecaoCreme, container: r.container, cabeca: r.lxCabeca, etiqueta: r.lxEtiqueta, titulo: r.lxTitulo, intro: r.lxSub }}
       />
 
-      {/* ── O QUE AS FAMÍLIAS DIZEM (avaliações reais do Google, como a Beep faz com os depoimentos) ── */}
-      <section className={`${r.secao} ${r.secaoBranca}`}>
+      <section className={r.lxSecaoCreme} aria-label="Avaliações das famílias">
         <div className={r.container}>
-          <p className={r.etiqueta}>O que as famílias dizem</p>
-          <h2 className={r.titulo}>Quem vacina com a gente recomenda</h2>
           <div className={r.notaLinha}><NotaGoogle /></div>
-          <ul className={r.depoimentos}>
-            {DEPOIMENTOS.map((d) => (
+          <ul className={r.lxDepoimentos}>
+            {DEPOIMENTOS.slice(0, 6).map((d) => (
               <li key={d.autor}>
-                <span className={r.estrelas} aria-hidden>★★★★★</span>
+                <span className={r.lxEstrelas} aria-hidden>★★★★★</span>
                 <p>{d.texto}</p>
-                <small><strong>{d.autor}</strong> · {d.detalhe}</small>
+                <small>{d.autor} · {d.detalhe}</small>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* ── CUIDADO QUE VAI ATÉ VOCÊ ─────────────────── */}
-      <section id="beneficios" className={r.secao}>
+      {/* ── 02 · BENEFÍCIOS, cada um com a sua foto (08/12, "imagens reais dos benefícios") ── */}
+      <section id="beneficios" className={r.lxSecao}>
         <div className={r.container}>
-          <p className={r.etiqueta}><span className={r.capitulo}>02</span> Nossos benefícios</p>
-          <h2 className={r.titulo}>Vacinar o seu bebê pode ser leve</h2>
-          <ul className={r.cuidado}>
-            {CUIDADO.map((c, i) => (
-              <li key={c.titulo}>
-                <span className={r.cuidadoIcone} aria-hidden><IconeCuidado n={i} /></span>
-                <strong>{c.titulo}</strong>
-                <span>{c.texto}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ── BENEFÍCIOS ───────────────────────────────── */}
-      <section className={`${r.secao} ${r.secaoEscura}`}>
-        <div className={r.container}>
-          <p className={r.etiquetaClara}>Porque somos referência</p>
-          <h2 className={r.tituloClaro}>Alguns dos nossos benefícios</h2>
-          <ul className={r.beneficios}>
+          <div className={r.lxCabeca}>
+            <p className={r.lxEtiqueta}><span>02</span> Benefícios exclusivos</p>
+            <h2 className={r.lxTitulo}>Tudo pensado para o <em>conforto</em> do seu bebê</h2>
+          </div>
+          <ul className={r.lxBeneficios}>
             {BENEFICIOS.map((b, i) => (
-              <li key={b.titulo} className={b.foto ? r.beneficioFoto : undefined}>
-                {b.foto && <img src={b.foto} alt="" loading="lazy" />}
-                <span className={r.beneficioNum} aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-                <strong>{b.titulo}</strong>
-                <span>{b.texto}</span>
+              <li key={b.titulo}>
+                {b.foto && <img src={b.foto} alt="" loading="lazy" width={1200} height={800} />}
+                <div>
+                  <span className={r.lxNum}>{String(i + 1).padStart(2, "0")}</span>
+                  <strong>{b.titulo}</strong>
+                  <span className={r.lxBeneficioTexto}>{b.texto}</span>
+                </div>
               </li>
             ))}
           </ul>
-          <div className={r.gel}>
-            <img src={GEL.foto} alt="Bebê com gel adesivo na testa" loading="lazy" />
+          <div className={r.lxGel}>
+            <img src={GEL.foto} alt="Vacinadora aplicando o gel adesivo na testa do bebê" loading="lazy" width={1200} height={800} />
             <div>
+              <p className={r.lxEtiqueta}>Cuidado a mais</p>
               <h3>{GEL.titulo}</h3>
               <p>{GEL.texto}</p>
             </div>
@@ -247,52 +218,33 @@ export function Revista() {
         </div>
       </section>
 
-      {/* ── SEGURANÇA EM 3 PASSOS ────────────────────── */}
-      <section id="como-funciona" className={`${r.secao} ${r.secaoBranca}`}>
+      {/* ── 03 · APLICAÇÃO DE BRINCO ── */}
+      <section id="brinco" className={r.lxSecaoCreme}>
         <div className={r.container}>
-          <p className={r.etiqueta}>Como funciona</p>
-          <h2 className={r.titulo}>A segurança que você merece, no ambiente em que você confia</h2>
-          <ol className={r.seguranca}>
-            {SEGURANCA.map((s, i) => (
-              <li key={s.titulo}>
-                <img src={s.foto} alt="" loading="lazy" width={1200} height={800} />
-                <div>
-                  <span className={r.segNumero}>{String(i + 1).padStart(2, "0")}</span>
-                  <h3>{s.titulo}</h3>
-                  <p>{s.texto}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ── BRINCO ───────────────────────────────────── */}
-      <section id="brinco" className={`${r.secao} ${r.secaoRosa}`}>
-        <div className={`${r.container} ${r.brinco}`}>
-          <img src={BRINCO.foto} alt="Vacinadoras da Vittalis aplicando o brinco numa bebê no colo da mãe" loading="lazy" />
-          <div>
-            <p className={r.etiquetaRosa}><span className={r.capitulo}>03</span> {BRINCO.subtitulo}</p>
-            <h2 className={r.tituloRosa}>{BRINCO.titulo}</h2>
-            <ul>{BRINCO.itens.map((i) => <li key={i}>{i}</li>)}</ul>
-            <LinkWhatsOrigem
-              mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero saber da aplicação de brinco."
-              slug={SLUG}
-              nomeCampanha="Revista: brinco"
-              className={r.botaoRosa}
-            >
-              Agendar a aplicação de brinco
-            </LinkWhatsOrigem>
+          <div className={`${r.lxDupla} ${r.lxDuplaInvertida}`}>
+            <figure className={r.lxFoto}>
+              <img src={BRINCO.foto} alt="Vacinadoras da Vittalis aplicando o brinco numa bebê no colo da mãe" loading="lazy" width={1200} height={800} />
+            </figure>
+            <div>
+              <p className={r.lxEtiqueta}><span>03</span> {BRINCO.subtitulo}</p>
+              <h2 className={r.lxTitulo}>Aplicação de <em>brinco</em></h2>
+              <ul className={r.lxLista}>{BRINCO.itens.map((i) => <li key={i}><IconeCheck /> {i}</li>)}</ul>
+              <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero saber da aplicação de brinco." slug={SLUG} nomeCampanha="Revista: brinco" className={r.lxBotaoEscuro}>
+                Agendar a aplicação de brinco
+              </LinkWhatsOrigem>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── ESCOLHA RÁPIDA: os 4 planos lado a lado, cada um com o botão de comprar ── */}
-      <section id="escolha" className={`${r.secao} ${r.secaoEscolha}`}>
+      {/* ── 04 · PLANOS VACINAIS: a loja (08/12, "uma verdadeira loja, que gere desejo") ── */}
+      <section id="escolha" className={r.lxLoja}>
         <div className={r.container}>
-          <p className={`${r.etiqueta} ${r.centro}`}><span className={r.capitulo}>04</span> Planos Vacinais · promoção de dezembro</p>
-          <h2 className={`${r.titulo} ${r.centro}`}>Qual plano é o do seu bebê?</h2>
-          <p className={r.escolhaSub}>Escolha a faixa de idade. Quer a proteção mais completa? Inclua o anticorpo contra o VSR, que protege contra a bronquiolite.</p>
+          <div className={r.lxCabeca}>
+            <p className={r.lxEtiquetaClara}><span>04</span> A coleção Plano Vacinal</p>
+            <h2 className={r.lxTituloClaro}>Escolha o plano do <em>seu bebê</em></h2>
+            <p className={r.lxSubClaro}>Valores especiais de dezembro. Personalize com o anticorpo contra o VSR, que protege contra a bronquiolite.</p>
+          </div>
           <div className={r.premiumGrade}>
             {PLANOS.map((p) => <CartaoPlano key={p.id} plano={p} onComprar={colocarDireto} onVer={verCalendario} />)}
           </div>
@@ -302,156 +254,72 @@ export function Revista() {
             <li><IconeCheck /> Sempre 2 vacinadoras</li>
             <li><IconeCheck /> Certificado de coragem e formatura</li>
           </ul>
-          <p className={r.escolhaAjuda}>
+          <CalendarioBebe />
+          <p className={r.lxAjudaClara}>
             Na dúvida sobre qual escolher?{" "}
-            <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero ajuda pra escolher o plano do meu bebê." slug={SLUG} nomeCampanha="Revista: ajuda pra escolher" className={r.linkAzul}>
+            <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero ajuda pra escolher o plano do meu bebê." slug={SLUG} nomeCampanha="Revista: ajuda pra escolher" className={r.lxLinkOuro}>
               A Enfermagem te ajuda no WhatsApp
             </LinkWhatsOrigem>
           </p>
         </div>
       </section>
 
-      {/* ── PLANOS ───────────────────────────────────── */}
-      <section id="planos" className={`${r.secao} ${r.secaoPlanos}`}>
+      {/* ── DETALHES DE CADA PLANO + COMO CONTRATAR (organizado: só o calendário e os 4 passos) ── */}
+      <section id="planos" className={r.lxSecao}>
         <div className={r.container}>
-          <p className={r.etiqueta}>Escolha o plano do seu bebê</p>
-          <h2 className={r.titulo}>{plano.titulo}</h2>
-
-          <div className={r.abas} role="tablist" aria-label="Faixa do plano">
+          <div className={r.lxCabeca}>
+            <p className={r.lxEtiqueta}>Detalhes de cada plano</p>
+            <h2 className={r.lxTitulo}>Cada vacina, no <em>mês certo</em></h2>
+            <p className={r.lxSub}>O valor de cada vacina avulsa, para você ver o quanto o plano compensa.</p>
+          </div>
+          <div className={r.lxAbas} role="tablist" aria-label="Faixa do plano">
             {PLANOS.map((p) => (
-              <button key={p.id} role="tab" aria-selected={p.id === planoId} className={p.id === planoId ? r.abaAtiva : r.aba} onClick={() => setPlanoId(p.id)}>
-                {p.faixa}
+              <button key={p.id} role="tab" aria-selected={p.id === planoId} className={p.id === planoId ? r.lxAbaAtiva : r.lxAba} onClick={() => setPlanoId(p.id)}>
+                Plano {p.faixa}
               </button>
             ))}
           </div>
-
-          <div className={r.planoGrade}>
-            <ol className={r.calendario}>
-              {plano.etapas.map((e) => (
-                <li key={e.idade}>
-                  <span className={r.idade}>{e.idade}</span>
-                  <ul>
-                    {e.doses.map((d) => {
-                      const fora = d.soMaxima && opcaoId === "essencial";
-                      return (
-                        <li key={d.nome} className={fora ? r.doseFora : undefined}>
-                          <span>{d.nome}{d.nota && <em> ({d.nota})</em>}{d.soMaxima && <em> · só na Proteção Máxima</em>}</span>
-                          {d.valor ? <b>{reais(d.valor)}</b> : null}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </li>
-              ))}
-            </ol>
-
-            <div className={r.ladoPlano}>
-              <img src={plano.foto} alt="Bebê sorrindo" className={r.fotoPlano} loading="lazy" />
-              <div className={r.beneficiosPlano}>
-                <p className={r.beneficiosTitulo}>Benefícios exclusivos</p>
-                <ul>{plano.beneficios.map((b) => <li key={b}>{b}</li>)}</ul>
-              </div>
-            </div>
-          </div>
-
-          <div className={r.opcoes} role="radiogroup" aria-label="Opção do plano">
-            {plano.opcoes.map((o) => (
-              <button
-                key={o.id}
-                role="radio"
-                aria-checked={o.id === opcaoId}
-                className={`${r.opcao} ${o.id === "maxima" ? r.opcaoOuro : r.opcaoAzul} ${o.id === opcaoId ? r.opcaoMarcada : ""}`}
-                onClick={() => setOpcaoId(o.id)}
-              >
-                <span className={r.escudo} aria-hidden><IconeCheck /></span>
-                <span className={r.opcaoNome}>
-                  <strong>{o.nome}</strong>
-                  <small>{o.detalhe}</small>
-                </span>
-                <span className={r.opcaoValor}>
-                  <small>De <s>{reais(o.de)}</s> por</small>
-                  <strong>{reais(o.total)}</strong>
-                  <span className={r.parcela}>em até {o.parcelas}x sem juros de {reais(o.total / o.parcelas)}</span>
-                  <span className={r.avista}>ou {reais(o.avista)} à vista</span>
-                </span>
-              </button>
-            ))}
-          </div>
-
-          <p className={r.bonus}><strong>Bônus:</strong> atendimento domiciliar</p>
-
-          <div className={r.contratar}>
-            <p className={r.escolhido}>
-              Você escolheu: <strong>Plano {plano.faixa} · {opcao.nome}</strong> · {reais(opcao.total)} em até {opcao.parcelas}x de {reais(opcao.total / opcao.parcelas)} ou {reais(opcao.avista)} à vista
-            </p>
-            <button className={r.botaoContratar} onClick={colocarNoCarrinho}>Colocar no carrinho</button>
-            <LinkWhatsOrigem mensagem={mensagemDuvida(plano, opcao)} slug={SLUG} nomeCampanha={`Revista: dúvida ${plano.faixa}`} className={r.botaoAjuda}>
-              <IconeWhats /> Tirar dúvida com a Enfermagem
-            </LinkWhatsOrigem>
-            <p className={r.notaPreco}>
-              Valores de dezembro de 2026. Antes de começar, a enfermagem confere a carteira de vacinação do bebê.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── COMO CONTRATAR ───────────────────────────── */}
-      <section className={r.secao}>
-        <div className={r.container}>
-          <p className={r.etiqueta}>Simples assim</p>
-          <h2 className={r.titulo}>Como contratar</h2>
-          <ol className={r.passos}>
-            {PASSOS.map((p, i) => (
-              <li key={p.titulo}><span>{i + 1}</span><strong>{p.titulo}</strong><small>{p.texto}</small></li>
-            ))}
-          </ol>
-          <div className={r.formatura}>
-            <img src="/images/revista/certificado.webp" alt="Bebê com o certificado de coragem" loading="lazy" />
-            <div>
-              <strong>Você é muito corajoso!</strong>
-              <p>Cada vacina vira uma conquista. As duas vacinadoras entregam o Certificado de Coragem e um balão, e no fim do plano o bebê ganha a formatura, com foto, beca e certificado.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 05 · SBIm (08/12, pedido do master: "dizer e mostrar que seguimos as diretrizes da SBIm") ── */}
-      <section id="sbim" className={`${r.secao} ${r.secaoSbim}`}>
-        <div className={r.container}>
-          <div className={r.sbimTopo}>
-            <div>
-              <p className={r.etiqueta}><span className={r.capitulo}>05</span> Diretrizes oficiais</p>
-              <h2 className={r.titulo}>O calendário do seu bebê segue a SBIm</h2>
-              <p className={r.sbimTexto}>Cada vacina do plano tem a idade e o intervalo recomendados pela Sociedade Brasileira de Imunizações (SBIm) e pelo Ministério da Saúde. Antes de começar, a nossa Enfermagem confere a carteira de vacinação e ajusta o calendário ao que o bebê já tomou.</p>
-            </div>
-            <ul className={r.sbimPilares}>
-              <li><strong>Idade certa</strong><span>Cada dose no mês que a SBIm recomenda</span></li>
-              <li><strong>Intervalos respeitados</strong><span>Entre as doses da mesma vacina</span></li>
-              <li><strong>Carteira conferida</strong><span>Pela Enfermagem, antes da 1ª dose</span></li>
-              <li><strong>Cadeia de frio</strong><span>Vacina guardada e levada entre 2 °C e 8 °C</span></li>
-            </ul>
-          </div>
-          <p className={r.sbimDocs}>Consulte os calendários oficiais da SBIm:</p>
-          <ul className={r.sbimGrade}>
-            {CALENDARIOS_SBIM.map((c) => (
-              <li key={c.titulo}>
-                <a href={c.url} target="_blank" rel="noopener noreferrer">
-                  <span className={r.sbimSigla} aria-hidden>{c.sigla}</span>
-                  <span><strong>{c.titulo}</strong><small>{c.para}</small></span>
-                  <em>Abrir PDF</em>
-                </a>
+          <ol className={r.lxCalendario}>
+            {plano.etapas.map((e) => (
+              <li key={e.idade}>
+                <span className={r.lxIdade}>{e.idade}</span>
+                <ul>
+                  {e.doses.map((d) => (
+                    <li key={d.nome}>
+                      <span>{d.nome}{d.nota && <em> ({d.nota})</em>}{d.soMaxima && <em> · com o anticorpo do VSR</em>}</span>
+                      {d.valor ? <b>{reais(d.valor)}</b> : null}
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
-          </ul>
+          </ol>
+          <div className={r.lxResumoPlano}>
+            <p>Plano {plano.faixa}: de <s>{reais(opcao.de)}</s> por <strong>{opcao.parcelas}x de {reais(opcao.total / opcao.parcelas)}</strong> ou {reais(opcao.avista)} à vista no Pix</p>
+            <button className={r.lxBotaoEscuro} onClick={colocarNoCarrinho}>Colocar na sacola</button>
+          </div>
+
+          <div className={r.lxCabeca} style={{ marginTop: 110 }}>
+            <p className={r.lxEtiqueta}>Simples assim</p>
+            <h2 className={r.lxTitulo}>Como <em>contratar</em></h2>
+          </div>
+          <ol className={r.lxPassos}>
+            {PASSOS.map((p, i) => (
+              <li key={p.titulo}><span>{String(i + 1).padStart(2, "0")}</span><strong>{p.titulo}</strong><small>{p.texto}</small></li>
+            ))}
+          </ol>
+          <p className={r.lxNotaPreco}>Valores de dezembro de 2026. Antes de começar, a Enfermagem confere a carteira de vacinação do bebê.</p>
         </div>
       </section>
 
-      {/* ── 06 · TODOS OS NOSSOS SERVIÇOS (08/12, pedido do master: "lista de todos os nossos serviços") ── */}
-      <section id="servicos" className={`${r.secao} ${r.secaoBranca}`}>
+      {/* ── 05 · TODOS OS NOSSOS SERVIÇOS ── */}
+      <section id="servicos" className={r.lxSecaoCreme}>
         <div className={r.container}>
-          <p className={r.etiqueta}><span className={r.capitulo}>06</span> Tudo num lugar só</p>
-          <h2 className={r.titulo}>Todos os nossos serviços</h2>
-          <p className={r.servicosSub}>Da primeira vacina às consultas e terapias: a Vittalis acompanha o crescimento do seu filho.</p>
+          <div className={r.lxCabeca}>
+            <p className={r.lxEtiqueta}><span>05</span> Tudo num lugar só</p>
+            <h2 className={r.lxTitulo}>Todos os nossos <em>serviços</em></h2>
+            <p className={r.lxSub}>Da primeira vacina às consultas e terapias: a Vittalis acompanha o crescimento do seu filho.</p>
+          </div>
           <div className={r.servicos}>
             <div className={r.servicosGrupo}>
               <h3>Vacinação</h3>
@@ -476,11 +344,42 @@ export function Revista() {
         </div>
       </section>
 
-      {/* ── DÚVIDAS FREQUENTES ──────────────────────── */}
-      <section id="duvidas" className={`${r.secao} ${r.secaoBranca}`}>
+      {/* ── 06 · SBIm ── */}
+      <section id="sbim" className={r.lxSecao}>
         <div className={r.container}>
-          <p className={r.etiqueta}>Dúvidas frequentes</p>
-          <h2 className={r.titulo}>Perguntas que as famílias fazem</h2>
+          <div className={r.sbimTopo}>
+            <div>
+              <p className={r.lxEtiqueta}><span>06</span> Diretrizes oficiais</p>
+              <h2 className={r.lxTitulo}>O calendário do seu bebê segue a <em>SBIm</em></h2>
+              <p className={r.sbimTexto}>Cada vacina do plano tem a idade e o intervalo recomendados pela Sociedade Brasileira de Imunizações (SBIm) e pelo Ministério da Saúde. Antes de começar, a nossa Enfermagem confere a carteira de vacinação e ajusta o calendário ao que o bebê já tomou.</p>
+            </div>
+            <ul className={r.sbimPilares}>
+              <li><strong>Idade certa</strong><span>Cada dose no mês que a SBIm recomenda</span></li>
+              <li><strong>Intervalos respeitados</strong><span>Entre as doses da mesma vacina</span></li>
+              <li><strong>Carteira conferida</strong><span>Pela Enfermagem, antes da 1ª dose</span></li>
+              <li><strong>Cadeia de frio</strong><span>Vacina guardada e levada entre 2 °C e 8 °C</span></li>
+            </ul>
+          </div>
+          <p className={r.sbimDocs}>Consulte os calendários oficiais da SBIm:</p>
+          <ul className={r.sbimGrade}>
+            {CALENDARIOS_SBIM.map((c) => (
+              <li key={c.titulo}>
+                <a href={c.url} target="_blank" rel="noopener noreferrer">
+                  <span className={r.sbimSigla} aria-hidden>{c.sigla}</span>
+                  <span><strong>{c.titulo}</strong><small>{c.para}</small></span>
+                  <em>Abrir PDF</em>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── DÚVIDAS FREQUENTES ──────────────────────── */}
+      <section id="duvidas" className={r.lxSecaoCreme}>
+        <div className={r.container}>
+          <p className={r.lxEtiqueta}>Dúvidas frequentes</p>
+          <h2 className={r.lxTitulo}>Perguntas que as famílias fazem</h2>
           <div className={r.faq}>
             {FAQ.map((f, i) => (
               <details key={f.p} open={i === 0}>
@@ -501,10 +400,10 @@ export function Revista() {
       {/* ── CHAMADA FINAL ────────────────────────────── */}
       <section className={r.final}>
         <div className={r.container}>
-          <h2>{CHAMADA_FINAL.titulo}</h2>
+          <h2 className={r.lxTituloClaro}>{CHAMADA_FINAL.titulo}</h2>
           <p>{CHAMADA_FINAL.texto}</p>
           <div className={r.finalBotoes}>
-            <a href="#planos" className={r.botaoOuro}>Escolher o plano</a>
+            <a href="#escolha" className={r.capaBotaoPrincipal}>Escolher o plano</a>
             <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero ajuda da Enfermagem pra escolher o plano." slug={SLUG} nomeCampanha="Revista: chamada final" className={r.botaoClaro}>
               <IconeWhats /> Pedir ajuda à Enfermagem
             </LinkWhatsOrigem>
@@ -532,8 +431,9 @@ export function Revista() {
           </>
         ) : (
           <>
-            <span><small>Plano {plano.faixa}</small><strong>{opcao.parcelas}x {reais(opcao.total / opcao.parcelas)}</strong></span>
-            <button className={r.barraBotao} onClick={colocarNoCarrinho}>Colocar no carrinho</button>
+            {/* Sem valor na barra: o preço só aparece na coleção (pedido da direção, 08/12). */}
+            <span><small>Plano Vacinal do bebê</small><strong>A coleção Vittalis</strong></span>
+            <a className={r.barraBotao} href="#escolha">Ver os planos</a>
           </>
         )}
       </div>
@@ -586,27 +486,29 @@ function VideosCapa() {
   );
 }
 
-/** Ícones dos 4 cuidados, no lugar dos emojis (08/12, pedido do master: "não precisa ter emojis"). */
-function IconeCuidado({ n }: { n: number }) {
-  const p = { width: 28, height: 28, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  if (n === 0) return <svg {...p}><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></svg>;
-  if (n === 1) return <svg {...p}><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z" /></svg>;
-  if (n === 2) return <svg {...p}><circle cx="8" cy="8" r="3" /><circle cx="16" cy="8" r="3" /><path d="M2 20c0-3 3-5 6-5s6 2 6 5" /><path d="M14 15.5c.6-.3 1.3-.5 2-.5 3 0 6 2 6 5" /></svg>;
-  return <svg {...p}><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c3 2 9 2 12 0v-5" /></svg>;
-}
 
-/** Cartão premium de cada faixa, com a chave do anticorpo contra o VSR (Essencial × Máxima). */
+/** Cada plano como um produto de vitrine (08/12, "uma verdadeira loja, que gere desejo"):
+ *  foto grande, nome, o que vem no plano, preço riscado, parcelas, à vista e a chave do anticorpo contra o VSR. */
 function CartaoPlano({ plano, onComprar, onVer }: { plano: Plano; onComprar: (p: Plano["id"], o: Opcao["id"]) => void; onVer: (p: Plano["id"], o: Opcao["id"]) => void }) {
   const [vsr, setVsr] = useState(false);
   const o = plano.opcoes.find((x) => x.id === (vsr ? "maxima" : "essencial")) ?? plano.opcoes[0];
   const essencial = plano.opcoes.find((x) => x.id === "essencial") ?? plano.opcoes[0];
   const maxima = plano.opcoes.find((x) => x.id === "maxima") ?? plano.opcoes[0];
   const extra = (maxima.total - essencial.total) / maxima.parcelas;
+  const doses = plano.etapas.reduce((n, e) => n + e.doses.filter((d) => !d.soMaxima).length, 0);
+  const inclui = plano.id === "ate18"
+    ? [`${plano.etapas.length} etapas e ${doses} doses, do nascimento aos 18 meses`, "Reforços de 1 ano já incluídos", "Atendimento em casa sem taxa", "Formatura com beca, fotos e certificado"]
+    : [`${plano.etapas.length} etapas e ${doses} doses, do nascimento aos 9 meses`, "Os meses mais importantes da proteção", "Atendimento em casa sem taxa", "Certificado de coragem em cada vacina"];
   return (
     <article className={`${r.premiumCartao} ${plano.id === "ate18" ? r.premiumDestaque : ""}`}>
-      {plano.id === "ate18" && <span className={r.premiumSelo}>O mais completo</span>}
+      <div className={r.produtoFoto}>
+        <img src={plano.foto} alt={`Bebê sorrindo · Plano Vacinal ${plano.faixa}`} loading="lazy" width={640} height={800} />
+        <span className={r.produtoSelo}>{plano.id === "ate18" ? "Coleção completa" : "Primeiros meses"}</span>
+      </div>
+      {plano.id === "ate18" && <span className={r.premiumSelo}>O mais escolhido</span>}
       <p className={r.premiumFaixa}>Plano Vacinal</p>
       <h3 className={r.premiumNome}>{plano.faixa}</h3>
+      <ul className={r.produtoInclui}>{inclui.map((t) => <li key={t}><IconeCheck /> {t}</li>)}</ul>
       <p className={r.premiumDe}>De <s>{reais(o.de)}</s></p>
       <p className={r.premiumPor}><small>por {o.parcelas}x de</small><strong>{reais(o.total / o.parcelas)}</strong><span>sem juros no cartão</span></p>
       <p className={r.premiumAvista}>ou <b>{reais(o.avista)}</b> à vista no Pix</p>
@@ -615,8 +517,61 @@ function CartaoPlano({ plano, onComprar, onVer }: { plano: Plano; onComprar: (p:
         <span className={r.premiumChave} aria-hidden />
         <span>Incluir o anticorpo contra o VSR <small>+ {reais(extra)} por mês · proteção contra a bronquiolite</small></span>
       </label>
-      <button className={r.premiumComprar} onClick={() => onComprar(plano.id, o.id)}>Quero este plano</button>
-      <button className={r.premiumVer} onClick={() => onVer(plano.id, o.id)}>Ver todas as vacinas incluídas</button>
+      <button className={r.premiumComprar} onClick={() => onComprar(plano.id, o.id)}>Colocar na sacola</button>
+      <button className={r.premiumVer} onClick={() => onVer(plano.id, o.id)}>Ver o calendário completo</button>
     </article>
+  );
+}
+
+/** Recurso novo (08/12, "recursos inovadores"): a família põe a data de nascimento e vê a data de cada etapa
+ *  do plano, com o plano que faz mais sentido para a idade. Fica só no aparelho; nada é enviado. */
+function mesesDaIdade(idade: string) {
+  if (/nascer/i.test(idade)) return 0;
+  const m = idade.match(/(\d+)/);
+  return m ? Number(m[1]) : 0;
+}
+function CalendarioBebe() {
+  const [nasc, setNasc] = useState("");
+  const completo = PLANOS.find((p) => p.id === "ate18") ?? PLANOS[0];
+  const d = nasc ? new Date(`${nasc}T12:00:00`) : null;
+  const hoje = new Date();
+  const idadeMeses = d ? (hoje.getFullYear() - d.getFullYear()) * 12 + (hoje.getMonth() - d.getMonth()) - (hoje.getDate() < d.getDate() ? 1 : 0) : null;
+  const sugestao = idadeMeses == null || idadeMeses < 0 ? null
+    : idadeMeses <= 6 ? "Pela idade, o Plano 0 a 18 meses cobre tudo o que vem pela frente, até os reforços de 1 ano."
+    : idadeMeses <= 15 ? "O bebê já passou dos primeiros meses: a Enfermagem confere a carteira e ajusta o plano ao que falta."
+    : "Para essa idade, a Enfermagem monta um calendário sob medida com o que ainda falta.";
+  const fmt = (m: number) => {
+    if (!d) return "";
+    const x = new Date(d); x.setMonth(x.getMonth() + m);
+    return x.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }).replace(".", "");
+  };
+  return (
+    <div className={r.calBebe}>
+      <div className={r.calBebeTopo}>
+        <div>
+          <h3>O calendário do seu bebê</h3>
+          <p>Coloque a data de nascimento e veja quando é cada etapa do plano.</p>
+        </div>
+        <label className={r.calBebeCampo}>
+          Data de nascimento
+          <input type="date" value={nasc} onChange={(e) => setNasc(e.target.value)} max={hoje.toISOString().slice(0, 10)} />
+        </label>
+      </div>
+      {sugestao && <p className={r.calBebeSugestao}><strong>{idadeMeses === 0 ? "Recém-nascido." : `${idadeMeses} ${idadeMeses === 1 ? "mês" : "meses"}.`}</strong> {sugestao}</p>}
+      <ol className={r.calBebeLinha}>
+        {completo.etapas.map((e) => {
+          const m = mesesDaIdade(e.idade);
+          const passou = idadeMeses != null && m < idadeMeses;
+          return (
+            <li key={e.idade} className={passou ? r.calBebePassou : undefined}>
+              <time>{d ? fmt(m) : e.idade}</time>
+              {d && <small>{e.idade}</small>}
+              <span>{e.doses.map((x) => x.nome).join(" · ")}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <p className={r.calBebeNota}>Datas aproximadas, pela recomendação da SBIm. A Enfermagem confirma cada uma conferindo a carteira de vacinação.</p>
+    </div>
   );
 }

@@ -329,7 +329,7 @@
 }
 .barra small { display: block; font-size: 12px; color: #9fb4ec; }
 .barra strong { display: block; font-size: 18px; color: var(--rv-ouro2); }
-.barraBotao { padding: 13px 22px; background: linear-gradient(180deg, var(--rv-turquesa), var(--rv-turquesa2)); color: #fff; font-size: 16px; white-space: nowrap; }
+.barraBotao { display: inline-flex; align-items: center; text-decoration: none; padding: 13px 22px; background: linear-gradient(180deg, var(--rv-turquesa), var(--rv-turquesa2)); color: #fff; font-size: 16px; white-space: nowrap; }
 
 /* ── Vídeos ── */
 .cabecaVideos { margin-bottom: 18px; }
@@ -963,3 +963,197 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 .botaoRosa.botaoRosa { background: #0d2b3a; color: #fff; box-shadow: 0 12px 26px -12px rgba(13,43,58,.7); }
 /* Fotos novas dos planos (08/12): retrato 4:5, o rosto no alto */
 .fotoPlano.fotoPlano { aspect-ratio: 4 / 5; max-height: 420px; object-position: center 20%; }
+
+/* ═══════════ LUXO (08/12, pedido do master: "pais da alta sociedade", "melhor que um site de joias",
+   "tudo organizado e gerando desejo"). Marfim, azul-noite e ouro; títulos em Cormorant Garamond;
+   muito respiro; foto grande; pouca coisa por bloco. ═══════════ */
+.pagina.pagina { background: #fbf9f5; }
+.lxSecao { padding: 110px 0; background: #fbf9f5; }
+.lxSecaoCreme { padding: 100px 0; background: #f4eee3; }
+.lxCabeca { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+.lxEtiqueta, .lxEtiquetaClara {
+  display: inline-flex; align-items: center; gap: 12px; margin: 0 0 18px;
+  font-size: 12px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: #9c7a34;
+}
+.lxEtiqueta span, .lxEtiquetaClara span {
+  font-family: var(--font-display), Georgia, serif; font-size: 15px; letter-spacing: .05em; font-style: italic; font-weight: 500;
+  padding-right: 12px; border-right: 1px solid currentColor;
+}
+.lxEtiquetaClara { color: #e9d5a6; }
+.lxTitulo, .lxTituloClaro, .lxCapaTitulo {
+  font-family: var(--font-display), Georgia, serif; font-weight: 500; letter-spacing: -0.01em; line-height: 1.06;
+  font-size: clamp(36px, 4.6vw, 58px); color: #0d2b3a; margin: 0 0 18px;
+}
+.lxTitulo em, .lxTituloClaro em, .lxCapaTitulo em { font-style: italic; color: #9c7a34; }
+.lxTituloClaro { color: #fff; }
+.lxTituloClaro em { color: #e9d5a6; }
+.lxCapaTitulo { color: #fff; font-size: clamp(42px, 6vw, 78px); margin: 22px 0 18px; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+.lxCapaTitulo em { color: #e9d5a6; }
+.lxSub { font-size: 18px; line-height: 1.65; color: #4f5a60; margin: 0; }
+.lxSubClaro { font-size: 18px; line-height: 1.65; color: rgba(255,255,255,.78); margin: 0; }
+.lxTexto p { font-size: 17px; line-height: 1.8; color: #4f5a60; margin: 0 0 16px; }
+
+.lxDupla { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+.lxDuplaInvertida > figure { order: 2; }
+.lxFoto { margin: 0; position: relative; }
+.lxFoto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; box-shadow: 0 40px 80px -40px rgba(13,43,58,.45); }
+.lxFoto::after { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid #c9a45a; z-index: -1; }
+.lxCitacao {
+  margin: 90px auto 64px; max-width: 860px; text-align: center; padding: 0 20px;
+  font-family: var(--font-display), Georgia, serif; font-style: italic; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.5; color: #0d2b3a;
+}
+.lxCitacao::before { content: ""; display: block; width: 56px; height: 1px; background: #b8913f; margin: 0 auto 28px; }
+.lxPrincipios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid #e3d6bb; }
+.lxPrincipios li { padding: 28px 24px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.lxPrincipios li + li { padding-left: 24px; border-left: 1px solid #e3d6bb; }
+.lxPrincipios strong { font-family: var(--font-display), Georgia, serif; font-weight: 600; font-size: 22px; color: #0d2b3a; }
+.lxPrincipios span { font-size: 15px; line-height: 1.6; color: #5d686e; }
+
+.lxDepoimentos { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.lxDepoimentos li { background: #fff; padding: 30px 28px; border: 1px solid #ebe1cd; display: flex; flex-direction: column; gap: 14px; }
+.lxDepoimentos p { margin: 0; font-family: var(--font-display), Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.5; color: #0d2b3a; }
+.lxDepoimentos small { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: #9c7a34; font-weight: 700; }
+.lxEstrelas { color: #b8913f; letter-spacing: 3px; font-size: 14px; }
+
+.lxBeneficios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 30px; }
+.lxBeneficios li { display: flex; flex-direction: column; gap: 18px; }
+.lxBeneficios img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; transition: transform .6s ease; }
+.lxBeneficios li:hover img { transform: scale(1.02); }
+/* O 13º benefício (formatura) fecha a lista como destaque, na linha toda. */
+.lxBeneficios li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 44px; background: #0d2b3a; padding: 0; }
+.lxBeneficios li:last-child:nth-child(3n + 1) img { width: 58%; aspect-ratio: 3 / 2; flex: none; }
+.lxBeneficios li:last-child:nth-child(3n + 1) > div { padding: 0 44px 0 0; }
+.lxBeneficios.lxBeneficios li:last-child:nth-child(3n + 1) strong { color: #fff; font-size: 32px; }
+.lxBeneficios li:last-child:nth-child(3n + 1) .lxBeneficioTexto { color: rgba(255,255,255,.75); font-size: 16px; }
+.lxBeneficios li > div { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 6px; align-items: baseline; }
+.lxNum { grid-row: span 2; font-family: var(--font-display), Georgia, serif; font-style: italic; font-size: 30px; color: #b8913f; line-height: 1; }
+.lxBeneficios strong { font-family: var(--font-display), Georgia, serif; font-weight: 600; font-size: 23px; color: #0d2b3a; line-height: 1.15; }
+.lxBeneficioTexto { font-size: 15px; line-height: 1.6; color: #5d686e; }
+.lxGel { margin-top: 90px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #0d2b3a; color: #fff; }
+.lxGel img { width: 100%; height: 100%; min-height: 340px; object-fit: cover; }
+.lxGel > div { padding: 56px 52px; align-self: center; }
+.lxGel .lxEtiqueta { color: #e9d5a6; }
+.lxGel h3 { font-family: var(--font-display), Georgia, serif; font-weight: 500; font-size: 38px; line-height: 1.1; margin: 0 0 16px; }
+.lxGel p { margin: 0; font-size: 16.5px; line-height: 1.75; color: rgba(255,255,255,.8); }
+
+.lxLista { list-style: none; margin: 26px 0 34px; padding: 0; display: grid; gap: 0; border-top: 1px solid #e3d6bb; }
+.lxLista li { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid #e3d6bb; font-size: 17px; color: #0d2b3a; }
+.lxLista svg { color: #b8913f; flex: none; }
+.lxBotaoEscuro {
+  display: inline-flex; align-items: center; justify-content: center; padding: 18px 34px; background: #0d2b3a; color: #fff;
+  font-size: 13.5px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; text-decoration: none; border-radius: 0;
+  transition: background .2s;
+}
+.lxBotaoEscuro:hover { background: #163f52; }
+
+/* A loja (planos) */
+.lxLoja { padding: 110px 0 100px; background: radial-gradient(circle at 50% 0%, #163f52 0%, #0d2b3a 55%, #0a2230 100%); color: #fff; }
+.lxAjudaClara { text-align: center; margin: 34px 0 0; color: rgba(255,255,255,.75); font-size: 15.5px; }
+.lxLinkOuro { color: #e9d5a6; font-weight: 700; text-underline-offset: 4px; }
+.lxLoja .premiumInclui { color: rgba(255,255,255,.85); }
+.lxLoja .premiumInclui svg { color: #e9d5a6; }
+.produtoFoto { position: relative; margin: -34px -28px 6px; aspect-ratio: 4 / 3; overflow: hidden; background: #f4eee3; }
+.produtoFoto img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: transform .8s ease; }
+.premiumCartao:hover .produtoFoto img { transform: scale(1.04); }
+.produtoSelo {
+  position: absolute; left: 16px; top: 16px; padding: 7px 12px; background: rgba(13,43,58,.86); color: #e9d5a6;
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700;
+}
+.premiumCartao.premiumCartao { border-radius: 2px; overflow: hidden; padding-top: 34px; border-color: rgba(233,213,166,.35); }
+.premiumDestaque.premiumDestaque { background: linear-gradient(170deg, #12384b 0%, #0d2b3a 100%); }
+.premiumSelo.premiumSelo { top: 14px; left: auto; right: 16px; transform: none; z-index: 2; border-radius: 0; letter-spacing: .2em; }
+.premiumNome.premiumNome { font-family: var(--font-display), Georgia, serif; font-weight: 500; font-size: 38px; letter-spacing: 0; }
+.premiumPor.premiumPor strong { font-family: var(--font-display), Georgia, serif; font-weight: 600; font-size: 48px; }
+.premiumComprar.premiumComprar, .premiumVsr.premiumVsr { border-radius: 0; }
+.premiumComprar.premiumComprar { letter-spacing: .16em; text-transform: uppercase; font-size: 13.5px; min-height: 56px; }
+.produtoInclui { list-style: none; margin: 4px 0 6px; padding: 0; text-align: left; display: grid; gap: 7px; }
+.produtoInclui li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #4f5a60; }
+.premiumDestaque .produtoInclui li { color: rgba(255,255,255,.82); }
+.produtoInclui svg { color: #b8913f; flex: none; margin-top: 2px; }
+
+/* Calendário do seu bebê (recurso novo: a mãe põe a data de nascimento e vê as datas de cada vacina) */
+.calBebe { margin: 64px auto 0; max-width: 980px; background: #fbf9f5; color: #0d2b3a; padding: 44px 44px 36px; }
+.calBebeTopo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 30px; }
+.calBebeTopo h3 { font-family: var(--font-display), Georgia, serif; font-weight: 500; font-size: 34px; margin: 0 0 6px; line-height: 1.1; }
+.calBebeTopo p { margin: 0; color: #5d686e; font-size: 15.5px; max-width: 440px; }
+.calBebeCampo { display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #9c7a34; }
+.calBebeCampo input { font: inherit; font-size: 17px; letter-spacing: 0; text-transform: none; color: #0d2b3a; padding: 13px 14px; border: 1px solid #d9c79c; background: #fff; border-radius: 0; min-width: 220px; }
+.calBebeSugestao { margin: 22px 0 0; padding: 16px 18px; background: #f4eee3; font-size: 15.5px; line-height: 1.5; }
+.calBebeSugestao strong { color: #0d2b3a; }
+.calBebeLinha { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0; border-top: 1px solid #e3d6bb; }
+.calBebeLinha li { padding: 18px 16px 16px 0; border-bottom: 1px solid #e3d6bb; }
+.calBebeLinha time { display: block; font-family: var(--font-display), Georgia, serif; font-size: 22px; font-weight: 600; }
+.calBebeLinha small { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #9c7a34; font-weight: 700; margin: 2px 0 6px; }
+.calBebeLinha span { font-size: 14px; color: #5d686e; line-height: 1.45; }
+.calBebePassou { opacity: .45; }
+.calBebeNota { margin: 18px 0 0; font-size: 13px; color: #7a858a; }
+
+@media (max-width: 900px) {
+  .lxSecao, .lxSecaoCreme, .lxLoja { padding: 72px 0; }
+  .lxDupla { grid-template-columns: 1fr; gap: 44px; }
+  .lxDuplaInvertida > figure { order: 0; }
+  .lxFoto img { aspect-ratio: 4 / 3; }
+  .lxFoto::after { inset: 12px -10px -12px 10px; }
+  .lxPrincipios { grid-template-columns: 1fr 1fr; }
+  .lxPrincipios li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .lxDepoimentos { grid-template-columns: 1fr; }
+  .lxBeneficios { grid-template-columns: 1fr 1fr; gap: 34px 18px; }
+  .lxGel { grid-template-columns: 1fr; }
+  .lxGel > div { padding: 34px 24px 38px; }
+  .calBebe { padding: 30px 20px 26px; margin-top: 44px; }
+}
+@media (max-width: 560px) {
+  .lxBeneficios { grid-template-columns: 1fr; }
+  .lxBeneficios li:last-child:nth-child(3n + 1) { flex-direction: column; gap: 18px; padding-bottom: 24px; }
+  .lxBeneficios li:last-child:nth-child(3n + 1) img { width: 100%; }
+  .lxBeneficios li:last-child:nth-child(3n + 1) > div { padding: 0 22px; }
+  .lxPrincipios { grid-template-columns: 1fr; }
+  .lxPrincipios li, .lxPrincipios li + li { padding: 20px 0 0; border-left: 0; }
+  .lxCabeca { margin-bottom: 36px; }
+  .premiumNome.premiumNome { font-size: 32px; }
+  .premiumPor.premiumPor strong { font-size: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .lxBeneficios img, .produtoFoto img { transition: none; } }
+@media (max-width: 900px) { .lxCapaTitulo { font-size: 40px; margin-top: 14px; } }
+/* Títulos em serifa vencem a regra geral ".pagina h2" */
+.pagina.pagina .lxTitulo, .pagina.pagina .lxTituloClaro, .pagina.pagina .lxCapaTitulo, .pagina.pagina .lxGel h3, .pagina.pagina .calBebeTopo h3, .pagina.pagina .premiumNome { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; letter-spacing: -0.005em; }
+.pagina.pagina .lxCapaTitulo, .pagina.pagina .lxTitulo, .pagina.pagina .lxTituloClaro { font-weight: 500; }
+.lxAbas { display: flex; justify-content: center; gap: 0; margin: 0 auto 40px; border-bottom: 1px solid #e3d6bb; max-width: 560px; }
+.lxAba, .lxAbaAtiva { flex: 1; border: 0; background: none; padding: 16px 10px; font: inherit; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: #8a9499; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.lxAbaAtiva { color: #0d2b3a; border-bottom-color: #b8913f; }
+.lxCalendario { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+.lxCalendario > li { padding: 22px 0; border-bottom: 1px solid #e8dfcc; break-inside: avoid; }
+.lxIdade { display: block; font-family: var(--font-display), Georgia, serif; font-style: italic; font-size: 24px; color: #9c7a34; margin-bottom: 8px; }
+.lxCalendario ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lxCalendario ul li { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #0d2b3a; }
+.lxCalendario ul li em { font-style: normal; color: #7a858a; font-size: 13px; }
+.lxCalendario ul li b { font-weight: 600; white-space: nowrap; color: #5d686e; }
+.lxResumoPlano { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 26px 30px; background: #f4eee3; }
+.lxResumoPlano p { margin: 0; font-size: 17px; color: #0d2b3a; }
+.lxResumoPlano s { color: #8a9499; }
+.lxPassos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid #e3d6bb; }
+.lxPassos li { padding: 30px 26px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.lxPassos li + li { padding-left: 26px; border-left: 1px solid #e3d6bb; }
+.lxPassos span { font-family: var(--font-display), Georgia, serif; font-style: italic; font-size: 34px; color: #b8913f; line-height: 1; }
+.lxPassos strong { font-family: var(--font-display), Georgia, serif; font-weight: 600; font-size: 23px; color: #0d2b3a; }
+.lxPassos small { font-size: 15px; line-height: 1.6; color: #5d686e; }
+.lxNotaPreco { margin: 40px 0 0; text-align: center; font-size: 13.5px; color: #7a858a; }
+@media (max-width: 900px) {
+  .lxCalendario { grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  .lxPassos { grid-template-columns: 1fr 1fr; }
+  .lxPassos li:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 560px) {
+  .lxCalendario, .lxPassos { grid-template-columns: 1fr; }
+  .lxPassos li, .lxPassos li + li { padding: 22px 0 0; border-left: 0; }
+  .lxResumoPlano { padding: 22px 18px; }
+  .lxResumoPlano .lxBotaoEscuro { width: 100%; }
+}
+/* SBIm, dúvidas e chamada final no mesmo acabamento */
+.sbimPilares.sbimPilares li { border-radius: 0; background: #0d2b3a; }
+.sbimGrade.sbimGrade a { border-radius: 0; box-shadow: none; border-color: #e3d6bb; }
+.sbimSigla.sbimSigla { border-radius: 0; background: #0d2b3a; color: #e9d5a6; font-family: var(--font-display), Georgia, serif; font-size: 17px; }
+.sbimDocs.sbimDocs { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: #9c7a34; margin-top: 56px; }
+.faq.faq details { border-radius: 0; background: #fff; border-color: #e8dfcc; }
+.final.final { background: radial-gradient(circle at 50% 0%, #163f52 0%, #0d2b3a 60%); padding: 110px 0; }
+.final.final p { color: rgba(255,255,255,.78); }
