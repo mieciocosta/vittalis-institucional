@@ -549,3 +549,15 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 .final .botaoClaro { background: transparent; color: #fff; border-color: #fff; }
 .final .botaoClaro:hover { background: rgba(255, 255, 255, 0.1); }
 .legal a { color: inherit; }
+
+/* Acertos do celular (07/12): capa e cuidado mais compactos; fotos sempre 3:2 */
+.heroFoto, .seguranca img { aspect-ratio: 3 / 2; object-fit: cover; }
+@media (max-width: 639px) {
+  .heroConfianca { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 13px; }
+  .heroBotoes > * { flex: 1 1 100%; }
+  .cuidado { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cuidado li { padding: 14px; border-radius: 16px; }
+  .cuidado strong { font-size: 15px; line-height: 1.25; }
+  .cuidado li > span:last-child { font-size: 13.5px; }
+  .cuidadoIcone { width: 40px; height: 40px; font-size: 20px; }
+}
