@@ -115,7 +115,9 @@ export function Revista() {
             <ul className={r.heroConfianca}>
               <li>✓ Vacinação humanizada desde 2019</li>
               <li>✓ Na clínica ou em casa</li>
+              <li>✓ A Enfermagem confere a carteira antes</li>
               <li>✓ Pix ou cartão em até 10x</li>
+              <li>🔒 Seus dados protegidos (LGPD)</li>
             </ul>
           </div>
           <img src="/images/revista/hero.webp" alt="Enfermeira atendendo mãe e bebê em casa" className={r.heroFoto} width={1200} height={800} fetchPriority="high" />
