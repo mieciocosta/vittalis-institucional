@@ -61,6 +61,16 @@ const JORNADA = [
   { marco: "Hoje", titulo: "Toda a família", texto: "Consultas médicas, atendimento multidisciplinar e terapias, além das vacinas.", foto: "/images/revista/beneficio-clinica.webp", alt: "A clínica Vittalis" },
 ];
 
+/* Pediatria e Neuropediatria em destaque na seção de serviços (08/12). Fotos das landing pages. */
+const SV_MEDICOS = [
+  { slug: "pediatria", area: "👶 Pediatria", selo: "Acompanha o plano", titulo: "Cada fase do crescimento, com quem conhece o seu bebê", foto: "/images/otim/inicio_hero.webp", alt: "Pediatra da Vittalis com um bebê",
+    texto: "Consultas sem pressa, do recém-nascido ao adolescente, junto com o calendário de vacinas.",
+    itens: ["Puericultura completa", "Crescimento e marcos do desenvolvimento", "Alimentação, sono e rotina"] },
+  { slug: "neuropediatria", area: "🧠 Neuropediatria", selo: "Desenvolvimento", titulo: "Fala, movimentos e comportamento acompanhados de perto", foto: "/images/otim/n_neuropediatria.webp", alt: "Neuropediatra da Vittalis atendendo uma criança",
+    texto: "A médica ouve a história da família, avalia a criança e explica os próximos passos.",
+    itens: ["Avaliação do desenvolvimento", "Atraso na fala, sono e crises", "Terapias no mesmo endereço"] },
+];
+
 export function Revista() {
   const [planoId, setPlanoId] = useState<Plano["id"]>("ate9");
   const [opcaoId, setOpcaoId] = useState<Opcao["id"]>("essencial");
@@ -422,18 +432,45 @@ export function Revista() {
                 </div>
               </div>
             </article>
+          </div>
+
+          {/* 08/12, "coloca em evidência Pediatra e Neuropediatra, já que trata de plano vacinal": os dois médicos
+              que acompanham o bebê do plano ganham vitrine própria, com as fotos das landing pages. */}
+          <div className={r.svMedicosCabeca}>
+            <span>✦ Para o bebê do Plano Vacinal</span>
+            <h3>Quem cuida do seu bebê <em>além da vacina</em></h3>
+          </div>
+          <div className={r.svMedicos}>
+            {SV_MEDICOS.map((m) => (
+              <Link key={m.slug} href={`/${m.slug}`} className={r.svMedico}>
+                <div className={r.svMedicoFoto}>
+                  <img src={m.foto} alt={m.alt} loading="lazy" />
+                  <span className={r.svSelo}>{m.selo}</span>
+                </div>
+                <div className={r.svMedicoTexto}>
+                  <p className={r.svArea}>{m.area}</p>
+                  <h4>{m.titulo}</h4>
+                  <p>{m.texto}</p>
+                  <ul>{m.itens.map((i) => <li key={i}>{i}</li>)}</ul>
+                  <span className={r.svMedicoBotao}>Conhecer a {m.area.replace(/^\S+ /, "")} →</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className={r.svGrade}>
             <article className={r.svCartao}>
-              <img src="/images/pediatria_02.jpg" alt="Pediatra examinando uma criança sorridente" loading="lazy" width={1536} height={864} />
+              <img src="/images/otim/clinica_geral_01.webp" alt="Consulta médica na Vittalis" loading="lazy" />
               <div className={r.svVeu} />
               <div className={r.svTexto}>
-                <p className={r.svArea}>🩺 Consultas médicas</p>
+                <p className={r.svArea}>🩺 Outras consultas médicas</p>
                 <h3>Especialistas que <em>acolhem</em></h3>
                 <p>Consultas particulares, com tempo para ouvir a sua família.</p>
-                <div className={r.svBotoes}>{getByCategory("medica").map((e) => <Link key={e.slug} href={`/${e.slug}`}>{e.name}</Link>)}</div>
+                <div className={r.svBotoes}>{getByCategory("medica").filter((e) => e.slug !== "pediatria" && e.slug !== "neuropediatria").map((e) => <Link key={e.slug} href={`/${e.slug}`}>{e.name}</Link>)}</div>
               </div>
             </article>
             <article className={r.svCartao}>
-              <img src="/images/psicologia_infantil_01.jpg" alt="Terapeuta brincando com uma criança no tapete" loading="lazy" width={2752} height={1536} />
+              <img src="/images/otim/n_desenvolvimento_infantil.webp" alt="Terapeuta da Vittalis brincando com uma criança" loading="lazy" />
               <div className={r.svVeu} />
               <div className={r.svTexto}>
                 <p className={r.svArea}>🧩 Terapias</p>
