@@ -49,4 +49,7 @@ export type ConteudoLP = {
   formulario: { legenda: string; opcoes: string[]; /** "{x}" vira a opção escolhida. */ frase: string };
 
   seo: { titulo: string; descricao: string; palavras: string[]; especialidade: string };
+
+  /** Visual premium (azul-noite e ouro, títulos na Cormorant). 08/12, começou na Psicologia Infantil. */
+  premium?: boolean;
 };

@@ -1915,3 +1915,9 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
   .svMedicoBotao { align-self: stretch; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .svMedico, .svMedicoFoto img { transition: none; } }
+/* 08/12, "aparecer mais a imagem, ofuscou muito": o véu do cartão da vacinação fica só embaixo à esquerda. */
+@media (min-width: 901px) {
+  .svGrande { align-items: flex-end; min-height: 560px; }
+  .svGrande .svVeu { background: linear-gradient(0deg, rgba(9, 28, 38, .9) 0%, rgba(9, 28, 38, .55) 28%, rgba(9, 28, 38, 0) 55%), linear-gradient(90deg, rgba(9, 28, 38, .45) 0%, rgba(9, 28, 38, 0) 45%); }
+  .svGrande .svTexto { max-width: 700px; }
+}

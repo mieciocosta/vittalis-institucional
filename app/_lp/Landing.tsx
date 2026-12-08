@@ -47,7 +47,7 @@ export function Landing({ c }: { c: ConteudoLP }) {
   );
 
   return (
-    <div className={`${s.pagina} ${fonteTitulos.variable}`}>
+    <div className={`${s.pagina} ${fonteTitulos.variable} ${c.premium ? s.premium : ""}`}>
       <meta name="color-scheme" content="only light" />
 
       <header className={s.topo}>

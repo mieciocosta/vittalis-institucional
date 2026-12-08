@@ -11,6 +11,7 @@ const MSG = `Olá! Vim pelo site da Vittalis e ${BASE}`;
 
 export const C: ConteudoLP = {
   slug: "psicologia-infantil",
+  premium: true,
   nome: "Psicologia Infantil",
   quem: "a psicóloga infantil",
   botaoCurto: "Falar com a psicóloga",
