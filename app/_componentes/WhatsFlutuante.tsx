@@ -21,6 +21,8 @@ const PAGINAS_COM_BARRA = [
   // 02/12: landings do Google no modelo da fono (app/_lp), todas com barra fixa.
   "terapia-ocupacional-infantil", "psicologia-infantil", "psicopedagogia", "neuropsicologia",
   "psicologia-aba", "dermatologia", "nutricao-infantil", "fisioterapia-infantil",
+  // 07/12: revista do Plano Vacinal, com barra fixa de contratar.
+  "revista-plano-vacinal",
 ];
 
 function destino(caminho: string) {
