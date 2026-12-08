@@ -6,7 +6,7 @@ import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { BRAND } from "@/lib/brand";
 import { ENDERECO, WHATSAPP_EXIBICAO } from "@/lib/config/contato";
 import {
-  AMPLIACAO, API_LOJA, BENEFICIOS, BRINCO, CHAMADA_FINAL, CUIDADO, FAQ, GEL, HERO, HISTORIA, PASSOS, PLANOS, PRINCIPIOS, SEGURANCA, avista, reais,
+  AMPLIACAO, API_LOJA, BENEFICIOS, BRINCO, CHAMADA_FINAL, CUIDADO, FAQ, GEL, HERO, HISTORIA, PASSOS, PLANOS, PRINCIPIOS, SEGURANCA, reais,
   type ItemCarrinho, type Opcao, type Plano,
 } from "@/lib/content/revistaPlano";
 import { NotaGoogle, VIDEOS, VideosFamilias } from "../_landing-vacinas/ProvaSocial";
@@ -111,33 +111,49 @@ export function Revista() {
             <a href="#duvidas">Dúvidas</a>
           </div>
           <button className={r.topoCarrinho} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }} aria-label="Abrir o carrinho">
-            🛒{qtdCarrinho > 0 && <b>{qtdCarrinho}</b>}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2.5 3.5h2.6l2.4 11.2h11l2-8H6.4" /></svg>{qtdCarrinho > 0 && <b>{qtdCarrinho}</b>}
           </button>
         </div>
       </nav>
 
       {/* ── CAPA (texto e imagem gerados no ChatGPT, pedido do master) ── */}
-      <header className={r.hero}>
-        <div className={r.heroDentro}>
-          <div className={r.heroTexto}>
-            <p className={r.heroSelo}>📖 Revista Plano Vacinal · Edição 2026</p>
-            <h1 className={r.heroTitulo}>{HERO.titulo}</h1>
-            <p className={r.heroSub}>{HERO.subtitulo}</p>
-            <div className={r.heroBotoes}>
-              <a href="#escolha" className={r.botaoOuro}>Ver os planos e valores</a>
-              <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero falar com a Enfermagem." slug={SLUG} nomeCampanha="Revista: capa" className={r.botaoClaro}>
-                👩‍⚕️ Falar com a Enfermagem
+      <header className={r.capaImpacto}>
+        {/* 08/12, pedido do master: "quero uma imagem de impacto", "quero vídeos" e "a página precisa vender por si só" */}
+        <img src="/images/revista/hero.webp" alt="Duas vacinadoras da Vittalis atendendo mãe e bebê em casa" className={r.capaImpactoFoto} width={1200} height={800} fetchPriority="high" />
+        <div className={r.capaImpactoVeu} />
+        <div className={r.capaImpactoDentro}>
+          <div className={r.capaImpactoTexto}>
+            <p className={r.capaImpactoSelo}>Promoção de dezembro · Plano Vacinal do bebê</p>
+            <h1 className={r.capaImpactoTitulo}>Todas as vacinas do seu bebê, <em>com menos dor</em> e sem sair de casa</h1>
+            <p className={r.capaImpactoSub}>{HERO.subtitulo}</p>
+            <div className={r.ofertas}>
+              {PLANOS.map((p) => {
+                const o = p.opcoes.find((x) => x.id === "essencial") ?? p.opcoes[0];
+                const de = o.de;
+                return (
+                  <a key={p.id} href="#escolha" className={r.oferta}>
+                    <span className={r.ofertaFaixa}>Plano {p.faixa}</span>
+                    <span className={r.ofertaDe}>De <s>{reais(de)}</s> por</span>
+                    <strong className={r.ofertaPor}>{o.parcelas}x {reais(o.total / o.parcelas)}</strong>
+                    <span className={r.ofertaAvista}>ou {reais(o.avista)} à vista</span>
+                  </a>
+                );
+              })}
+            </div>
+            <div className={r.capaImpactoBotoes}>
+              <a href="#escolha" className={r.capaBotaoPrincipal}>Escolher meu plano</a>
+              <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero falar com a Enfermagem." slug={SLUG} nomeCampanha="Revista: capa" className={r.capaBotaoWhats}>
+                <IconeWhats /> Falar com a Enfermagem
               </LinkWhatsOrigem>
             </div>
-            <ul className={r.heroConfianca}>
-              <li>✓ Vacinação humanizada desde 2019</li>
-              <li>✓ Na clínica ou em casa</li>
-              <li>✓ A Enfermagem confere a carteira antes</li>
-              <li>✓ Pix ou cartão em até 10x</li>
-              <li>🔒 Seus dados protegidos (LGPD)</li>
+            <ul className={r.capaSelos}>
+              <li><IconeCheck /> 2 vacinadoras, menos dor</li>
+              <li><IconeCheck /> Na clínica ou em casa</li>
+              <li><IconeCheck /> Desde 2019 em São Luís</li>
+              <li><IconeCheck /> 4,9 no Google</li>
             </ul>
           </div>
-          <img src="/images/revista/hero.webp" alt="Enfermeira atendendo mãe e bebê em casa" className={r.heroFoto} width={1200} height={800} fetchPriority="high" />
+          <VideosCapa />
         </div>
       </header>
 
@@ -156,12 +172,13 @@ export function Revista() {
           <div className={r.escolhaGrade}>
             {PLANOS.flatMap((p) => p.opcoes.map((o) => ({ p, o }))).map(({ p, o }) => (
               <article key={`${p.id}-${o.id}`} className={`${r.escolhaCartao} ${o.id === "maxima" ? r.escolhaMax : ""}`}>
-                {o.id === "maxima" && <span className={r.escolhaSelo}>🛡️ Proteção mais completa</span>}
-                <p className={r.escolhaFaixa}>{p.id === "ate9" ? "👶" : "🧒"} Plano {p.faixa}</p>
+                {o.id === "maxima" && <span className={r.escolhaSelo}>Proteção mais completa</span>}
+                <p className={r.escolhaFaixa}>Plano {p.faixa}</p>
                 <h3>{o.nome}</h3>
                 <p className={r.escolhaDetalhe}>{o.detalhe}</p>
-                <p className={r.escolhaPreco}><small>em até {o.parcelas}x sem juros de</small><strong>{reais(o.total / o.parcelas)}</strong><span>ou {reais(o.total)} no total</span><em className={r.avista}>{reais(avista(o.total))} à vista · 10% off</em></p>
-                <button className={r.escolhaComprar} onClick={() => colocarDireto(p.id, o.id)}>🛒 Quero este</button>
+                <p className={r.precoDe}>De <s>{reais(o.de)}</s> por</p>
+                <p className={r.escolhaPreco}><small>em até {o.parcelas}x sem juros de</small><strong>{reais(o.total / o.parcelas)}</strong><span>ou {reais(o.total)} no total</span><em className={r.avista}>{reais(o.avista)} à vista</em></p>
+                <button className={r.escolhaComprar} onClick={() => colocarDireto(p.id, o.id)}>Quero este</button>
                 <button className={r.escolhaVer} onClick={() => verCalendario(p.id, o.id)}>Ver o calendário de vacinas ↓</button>
               </article>
             ))}
@@ -296,10 +313,10 @@ export function Revista() {
                   <small>{o.detalhe}</small>
                 </span>
                 <span className={r.opcaoValor}>
-                  <small>Investimento total</small>
+                  <small>De <s>{reais(o.de)}</s> por</small>
                   <strong>{reais(o.total)}</strong>
                   <span className={r.parcela}>em até {o.parcelas}x sem juros de {reais(o.total / o.parcelas)}</span>
-                  <span className={r.avista}>ou {reais(avista(o.total))} à vista (10% off)</span>
+                  <span className={r.avista}>ou {reais(o.avista)} à vista</span>
                 </span>
               </button>
             ))}
@@ -309,9 +326,9 @@ export function Revista() {
 
           <div className={r.contratar}>
             <p className={r.escolhido}>
-              Você escolheu: <strong>Plano {plano.faixa} · {opcao.nome}</strong> · {reais(opcao.total)} em até {opcao.parcelas}x de {reais(opcao.total / opcao.parcelas)} ou {reais(avista(opcao.total))} à vista
+              Você escolheu: <strong>Plano {plano.faixa} · {opcao.nome}</strong> · {reais(opcao.total)} em até {opcao.parcelas}x de {reais(opcao.total / opcao.parcelas)} ou {reais(opcao.avista)} à vista
             </p>
-            <button className={r.botaoContratar} onClick={colocarNoCarrinho}>🛒 Colocar no carrinho</button>
+            <button className={r.botaoContratar} onClick={colocarNoCarrinho}>Colocar no carrinho</button>
             <LinkWhatsOrigem mensagem={mensagemDuvida(plano, opcao)} slug={SLUG} nomeCampanha={`Revista: dúvida ${plano.faixa}`} className={r.botaoAjuda}>
               👩‍⚕️ Tirar dúvida com a Enfermagem
             </LinkWhatsOrigem>
@@ -429,7 +446,7 @@ export function Revista() {
           <h2>{CHAMADA_FINAL.titulo}</h2>
           <p>{CHAMADA_FINAL.texto}</p>
           <div className={r.finalBotoes}>
-            <a href="#planos" className={r.botaoOuro}>🛒 Escolher o plano</a>
+            <a href="#planos" className={r.botaoOuro}>Escolher o plano</a>
             <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero ajuda da Enfermagem pra escolher o plano." slug={SLUG} nomeCampanha="Revista: chamada final" className={r.botaoClaro}>
               👩‍⚕️ Pedir ajuda à Enfermagem
             </LinkWhatsOrigem>
@@ -452,13 +469,13 @@ export function Revista() {
       <div className={r.barra}>
         {qtdCarrinho > 0 ? (
           <>
-            <span><small>🛒 {qtdCarrinho === 1 ? "1 plano no carrinho" : `${qtdCarrinho} planos no carrinho`}</small><strong>{reais(totalCarrinho(carrinho))}</strong></span>
+            <span><small>{qtdCarrinho === 1 ? "1 plano no carrinho" : `${qtdCarrinho} planos no carrinho`}</small><strong>{reais(totalCarrinho(carrinho))}</strong></span>
             <button className={r.barraBotao} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }}>Ver carrinho</button>
           </>
         ) : (
           <>
             <span><small>Plano {plano.faixa}</small><strong>{opcao.parcelas}x {reais(opcao.total / opcao.parcelas)}</strong></span>
-            <button className={r.barraBotao} onClick={colocarNoCarrinho}>🛒 Colocar no carrinho</button>
+            <button className={r.barraBotao} onClick={colocarNoCarrinho}>Colocar no carrinho</button>
           </>
         )}
       </div>
@@ -473,5 +490,40 @@ export function Revista() {
         />
       )}
     </main>
+  );
+}
+
+function IconeWhats() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.9Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z" />
+    </svg>
+  );
+}
+
+function IconeCheck() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+  );
+}
+
+/** Vídeos reais de vacinação passando um atrás do outro na capa (08/12, "quero vídeos"). */
+const VIDEOS_CAPA = [
+  { src: "/videos/vacinacao-crianca.mp4", poster: "/videos/vacinacao-crianca.jpg", legenda: "2 vacinadoras, menos dor" },
+  { src: "/videos/vacinacao-em-casa.mp4", poster: "/videos/vacinacao-em-casa.jpg", legenda: "Vacinação em casa" },
+  { src: "/videos/vacinacao-plano-vacinal.mp4", poster: "/videos/vacinacao-plano-vacinal.jpg", legenda: "Tudo planejado" },
+  { src: "/videos/vacinacao-clinica.mp4", poster: "/videos/vacinacao-clinica.jpg", legenda: "Na clínica" },
+];
+
+function VideosCapa() {
+  const [i, setI] = useState(0);
+  const v = VIDEOS_CAPA[i];
+  const proximo = () => setI((x) => (x + 1) % VIDEOS_CAPA.length);
+  return (
+    <div className={r.capaVideo}>
+      <video key={v.src} src={v.src} poster={v.poster} autoPlay muted playsInline preload="metadata" onEnded={proximo} onError={proximo} aria-label={v.legenda} />
+      <span className={r.capaVideoLegenda}>{v.legenda}</span>
+      <button className={r.capaVideoProximo} onClick={proximo} aria-label="Próximo vídeo">›</button>
+    </div>
   );
 }

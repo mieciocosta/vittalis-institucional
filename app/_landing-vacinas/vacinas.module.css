@@ -239,3 +239,5 @@
 header.topoFixo { position: sticky; top: 0; z-index: 40; }
 .atalhos { top: 82px; }
 @media (max-width: 760px) { .atalhos { top: 78px; } }
+.planoDe { margin: 0; font-size: 14px; color: #6b7f88; }
+.planoDe s { font-weight: 700; color: #8a9ba3; }

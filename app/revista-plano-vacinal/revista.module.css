@@ -699,3 +699,60 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 .escolhaPreco { margin-bottom: 14px; }
 /* 10% à vista (08/12, pedido do master) */
 .avista { display: block; font-style: normal; margin-top: 4px; font-size: 13.5px; font-weight: 800; color: #0f7a43; }
+/* Valor normal riscado (08/12, pedido do master) */
+.precoDe { margin: 8px 0 0; font-size: 14px; color: #6b7f88; }
+.precoDe s { font-weight: 700; color: #8a9ba3; }
+/* Carrinho do topo sem emoji, no desenho da loja (08/12: "esse carrinho está feio") */
+.topoCarrinho {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  background: #fff; border: 1.5px solid #cfe6ea; color: var(--rv-marinho, #12576e); box-shadow: 0 6px 16px rgba(18, 87, 110, 0.1);
+}
+.topoCarrinho:hover { border-color: #0e8a91; color: #0e8a91; }
+.topoCarrinho b { background: #e2587f; color: #fff; }
+
+/* ═══ Capa de impacto (08/12, pedidos do master: "imagem de impacto", "quero vídeos", "vender por si só") ═══ */
+.capaImpacto { position: relative; overflow: hidden; background: #0a3a45; color: #fff; }
+.capaImpactoFoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 35%; }
+.capaImpactoVeu { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 46, 56, 0.92) 0%, rgba(6, 46, 56, 0.75) 42%, rgba(6, 46, 56, 0.2) 75%, rgba(6, 46, 56, 0.05) 100%); }
+.capaImpactoDentro { position: relative; max-width: 1180px; margin: 0 auto; padding: 72px 20px 64px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; min-height: min(88vh, 760px); }
+.capaImpactoTexto { max-width: 640px; align-self: center; }
+.capaImpactoSelo { display: inline-block; margin: 0; padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 800; letter-spacing: .02em; background: #e2587f; color: #fff; }
+.capaImpactoTitulo { font-family: var(--fonte-ped), "Plus Jakarta Sans", var(--font-body), sans-serif; font-weight: 800; font-size: clamp(36px, 5.4vw, 64px); line-height: 1.04; letter-spacing: -0.03em; margin: 18px 0 14px; color: #fff; text-shadow: 0 2px 16px rgba(0, 0, 0, .35); }
+.capaImpactoTitulo em { font-style: normal; color: #6fe6ec; }
+.capaImpactoSub { font-size: 18px; line-height: 1.55; color: rgba(255, 255, 255, .9); margin: 0 0 22px; }
+.ofertas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+.oferta { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border-radius: 20px; background: rgba(255, 255, 255, .97); color: #10394a; text-decoration: none; box-shadow: 0 14px 34px rgba(0, 0, 0, .25); transition: transform .15s; }
+.oferta:hover { transform: translateY(-3px); }
+.ofertaFaixa { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #0e8a91; }
+.ofertaDe { font-size: 14px; color: #6b7f88; }
+.ofertaDe s { font-weight: 700; }
+.ofertaPor { font-family: var(--fonte-ped), "Plus Jakarta Sans", var(--font-body), sans-serif; font-size: 30px; font-weight: 800; line-height: 1.1; color: #12576e; }
+.ofertaAvista { font-size: 14.5px; font-weight: 800; color: #0f7a43; }
+.capaImpactoBotoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.capaBotaoPrincipal { display: inline-flex; align-items: center; justify-content: center; padding: 17px 30px; border-radius: 999px; background: #e2587f; color: #fff; font-weight: 800; font-size: 17px; text-decoration: none; box-shadow: 0 12px 28px rgba(226, 88, 127, .4); }
+.capaBotaoPrincipal:hover { filter: brightness(1.05); }
+.capaBotaoWhats { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 26px; border-radius: 999px; background: linear-gradient(135deg, #25d366, #128c4a); color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; }
+.capaSelos { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.capaSelos li { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 700; color: #fff; }
+.capaSelos svg { color: #6fe6ec; }
+.capaVideo { position: relative; width: 230px; aspect-ratio: 9 / 16; border-radius: 26px; overflow: hidden; border: 4px solid #fff; box-shadow: 0 24px 50px rgba(0, 0, 0, .35); background: #0a3a45; }
+.capaVideo video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.capaVideoLegenda { position: absolute; left: 12px; right: 50px; bottom: 12px; font-weight: 800; font-size: 14px; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+.capaVideoProximo { position: absolute; right: 10px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); color: #12576e; font-size: 22px; line-height: 1; cursor: pointer; }
+@media (max-width: 900px) {
+  .capaImpactoDentro { grid-template-columns: 1fr; padding: 260px 16px 36px; min-height: 0; gap: 22px; }
+  .capaImpactoFoto { height: 440px; object-position: 62% 30%; }
+  .capaImpactoVeu { background: linear-gradient(180deg, rgba(6, 46, 56, 0) 20%, rgba(6, 46, 56, .85) 48%, #0a3a45 62%); }
+  .capaImpactoSub { font-size: 16px; }
+  .ofertaPor { font-size: 24px; }
+  .oferta { padding: 14px; }
+  .capaImpactoBotoes > * { flex: 1 1 100%; }
+  .capaVideo { width: 100%; max-width: 360px; aspect-ratio: 4 / 5; justify-self: center; }
+}
+@media (max-width: 900px) {
+  .capaImpactoFoto { height: 360px; object-position: 55% 25%; }
+  .capaImpactoVeu { background: linear-gradient(180deg, rgba(6, 46, 56, 0) 0px, rgba(6, 46, 56, 0) 200px, rgba(6, 46, 56, .9) 330px, #0a3a45 360px); }
+  .capaImpactoDentro { padding-top: 300px; }
+  .capaImpactoTitulo { font-size: 34px; margin-top: 14px; }
+  .capaImpactoSelo { font-size: 12.5px; }
+}

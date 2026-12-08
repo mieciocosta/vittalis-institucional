@@ -17,7 +17,8 @@
 
 export type Dose = { nome: string; valor?: number; nota?: string; soMaxima?: boolean };
 export type Etapa = { idade: string; doses: Dose[] };
-export type Opcao = { id: "maxima" | "essencial"; nome: string; detalhe: string; total: number; parcelas: number };
+/** `de` = valor normal (riscado); `total` = valor da promoção no cartão; `avista` = valor da promoção à vista. */
+export type Opcao = { id: "maxima" | "essencial"; nome: string; detalhe: string; de: number; total: number; avista: number; parcelas: number };
 export type Plano = {
   id: "ate9" | "ate18";
   faixa: string;
@@ -56,9 +57,17 @@ const DE_12_A_18: Etapa[] = [
   { idade: "18 meses", doses: [{ nome: "Influenza", valor: 170 }, { nome: "Hepatite A", valor: 280 }] },
 ];
 
-const opcoes = (maxima: number, essencial: number): Opcao[] => [
-  { id: "maxima", nome: "Proteção Máxima", detalhe: "com o anticorpo contra o VSR", total: maxima, parcelas: 10 },
-  { id: "essencial", nome: "Proteção Essencial", detalhe: "sem o anticorpo contra o VSR", total: essencial, parcelas: 10 },
+// 08/12, pedido do master: os valores da revista viram o valor NORMAL (riscado) e a promoção é
+// "0 a 9 meses: R$ 6.000 à vista ou R$ 6.500 no crédito em até 10x sem juros; 0 a 18 meses: R$ 9.000
+// à vista ou R$ 9.500 no crédito" (a Essencial); a Máxima soma o anticorpo do VSR com o valor da promoção.
+// Mudou aqui, mude também backend/src/routes/lojaPlano.js do VittaHub.
+// A Máxima é a Essencial + o anticorpo contra o VSR com o valor da promoção dele (o mesmo da loja da /vacinas,
+// R$ 3.599 no cartão e 10% a menos à vista), arredondado para reais inteiros.
+const VSR_CREDITO = 3599;
+const VSR_AVISTA = Math.round(VSR_CREDITO * 0.9);
+const opcoes = (deMaxima: number, deEssencial: number, credito: number, aVista: number): Opcao[] => [
+  { id: "maxima", nome: "Proteção Máxima", detalhe: "com o anticorpo contra o VSR", de: deMaxima, total: credito + VSR_CREDITO, avista: aVista + VSR_AVISTA, parcelas: 10 },
+  { id: "essencial", nome: "Proteção Essencial", detalhe: "sem o anticorpo contra o VSR", de: deEssencial, total: credito, avista: aVista, parcelas: 10 },
 ];
 
 export const PLANOS: Plano[] = [
@@ -68,7 +77,7 @@ export const PLANOS: Plano[] = [
     titulo: "Plano Vacinal para seu bebê",
     foto: "/images/revista/menino.webp",
     etapas: ATE_9,
-    opcoes: opcoes(12340, 8740),
+    opcoes: opcoes(12340, 8740, 6500, 6000),
     beneficios: [
       "2 vacinadoras simultâneas",
       "Vacinação com menos dor: Buzzy e gel adesivo para febre",
@@ -86,7 +95,7 @@ export const PLANOS: Plano[] = [
     titulo: "Plano Vacinal completo",
     foto: "/images/revista/menina.webp",
     etapas: [...ATE_9, ...DE_12_A_18],
-    opcoes: opcoes(17520, 13920),
+    opcoes: opcoes(17520, 13920, 9500, 9000),
     beneficios: [
       "2 vacinadoras simultâneas",
       "Buzzy e mais conforto",

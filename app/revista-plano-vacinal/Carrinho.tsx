@@ -3,13 +3,17 @@
 import { useEffect, useState } from "react";
 import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { trackEvent } from "@/lib/analytics";
-import { API_LOJA, avista, detalheItem, reais, type ItemCarrinho } from "@/lib/content/revistaPlano";
+import { API_LOJA, detalheItem, reais, type ItemCarrinho } from "@/lib/content/revistaPlano";
 import r from "./revista.module.css";
 
 // 🛒 Carrinho da revista (07/12, pedido do master). Dois caminhos:
 //   💳 Comprar pelo site: pede nome e telefone (pra Enfermagem montar a agenda
 //      do bebê), o VittaHub cria o pagamento na InfinitePay e a página abre o checkout.
 //   👩‍⚕️ Pedir ajuda à Enfermagem: abre o WhatsApp da central com o carrinho escrito.
+
+export function totalAvista(itens: ItemCarrinho[]) {
+  return itens.reduce((s, it) => s + (detalheItem(it)?.opcao.avista ?? 0) * it.qtd, 0);
+}
 
 export function totalCarrinho(itens: ItemCarrinho[]) {
   return itens.reduce((s, it) => s + (detalheItem(it)?.opcao.total ?? 0) * it.qtd, 0);
@@ -20,7 +24,7 @@ function textoAjuda(itens: ItemCarrinho[]) {
     const d = detalheItem(it);
     return d ? `• ${it.qtd > 1 ? `${it.qtd}x ` : ""}Plano ${d.plano.faixa} · ${d.opcao.nome} (${reais(d.opcao.total)})` : "";
   }).filter(Boolean);
-  return `Olá! Montei meu carrinho na Revista do Plano Vacinal e quero ajuda da Enfermagem pra fechar:\n${linhas.join("\n")}\nTotal: ${reais(totalCarrinho(itens))} em até 10x ou ${reais(avista(totalCarrinho(itens)))} à vista (10% de desconto)`;
+  return `Olá! Montei meu carrinho na Revista do Plano Vacinal e quero ajuda da Enfermagem pra fechar:\n${linhas.join("\n")}\nTotal: ${reais(totalCarrinho(itens))} em até 10x ou ${reais(totalAvista(itens))} à vista`;
 }
 
 export function Carrinho({ itens, setItens, onFechar, pagamentoOnline, acabouDeColocar }: {
@@ -82,7 +86,7 @@ export function Carrinho({ itens, setItens, onFechar, pagamentoOnline, acabouDeC
     <div className={r.carFundo} onClick={(e) => { if (e.target === e.currentTarget && !enviando) onFechar(); }}>
       <div className={r.car} role="dialog" aria-label="Seu carrinho">
         <div className={r.carCab}>
-          <strong>🛒 Seu carrinho</strong>
+          <strong>Seu carrinho</strong>
           <button className={r.carX} onClick={onFechar} aria-label="Fechar">×</button>
         </div>
 
@@ -116,7 +120,7 @@ export function Carrinho({ itens, setItens, onFechar, pagamentoOnline, acabouDeC
               <span>Total</span>
               <strong>{reais(total)}</strong>
               <small>ou em até 10x de {reais(total / 10)}</small>
-              <small className={r.avista}>À vista no Pix: {reais(avista(total))} (10% de desconto)</small>
+              <small className={r.avista}>À vista no Pix: {reais(totalAvista(itens))}</small>
             </div>
             {pagamentoOnline && (
               <button className={r.botaoContratar} onClick={() => setEtapa("dados")}>💳 Comprar pelo site</button>

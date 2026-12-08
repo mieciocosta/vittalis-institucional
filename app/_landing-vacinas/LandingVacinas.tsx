@@ -120,9 +120,10 @@ function dadosEstruturados(slug: SlugVariante) {
 const menorPreco = (f: (i: (typeof CATALOGO)[number]) => boolean) => Math.min(...CATALOGO.filter(f).map((i) => i.preco));
 const temIdade = (i: (typeof CATALOGO)[number], ...idades: Idade[]) => idades.some((x) => i.idades.includes(x));
 const planoMenor = Math.min(...PLANOS.flatMap((pl) => pl.opcoes.map((o) => o.total)));
+const planoMenorAvista = Math.min(...PLANOS.flatMap((pl) => pl.opcoes.map((o) => o.avista)));
 const comAvista = (v: number) => `a partir de ${reais(v)} · ${reais(avista(v))} à vista`;
 const VALOR_PRODUTO: Record<string, string> = {
-  "plano-bebe": `a partir de 10x de ${reais(planoMenor / 10)} · ${reais(avista(planoMenor))} à vista`,
+  "plano-bebe": `a partir de 10x de ${reais(planoMenor / 10)} · ${reais(planoMenorAvista)} à vista`,
   "idade-certa": `vacinas a partir de ${reais(menorPreco((i) => i.tipo === "individual" && temIdade(i, "crianca", "adolescente")))}`,
   "pacote-mensal": `pacotes a partir de ${reais(menorPreco((i) => i.tipo === "pacote" && temIdade(i, "bebe")))} por mês`,
   gestante: `vacinas a partir de ${reais(menorPreco((i) => temIdade(i, "gestante")))}`,
@@ -288,8 +289,9 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
                   <p className={v.planoFaixa}>Plano {pl.faixa}</p>
                   <h3 className={v.planoNome}>{o.nome}</h3>
                   <p className={v.planoDetalhe}>{o.detalhe}</p>
+                  <p className={v.planoDe}>De <s>{reais(o.de)}</s> por</p>
                   <p className={v.planoValor}><small>em até {o.parcelas}x sem juros de</small><strong>{reais(o.total / o.parcelas)}</strong><span>ou {reais(o.total)} no total</span></p>
-                  <p className={v.planoAvista}>À vista no Pix: <b>{reais(avista(o.total))}</b></p>
+                  <p className={v.planoAvista}>À vista no Pix: <b>{reais(o.avista)}</b></p>
                   <LinkWhatsOrigem
                     mensagem={`Olá! Quero o Plano Vacinal ${pl.faixa} · ${o.nome}.`}
                     slug={p.slug}
