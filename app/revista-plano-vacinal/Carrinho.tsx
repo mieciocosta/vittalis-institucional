@@ -36,7 +36,7 @@ const msgPix = (itens: ItemCarrinho[]) =>
 
 const msgCartao = (itens: ItemCarrinho[]) => {
   const t = totalCarrinho(itens);
-  return `Olá! Quero fechar o Plano Vacinal pela Revista no cartão de crédito:\n${linhasDoCarrinho(itens, false)}\nTotal: ${reais(t)} em 10x de ${reais(t / 10)} sem juros\nPode me enviar o link de pagamento?`;
+  return `Olá! Quero fechar o Plano Vacinal pela Revista no cartão de crédito:\n${linhasDoCarrinho(itens, false)}\nTotal: ${reais(t)} em 10x de ${reais(t / 10)} sem juros\nQuero seguir com o pagamento no cartão.`;
 };
 
 const msgDuvida = (itens: ItemCarrinho[]) =>
@@ -167,7 +167,7 @@ export function Carrinho({ itens, setItens, onFechar, acabouDeColocar }: {
 
             {modo === "cartao" && (
               <div className={r.cpPix}>
-                <p className={r.cpCartaoTxt}>A nossa equipe envia o link do cartão pelo WhatsApp: <strong>10x de {reais(total / 10)} sem juros</strong>, sem sair de casa.</p>
+                <p className={r.cpCartaoTxt}>No cartão de crédito: <strong>{reais(total)} em 10x de {reais(total / 10)} sem juros</strong>.</p>
                 <LinkWhatsOrigem mensagem={msgCartao(itens)} slug="revista-plano-vacinal" nomeCampanha="Revista: quer pagar no cartão" className={r.cpWhats}>
                   Pagar no cartão de crédito · falar com a equipe
                 </LinkWhatsOrigem>
