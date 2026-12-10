@@ -5,8 +5,7 @@
 // Um mundo de descobertas" (Terapia Casulo Vittalis), a mesma que a equipe
 // manda pelo 📖 Revista Terapias e Consultas do VittaHub.
 //
-// Fora do Google (noindex), como a revista do Plano Vacinal: abre pelo
-// link que a equipe de Terapias manda no WhatsApp.
+// Pública no Google (10/12, pedido do master), como a revista do Plano Vacinal.
 // ═══════════════════════════════════════════════════════════════
 
 export const HISTORIA_TER = [

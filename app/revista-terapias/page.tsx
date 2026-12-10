@@ -2,12 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { RevistaTerapias } from "./RevistaTerapias";
 
 // Revista Plano Terapêutico em forma de site (10/12, pedido do master). Texto em
-// lib/content/revistaTerapias.ts. Fora do Google, como a revista do Plano Vacinal:
-// só abre pelo link que a equipe de Terapias manda no WhatsApp.
+// lib/content/revistaTerapias.ts. Pública no Google desde 10/12.
 export const metadata: Metadata = {
   title: "Revista Plano Terapêutico | Vittalis Saúde",
   description: "Conheça a Terapia Casulo Vittalis: uma criança por vez, sessões de 1 hora e cuidado em cada detalhe, em São Luís.",
-  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+  // 10/12, pedido do master: pública, igual à revista do Plano Vacinal.
+  robots: { index: true, follow: true },
+  alternates: { canonical: "/revista-terapias" },
   openGraph: {
     title: "Revista Plano Terapêutico · Vittalis Saúde",
     description: "Um mundo de descobertas: conheça a Terapia Casulo Vittalis.",
