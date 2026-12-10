@@ -181,6 +181,21 @@ export function Revista() {
         </div>
       </header>
 
+      {/* 10/12, pedido do master: "esse vídeo explica muita coisa sobre os benefícios; coloca em destaque logo no início". */}
+      <section className={r.bnDestaque} aria-labelledby="bn-titulo">
+        <div className={r.bnDentro}>
+          <div className={r.bnTexto}>
+            <p className={r.bnEtiqueta}>✦ Em 1 minuto</p>
+            <h2 id="bn-titulo" className={r.bnTitulo}>Benefícios exclusivos <em>Vittalis</em></h2>
+            <p className={r.bnSub}>Veja tudo o que o seu bebê ganha em cada vacinação: menos dor, mais acolhimento e uma equipe que cuida de cada detalhe.</p>
+            <p className={r.bnDica}>▶ Toque no vídeo para assistir com som</p>
+          </div>
+          <div className={r.bnVideo}>
+            <video src="/videos/beneficios-vittalis.mp4" poster="/videos/beneficios-vittalis.jpg" controls playsInline preload="metadata" aria-label="Benefícios exclusivos da Vittalis" />
+          </div>
+        </div>
+      </section>
+
       {/* Um celular só, que desce junto com a página trocando o vídeo de cada capítulo
           (08/12, pedido do master: "o mesmo celular iria descendo"). */}
       <CelularFlutuante />

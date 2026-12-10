@@ -2062,3 +2062,19 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 /* 10/12, pedido do master: "números normais" em toda a revista (a fonte dos títulos desenhava os números
    em altura variada, tipo 0 a 18 com o 1 pequeno). Algarismos todos da mesma altura. */
 .pagina, .pagina * { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+/* 10/12: vídeo dos benefícios em destaque logo depois da capa */
+.bnDestaque { background: linear-gradient(180deg, #0d2b3a, #123f52); color: #fff; padding: 40px 18px 44px; }
+.bnDentro { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: center; }
+.bnEtiqueta { margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #e9d5a6; }
+.pagina.pagina .bnTitulo { margin: 0; font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1.05; color: #fff; }
+.bnTitulo em { color: #e9d5a6; }
+.bnSub { margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.85); max-width: 460px; }
+.bnDica { margin: 14px 0 0; font-size: 14px; font-weight: 700; color: #e9d5a6; }
+.bnVideo { width: 300px; border-radius: 26px; overflow: hidden; border: 5px solid #11161a; outline: 2px solid #c9a45a; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); background: #000; }
+.bnVideo video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+@media (max-width: 900px) {
+  .bnDentro { grid-template-columns: 1fr; gap: 18px; text-align: center; justify-items: center; }
+  .pagina.pagina .bnTitulo { font-size: 34px; }
+  .bnSub { margin-left: auto; margin-right: auto; }
+  .bnVideo { width: min(78vw, 320px); }
+}
