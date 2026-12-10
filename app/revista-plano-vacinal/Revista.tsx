@@ -848,7 +848,7 @@ function CelularFlutuante() {
     );
   }
   return (
-    <aside className={r.celular} aria-label="Vídeos da Vittalis" style={pequeno ? { width: 112 } : largura && !abriuMesmo ? { width: largura } : undefined}>
+    <aside className={r.celular} aria-label="Vídeos da Vittalis" style={pequeno ? { width: 88 } : largura && !abriuMesmo ? { width: largura } : undefined}>
       <div className={r.celTela}>
         <span className={r.celNotch} aria-hidden />
         <video key={v.src} ref={ref} src={v.src} poster={v.poster} autoPlay muted={!som} playsInline preload="metadata" onEnded={proximo} onError={proximo} aria-label={v.legenda} />
