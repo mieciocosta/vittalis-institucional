@@ -1022,10 +1022,10 @@ function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano[
       {top && <span className={r.pvSelo} aria-label="O mais escolhido"><small>★ ★ ★</small><b>O mais</b><b>escolhido</b></span>}
       <div className={r.pvFoto}>
         <img src={plano.foto} alt={`Bebê sorrindo · Plano Vacinal ${plano.faixa}`} loading="lazy" width={640} height={800} />
-        <span>{top ? "Coleção completa" : "Primeiros meses"}</span>
+        <span>{plano.rotuloFoto ?? (top ? "Coleção completa" : "Primeiros meses")}</span>
       </div>
       <div className={r.pvCorpo}>
-        <p className={r.pvMarca}>Plano Vacinal</p>
+        <p className={r.pvMarca}>{plano.marca ?? "Plano Vacinal"}</p>
         <h3 className={r.pvNome}>{plano.faixa}</h3>
         <p className={r.mlNota}><span aria-hidden>★★★★★</span> 4,9 · famílias no Google</p>
 
@@ -1052,6 +1052,7 @@ function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano[
         </ol>
 
         {/* 10/12: a escolha virou uma chave em destaque, desligada no começo; a frase embaixo explica. */}
+        {!plano.semVsr && <>
         <button
           type="button"
           role="switch"
@@ -1070,6 +1071,8 @@ function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano[
             ? "✓ Anticorpo incluído: o bebê fica protegido contra a bronquiolite desde o nascimento. Toque na chave para ver o plano sem ele."
             : "Este é o plano com todas as vacinas, sem o anticorpo. Quer mais proteção contra a bronquiolite? Toque na chave para incluir e ver o novo valor."}
         </p>
+        </>}
+        {plano.semVsr && <p className={r.vsrNota}>Para quem já passou dos primeiros meses: todas as vacinas e os reforços de 1 ano, até os 18 meses.</p>}
 
         {/* 10/12, pedido do master: "coloca primeiro o orçamento e depois a economia" e "melhora esses números".
             1º o orçamento (de/por, Pix à vista em destaque, cartão em 10x), depois a economia e a comparação. */}
@@ -1126,7 +1129,8 @@ function CalendarioBebe({ onComprar }: { onComprar: () => void }) {
     ? (d ? "Fechando antes do parto, o plano já fica pronto para o primeiro dia: a opção com o anticorpo contra o VSR protege desde o nascimento, e a Enfermagem agenda cada etapa a partir da data do parto." : null)
     : idadeMeses == null || idadeMeses < 0 ? null
     : idadeMeses <= 6 ? "Pela idade, o Plano 0 a 18 meses cobre tudo o que vem pela frente, até os reforços de 1 ano."
-    : idadeMeses <= 15 ? "O bebê já passou dos primeiros meses: a Enfermagem confere a carteira e ajusta o plano ao que falta."
+    : idadeMeses <= 8 ? "O bebê já passou dos primeiros meses: a Enfermagem confere a carteira e ajusta o plano ao que falta."
+    : idadeMeses <= 15 ? "Pela idade, o Plano de Renovação, de 12 a 18 meses, garante todos os reforços de 1 ano."
     : "Para essa idade, a Enfermagem monta um calendário sob medida com o que ainda falta.";
   const destaque = !nasceu
     ? (diasParaParto == null ? "" : diasParaParto > 1 ? `Faltam ${diasParaParto} dias para o parto.` : "O parto está chegando.")

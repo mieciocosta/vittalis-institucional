@@ -2154,3 +2154,8 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 .fmQuadro { padding: 6px; background: linear-gradient(135deg, #f7e7b5, #c9a45a 45%, #a8812f 70%, #f3e4bf); box-shadow: 0 26px 44px -22px rgba(0,0,0,.7); }
 .fmQuadro img { border-radius: 12px; border: 3px solid #fffaf0; }
 .fmQuadro figcaption { padding: 6px 0 2px; color: #0d2b3a; }
+
+/* 10/12: três planos (0 a 9, 0 a 18 e Renovação 12 a 18) lado a lado no computador largo */
+@media (min-width: 1180px) {
+  .pagina .premiumGrade { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1240px; gap: 24px; }
+}

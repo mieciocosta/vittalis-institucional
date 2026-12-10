@@ -20,7 +20,12 @@ export type Etapa = { idade: string; doses: Dose[] };
 /** `de` = valor normal (riscado); `total` = valor da promoção no cartão; `avista` = valor da promoção à vista. */
 export type Opcao = { id: "maxima" | "essencial"; nome: string; detalhe: string; de: number; total: number; avista: number; parcelas: number };
 export type Plano = {
-  id: "ate9" | "ate18";
+  id: "ate9" | "ate18" | "renova";
+  /** 10/12: o Plano de Renovação (12 a 18 meses) não tem o anticorpo do VSR (é do recém-nascido): sem a chave. */
+  semVsr?: boolean;
+  /** Nome em cima da faixa no cartão (padrão "Plano Vacinal") e a etiqueta da foto. */
+  marca?: string;
+  rotuloFoto?: string;
   faixa: string;
   titulo: string;
   foto: string;
@@ -110,6 +115,30 @@ export const PLANOS: Plano[] = [
       "Aplicação de gel para febre e mais tranquilidade",
       "Ambiente calmo e cineminha",
       "Brinquedos musicais",
+      "Certificado de coragem",
+      "Acompanhamento do calendário vacinal",
+      "Formatura do plano vacinal",
+    ],
+  },
+  // 10/12, pedido do master: "esqueci de fazer um plano que se chama plano de renovação, que é de 12 a 18.
+  // O valor normal 5.000 e com desconto R$ 3.000 à vista ou 3.500 no crédito em até 10 vezes sem juros.
+  // Depois do de 0 a 18." As vacinas são as de 12 a 18 meses do plano completo.
+  {
+    id: "renova",
+    faixa: "12 a 18 meses",
+    titulo: "Plano de Renovação",
+    marca: "Plano de Renovação",
+    rotuloFoto: "Reforços de 1 ano",
+    foto: "/images/revista/formatura.webp",
+    etapas: DE_12_A_18,
+    opcoes: [{ id: "essencial", nome: "Renovação", detalhe: "as vacinas de 12 a 18 meses", de: 5000, total: 3500, avista: 3000, parcelas: 10 }],
+    semVsr: true,
+    economia: 2000,
+    normal: 5000,
+    beneficios: [
+      "2 vacinadoras simultâneas",
+      "Buzzy e mais conforto",
+      "Isenção da taxa domiciliar",
       "Certificado de coragem",
       "Acompanhamento do calendário vacinal",
       "Formatura do plano vacinal",
