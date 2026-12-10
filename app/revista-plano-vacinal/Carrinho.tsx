@@ -167,9 +167,9 @@ export function Carrinho({ itens, setItens, onFechar, acabouDeColocar }: {
 
             {modo === "cartao" && (
               <div className={r.cpPix}>
-                <p className={r.cpCartaoTxt}>A nossa Enfermagem envia o link do cartão pelo WhatsApp: <strong>10x de {reais(total / 10)} sem juros</strong>, sem sair de casa.</p>
+                <p className={r.cpCartaoTxt}>A nossa equipe envia o link do cartão pelo WhatsApp: <strong>10x de {reais(total / 10)} sem juros</strong>, sem sair de casa.</p>
                 <LinkWhatsOrigem mensagem={msgCartao(itens)} slug="revista-plano-vacinal" nomeCampanha="Revista: quer pagar no cartão" className={r.cpWhats}>
-                  Fechar no cartão com a Enfermagem
+                  Pagar no cartão de crédito · falar com a equipe
                 </LinkWhatsOrigem>
                 <p className={r.notaPreco}>O atendimento é rápido: o carrinho já vai escrito na mensagem.</p>
               </div>
