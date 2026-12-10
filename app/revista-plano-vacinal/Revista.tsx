@@ -264,7 +264,7 @@ export function Revista() {
       </section>
 
       <VideosFamilias
-        videos={[VIDEOS.familia, VIDEOS.plano, VIDEOS.casa]}
+        videos={[VIDEOS.familia, VIDEOS.plano, VIDEOS.casa, VIDEOS.rotavirus]}
         auto
         titulo="As famílias que cuidamos"
         intro="Clientes de verdade contando como foi, na clínica e em casa. Toque no vídeo pra ouvir com som."

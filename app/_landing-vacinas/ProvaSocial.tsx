@@ -50,6 +50,12 @@ export const VIDEOS = {
     titulo: "Vacinação em casa",
     legenda: "Um dia de vacina em domicílio, do começo ao fim",
   },
+  rotavirus: {
+    src: "/videos/vacinacao-rotavirus.mp4",
+    poster: "/videos/vacinacao-rotavirus.jpg",
+    titulo: "Rotavírus, a vacina de gotinha",
+    legenda: "A nossa equipe explica a vacina do bebê",
+  },
 } satisfies Record<string, VideoFamilia>;
 
 /** Seção de vídeos reais (famílias e equipe da clínica). */
