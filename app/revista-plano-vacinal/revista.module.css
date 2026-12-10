@@ -2032,6 +2032,8 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 /* 10/12: celular pequeno fixo no alto da capa, só no celular */
 .celCapa { display: none; }
 @media (max-width: 900px) {
-  .celCapa { display: block; position: absolute; top: 62px; left: 16px; z-index: 3; width: 110px; }
+  .celCapa { display: block; position: absolute; top: 96px; left: 16px; z-index: 3; width: 110px; }
   .celCapa .celTela { width: 100%; }
 }
+/* 10/12: o celular da capa desceu; o texto da capa desce junto pra não encostar */
+@media (max-width: 900px) { .pagina .capaImpactoDentro { padding-top: 340px; } }
