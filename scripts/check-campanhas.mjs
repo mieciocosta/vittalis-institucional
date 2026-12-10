@@ -187,6 +187,8 @@ async function modoHtml() {
   const { SPECIALTIES } = await import(join(RAIZ, "lib/specialties.ts"));
   const { usaWhatsappTerapias } = await import(join(RAIZ, "lib/config/contato.ts"));
   const terapias = new Set(SPECIALTIES.filter((s) => usaWhatsappTerapias(s)).map((s) => s.slug));
+  // 10/12: a Revista do Plano Terapêutico também leva ao WhatsApp do setor de terapias.
+  terapias.add("revista-terapias");
   const SO_TERAPIAS = CFG.numerosSoTerapias ?? [];
   for (const f of arquivos(out, (p) => /\.(html|txt|xml)$/.test(p))) {
     const rel = relative(out, f);
