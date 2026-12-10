@@ -1025,9 +1025,8 @@ function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano[
             </div>
           </div>
           <div className={r.pvEcoSimples}>
-            <p>Valor das vacinas avulsas: <s>{reais(o.de)}</s></p>
-            <p className={r.pvEcoValor}>Você economiza <strong>{reais(o.de - o.avista)}</strong> no Pix</p>
-            <p className={r.pvEcoPct}>{Math.round((1 - o.avista / o.de) * 100)}% a menos que pagar as vacinas avulsas</p>
+            <p className={r.pvEcoValor}>Você economiza <strong>{reais(plano.economia)}</strong></p>
+            <p className={r.pvEcoPct}>em relação às vacinas avulsas, com a taxa domiciliar isenta</p>
           </div>
         </div>
 

@@ -26,6 +26,8 @@ export type Plano = {
   foto: string;
   etapas: Etapa[];
   opcoes: Opcao[];
+  /** 10/12, pedido do master: a economia mostrada no plano é fixa (0 a 9: R$ 3.500; 0 a 18: R$ 5.000). */
+  economia: number;
   beneficios: string[];
 };
 
@@ -78,6 +80,7 @@ export const PLANOS: Plano[] = [
     foto: "/images/revista/menino.webp",
     etapas: ATE_9,
     opcoes: opcoes(12340, 8740, 6500, 6000),
+    economia: 3500,
     beneficios: [
       "2 vacinadoras simultâneas",
       "Vacinação com menos dor: Buzzy e gel adesivo para febre",
@@ -96,6 +99,7 @@ export const PLANOS: Plano[] = [
     foto: "/images/revista/menina.webp",
     etapas: [...ATE_9, ...DE_12_A_18],
     opcoes: opcoes(17520, 13920, 9500, 9000),
+    economia: 5000,
     beneficios: [
       "2 vacinadoras simultâneas",
       "Buzzy e mais conforto",
