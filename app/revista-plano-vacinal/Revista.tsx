@@ -6,7 +6,7 @@ import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { BRAND } from "@/lib/brand";
 import { ENDERECO, WHATSAPP_EXIBICAO } from "@/lib/config/contato";
 import {
-  AMPLIACAO, API_LOJA, BENEFICIOS, BRINCO, CHAMADA_FINAL, FAQ, GEL, HISTORIA, PASSOS, PLANOS, reais,
+  AMPLIACAO, API_LOJA, VSR_CREDITO, BENEFICIOS, BRINCO, CHAMADA_FINAL, FAQ, GEL, HISTORIA, PASSOS, PLANOS, reais,
   type ItemCarrinho, type Opcao, type Plano,
 } from "@/lib/content/revistaPlano";
 import { VIDEOS, VideosFamilias } from "../_landing-vacinas/ProvaSocial";
@@ -1029,6 +1029,8 @@ function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano[
         <div className={r.pvValor}>
           <div className={r.pvOrc}>
             <p className={r.pvOrcTopo}><span>Seu investimento</span><em>Condição de dezembro</em></p>
+            {/* 10/12: valor normal riscado (com o anticorpo, soma o valor do anticorpo) */}
+            <p className={r.pvOrcDe}>De <s>{reais(plano.normal + (o.id === "maxima" ? VSR_CREDITO : 0))}</s> por</p>
             <div className={r.pvLinhaPreco}>
               <span>💠 Pix à vista</span>
               <strong>{reais(o.avista)}</strong>

@@ -28,6 +28,8 @@ export type Plano = {
   opcoes: Opcao[];
   /** 10/12, pedido do master: a economia mostrada no plano é fixa (0 a 9: R$ 3.500; 0 a 18: R$ 5.000). */
   economia: number;
+  /** 10/12, pedido do master: valor normal (riscado) do plano sem o anticorpo: 0 a 9 = R$ 9.500; 0 a 18 = R$ 13.500. */
+  normal: number;
   beneficios: string[];
 };
 
@@ -65,7 +67,7 @@ const DE_12_A_18: Etapa[] = [
 // Mudou aqui, mude também backend/src/routes/lojaPlano.js do VittaHub.
 // A Máxima é a Essencial + o anticorpo contra o VSR com o valor da promoção dele (o mesmo da loja da /vacinas,
 // R$ 3.599 no cartão e 10% a menos à vista), arredondado para reais inteiros.
-const VSR_CREDITO = 3599;
+export const VSR_CREDITO = 3599;
 const VSR_AVISTA = Math.round(VSR_CREDITO * 0.9);
 const opcoes = (deMaxima: number, deEssencial: number, credito: number, aVista: number): Opcao[] => [
   { id: "maxima", nome: "Proteção Máxima", detalhe: "com o anticorpo contra o VSR", de: deMaxima, total: credito + VSR_CREDITO, avista: aVista + VSR_AVISTA, parcelas: 10 },
@@ -81,6 +83,7 @@ export const PLANOS: Plano[] = [
     etapas: ATE_9,
     opcoes: opcoes(12340, 8740, 6500, 6000),
     economia: 3500,
+    normal: 9500,
     beneficios: [
       "2 vacinadoras simultâneas",
       "Vacinação com menos dor: Buzzy e gel adesivo para febre",
@@ -100,6 +103,7 @@ export const PLANOS: Plano[] = [
     etapas: [...ATE_9, ...DE_12_A_18],
     opcoes: opcoes(17520, 13920, 9500, 9000),
     economia: 5000,
+    normal: 13500,
     beneficios: [
       "2 vacinadoras simultâneas",
       "Buzzy e mais conforto",
