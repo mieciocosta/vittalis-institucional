@@ -129,7 +129,7 @@ export const PLANOS: Plano[] = [
     titulo: "Plano de Renovação",
     marca: "Plano de Renovação",
     rotuloFoto: "Reforços de 1 ano",
-    foto: "/images/revista/formatura.webp",
+    foto: "/images/revista/renovacao.webp",
     etapas: DE_12_A_18,
     opcoes: [{ id: "essencial", nome: "Renovação", detalhe: "as vacinas de 12 a 18 meses", de: 5000, total: 3500, avista: 3000, parcelas: 10 }],
     semVsr: true,
