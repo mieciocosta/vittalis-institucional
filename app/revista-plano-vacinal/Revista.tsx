@@ -554,6 +554,22 @@ export function Revista() {
               </ul>
             </div>
             <p className={r.sbDeslize} aria-hidden>Deslize para o lado para ver todos os meses →</p>
+            {/* 10/12, pedido do master: no celular a tabela vira uma lista, uma vacina por cartão, com as idades. */}
+            <ul className={r.sbLista}>
+              {SB_LINHAS.map((l) => (
+                <li key={l.v}>
+                  <strong>{l.v}</strong>
+                  {l.obs && <small>{l.obs}</small>}
+                  <span className={r.sbListaIdades}>
+                    {SB_COLUNAS.map((c, i) => {
+                      const d = l.d[i];
+                      if (d !== "d" && d !== "r") return null;
+                      return <em key={c} className={`${d === "r" ? r.sbListaR : ""} ${i <= SB_ATE_18 ? r.sbListaPlano : ""}`}>{c}{d === "r" ? " · reforço" : ""}</em>;
+                    })}
+                  </span>
+                </li>
+              ))}
+            </ul>
             <div className={r.sbRolagem} tabIndex={0} aria-label="Tabela do calendário de vacinação SBIm. Role para o lado.">
               <table className={r.sbTabela}>
                 <thead>
