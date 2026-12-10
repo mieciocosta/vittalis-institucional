@@ -118,6 +118,10 @@ export const PLANOS: Plano[] = [
  */
 export const API_LOJA = "https://vittahub-backend-production.up.railway.app/api/publico/loja-plano";
 
+/** 10/12: a chave Pix vem do VittaHub (a mesma do 💠 Pix do CRM). A reserva só aparece se ele não responder. */
+export const API_PIX = "https://vittahub-backend-production.up.railway.app/api/publico/pix";
+export const PIX_RESERVA = { chave: "54799354000177", tipo: "cnpj", favorecido: "VITTALIS SAÚDE LTDA" };
+
 export type ItemCarrinho = { plano: Plano["id"]; opcao: Opcao["id"]; qtd: number };
 
 export function detalheItem(it: ItemCarrinho) {
@@ -185,8 +189,8 @@ export const BRINCO = {
 
 export const PASSOS = [
   { titulo: "Escolha o plano", texto: "0 a 9 meses ou 0 a 18 meses, com ou sem o anticorpo contra o VSR." },
-  { titulo: "Coloque no carrinho", texto: "Confira o plano e o valor antes de seguir." },
-  { titulo: "Compre ou peça ajuda", texto: "Pague pelo site, com Pix ou cartão, ou toque em Pedir ajuda à Enfermagem e fale com a gente no WhatsApp." },
+  { titulo: "Coloque na sacola", texto: "Confira o plano e o valor antes de seguir." },
+  { titulo: "Pague como preferir", texto: "Pix à vista com o melhor preço, direto pela chave da clínica, ou cartão em até 10x sem juros com a Enfermagem no WhatsApp." },
   { titulo: "Agenda do bebê", texto: "A enfermagem confere a carteira de vacinação e marca todas as datas na agenda virtual." },
 ];
 
@@ -237,7 +241,7 @@ export const FAQ = [
   { p: "O que preciso ter em mãos?", r: "A carteira de vacinação do bebê, um documento seu e, quando houver, a prescrição médica." },
   { p: "Quem precisa estar presente?", r: "O bebê precisa estar com um dos pais ou o responsável legal. A família toda é bem-vinda: deixa o momento mais acolhedor." },
   { p: "Como são marcadas as datas das vacinas?", r: "A enfermagem monta a agenda do bebê respeitando a idade e os intervalos entre as doses, e marca cada atendimento conforme a disponibilidade da família. Os lembretes chegam pelo WhatsApp." },
-  { p: "Quais são as formas de pagamento?", r: "Pix ou cartão de crédito em até 10x. Você pode pagar aqui mesmo pelo site, quando disponível, ou fechar com a Enfermagem no WhatsApp." },
+  { p: "Quais são as formas de pagamento?", r: "Pix à vista, com o melhor preço, pela chave da clínica que aparece na sacola, ou cartão de crédito em até 10x sem juros. Nos dois casos a Enfermagem confirma pelo WhatsApp e já marca a agenda do bebê." },
 ];
 
 export const CHAMADA_FINAL = {

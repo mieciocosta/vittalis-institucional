@@ -914,6 +914,16 @@ function VideosCapa() {
 
 /** Cada plano como um produto de vitrine (08/12, "uma verdadeira loja, que gere desejo"):
  *  foto grande, nome, o que vem no plano, preço riscado, parcelas, à vista e a chave do anticorpo contra o VSR. */
+/** 10/12, "o layout dos números não tá bom": R$ e centavos pequenos, o valor grande e alinhado. */
+function Preco({ v, grande }: { v: number; grande?: boolean }) {
+  const [int, cent] = v.toFixed(2).split(".");
+  return (
+    <span className={`${r.preco} ${grande ? r.precoGrande : ""}`}>
+      <small>R$</small>{Number(int).toLocaleString("pt-BR")}<small>,{cent}</small>
+    </span>
+  );
+}
+
 function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano["id"], o: Opcao["id"]) => void }) {
   // 08/12, pedido do master: "cada um de uma cor está ruim, não gera desejo, não gostei da organização dos meses".
   // Os dois cartões no mesmo marfim com ouro (o 0 a 18 só ganha a moldura dourada e a fita), o calendário vira
@@ -963,31 +973,41 @@ function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano[
         </div>
         <p className={r.pvChaveNota}>{escolha === "maxima" ? "Inclui o anticorpo contra o VSR, que protege da bronquiolite, ao nascer." : "Todas as vacinas do calendário, sem o anticorpo contra o VSR."}</p>
 
-        {/* 08/12, "essa informação teria que estar junto aos planos mostrando a economia": a comparação com as
-            vacinas avulsas (que era uma seção à parte) agora fica dentro de cada plano. */}
+        {/* 10/12, pedido do master: "coloca primeiro o orçamento e depois a economia" e "melhora esses números".
+            1º o orçamento (de/por, Pix à vista em destaque, cartão em 10x), depois a economia e a comparação. */}
         <div className={r.pvValor}>
+          <div className={r.pvOrc}>
+            <p className={r.pvOrcTopo}><span>Seu orçamento</span><em>Condição de dezembro</em></p>
+            <p className={r.pvOrcDe}>De <s>{reais(o.de)}</s> por</p>
+            <div className={r.pvOrcPix}>
+              <span className={r.pvOrcRot}>À vista no Pix</span>
+              <Preco v={o.avista} grande />
+            </div>
+            <div className={r.pvOrcCartao}>
+              <span>ou no cartão de crédito</span>
+              <b>{o.parcelas}x de <Preco v={o.total / o.parcelas} /></b>
+              <small>sem juros · total {reais(o.total)} <b className={r.mlOff}>{off}% OFF</b></small>
+            </div>
+          </div>
           <div className={r.pvEco}>
-            <small>A sua família economiza</small>
+            <small>E a sua família economiza</small>
             <strong>{reais(o.de - o.avista)}</strong>
-            <span>{Math.round((1 - o.avista / o.de) * 100)}% a menos que as vacinas avulsas</span>
+            <span>{Math.round((1 - o.avista / o.de) * 100)}% a menos que pagar as vacinas avulsas</span>
           </div>
           <ul className={r.pvBarras}>
             <li>
               <p><span>Vacinas avulsas</span><s>{reais(o.de)}</s></p>
               <i className={r.pvBarraAvulsa} style={{ width: "100%" }} />
             </li>
-            <li>
-              <p><span>No cartão, {o.parcelas}x sem juros <b className={r.mlOff}>{off}% OFF</b></span><b>{o.parcelas}x {reais(o.total / o.parcelas)}</b></p>
-              <i className={r.pvBarraCartao} style={{ width: `${Math.round((o.total / o.de) * 100)}%` }} />
-            </li>
             <li className={r.pvBarraMelhor}>
-              <p><span>À vista no Pix</span><b>{reais(o.avista)}</b></p>
+              <p><span>Plano Vacinal no Pix</span><b>{reais(o.avista)}</b></p>
               <i className={r.pvBarraPix} style={{ width: `${Math.round((o.avista / o.de) * 100)}%` }} />
             </li>
           </ul>
         </div>
 
-        <button className={r.pvComprar} onClick={() => onComprar(plano.id, o.id)}>Colocar na sacola</button>
+        <button className={r.pvComprar} onClick={() => onComprar(plano.id, o.id)}>Quero este plano</button>
+        <p className={r.pvPagamentos}>💠 Pix à vista · 💳 cartão em até 10x sem juros</p>
         <p className={r.mlSeguro}><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="currentColor" /></svg> Aplicação em casa sem taxa · Compra segura</p>
       </div>
     </article>

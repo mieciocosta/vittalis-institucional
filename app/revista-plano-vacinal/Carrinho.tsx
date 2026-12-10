@@ -3,13 +3,16 @@
 import { useEffect, useState } from "react";
 import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { trackEvent } from "@/lib/analytics";
-import { API_LOJA, detalheItem, reais, type ItemCarrinho } from "@/lib/content/revistaPlano";
+import { API_PIX, PIX_RESERVA, detalheItem, reais, type ItemCarrinho } from "@/lib/content/revistaPlano";
 import r from "./revista.module.css";
 
-// 🛒 Carrinho da revista (07/12, pedido do master). Dois caminhos:
-//   💳 Comprar pelo site: pede nome e telefone (pra Enfermagem montar a agenda
-//      do bebê), o VittaHub cria o pagamento na InfinitePay e a página abre o checkout.
-//   Pedir ajuda à Enfermagem pelo WhatsApp: abre o WhatsApp da central com o carrinho escrito.
+// 🛒 Carrinho da revista. 10/12, pedido do master: "como você já tem o Pix dentro do CRM, coloca essa
+// opção caso o cliente queira fechar. Se for no cartão de crédito, ele é direcionado para a equipe. E no
+// Pix ele também é direcionado para a equipe." Dois caminhos, os dois terminam no WhatsApp da Enfermagem:
+//   💠 Pix à vista: a chave Pix da clínica (a MESMA do 💠 Pix do VittaHub, lida de /api/publico/pix),
+//      um toque copia só a chave; depois "Já paguei" leva o comprovante pra equipe.
+//   💳 Cartão em até 10x: abre o WhatsApp com o carrinho escrito pra equipe mandar o link do cartão.
+// O pagamento pela InfinitePay saiu da tela (fica no VittaHub, sem uso aqui).
 
 export function totalAvista(itens: ItemCarrinho[]) {
   return itens.reduce((s, it) => s + (detalheItem(it)?.opcao.avista ?? 0) * it.qtd, 0);
@@ -19,82 +22,98 @@ export function totalCarrinho(itens: ItemCarrinho[]) {
   return itens.reduce((s, it) => s + (detalheItem(it)?.opcao.total ?? 0) * it.qtd, 0);
 }
 
-function textoAjuda(itens: ItemCarrinho[]) {
-  const linhas = itens.map((it) => {
+function linhasDoCarrinho(itens: ItemCarrinho[], noPix: boolean) {
+  return itens.map((it) => {
     const d = detalheItem(it);
-    return d ? `• ${it.qtd > 1 ? `${it.qtd}x ` : ""}Plano ${d.plano.faixa} · ${d.opcao.nome} (${reais(d.opcao.total)})` : "";
-  }).filter(Boolean);
-  return `Olá! Montei meu carrinho na Revista do Plano Vacinal e quero ajuda da Enfermagem pra fechar:\n${linhas.join("\n")}\nTotal: ${reais(totalCarrinho(itens))} em até 10x ou ${reais(totalAvista(itens))} à vista`;
+    if (!d) return "";
+    const v = (noPix ? d.opcao.avista : d.opcao.total) * it.qtd;
+    return `• ${it.qtd > 1 ? `${it.qtd}x ` : ""}Plano Vacinal ${d.plano.faixa} · ${d.opcao.nome} (${reais(v)})`;
+  }).filter(Boolean).join("\n");
 }
 
-export function Carrinho({ itens, setItens, onFechar, pagamentoOnline, acabouDeColocar }: {
+const msgPix = (itens: ItemCarrinho[]) =>
+  `Olá! Fechei o Plano Vacinal pela Revista e paguei no Pix à vista:\n${linhasDoCarrinho(itens, true)}\nValor pago: ${reais(totalAvista(itens))}\nVou enviar o comprovante aqui pra Enfermagem montar a agenda do bebê. 💙`;
+
+const msgCartao = (itens: ItemCarrinho[]) => {
+  const t = totalCarrinho(itens);
+  return `Olá! Quero fechar o Plano Vacinal pela Revista no cartão de crédito:\n${linhasDoCarrinho(itens, false)}\nTotal: ${reais(t)} em 10x de ${reais(t / 10)} sem juros\nPode me enviar o link de pagamento?`;
+};
+
+const msgDuvida = (itens: ItemCarrinho[]) =>
+  `Olá! Montei meu carrinho na Revista do Plano Vacinal e tenho uma dúvida antes de fechar:\n${linhasDoCarrinho(itens, false)}`;
+
+type Pix = { chave: string; tipo?: string; favorecido?: string };
+
+function chaveBonita(p: Pix) {
+  const d = p.chave.replace(/\D/g, "");
+  if (/^\d{14}$/.test(p.chave)) return d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5");
+  return p.chave;
+}
+
+function Preco({ v }: { v: number }) {
+  const [int, cent] = v.toFixed(2).split(".");
+  return <span className={r.cpPreco}><small>R$</small>{Number(int).toLocaleString("pt-BR")}<small>,{cent}</small></span>;
+}
+
+export function Carrinho({ itens, setItens, onFechar, acabouDeColocar }: {
   acabouDeColocar?: boolean;
   itens: ItemCarrinho[];
   setItens: (f: (v: ItemCarrinho[]) => ItemCarrinho[]) => void;
   onFechar: () => void;
-  pagamentoOnline: boolean | null;
+  pagamentoOnline?: boolean | null;
 }) {
-  const [etapa, setEtapa] = useState<"itens" | "dados">("itens");
-  const [nome, setNome] = useState("");
-  const [tel, setTel] = useState("");
-  const [bebe, setBebe] = useState("");
-  const [nasc, setNasc] = useState("");
-  const [enviando, setEnviando] = useState(false);
-  const [erro, setErro] = useState("");
+  const [modo, setModo] = useState<"pix" | "cartao" | null>(null);
+  const [pix, setPix] = useState<Pix>(PIX_RESERVA);
+  const [copiou, setCopiou] = useState(false);
   const total = totalCarrinho(itens);
+  const totalPix = totalAvista(itens);
+  const economia = total - totalPix;
 
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === "Escape" && !enviando) onFechar(); };
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") onFechar(); };
     window.addEventListener("keydown", k);
     document.body.style.overflow = "hidden";
     return () => { window.removeEventListener("keydown", k); document.body.style.overflow = ""; };
-  }, [enviando, onFechar]);
+  }, [onFechar]);
+
+  // A chave vem do VittaHub (a mesma do 💠 Pix do CRM); se não responder, fica a reserva
+  useEffect(() => {
+    fetch(API_PIX).then((x) => x.json()).then((d) => { if (d?.chave) setPix(d); }).catch(() => {});
+  }, []);
 
   const mudarQtd = (i: number, d: number) =>
     setItens((v) => v.map((it, k) => (k === i ? { ...it, qtd: Math.min(4, Math.max(1, it.qtd + d)) } : it)));
   const tirar = (i: number) => setItens((v) => v.filter((_, k) => k !== i));
 
-  const pagar = async () => {
-    setErro("");
-    const digitos = tel.replace(/\D/g, "");
-    if (nome.trim().length < 3) return setErro("Escreva o nome de quem está comprando.");
-    if (digitos.length < 10 || digitos.length > 13) return setErro("Escreva o telefone com DDD.");
-    // A aba abre já no toque (senão o celular bloqueia a janela depois da espera)
-    const janela = window.open("", "_blank");
-    setEnviando(true);
-    try {
-      const resp = await fetch(`${API_LOJA}/pedido`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ itens, cliente: { nome: nome.trim(), telefone: digitos, bebe: bebe.trim(), nascimento: nasc || undefined } }),
-      });
-      const d = await resp.json().catch(() => ({}));
-      if (!resp.ok || !d.url) throw new Error(d.error || "Não consegui abrir o pagamento agora.");
-      trackEvent("begin_checkout", { valor: String(total) });
-      if (janela) janela.location.href = d.url;
-      else window.location.href = d.url;
-      try { localStorage.setItem("vt_revista_pedido", d.pedido); } catch { /* sem armazenamento: tudo bem */ }
-      setEnviando(false);
-    } catch (e) {
-      janela?.close();
-      setErro((e as Error).message || "Não consegui abrir o pagamento agora.");
-      setEnviando(false);
+  const copiar = async () => {
+    const txt = pix.chave;
+    let ok = false;
+    try { await navigator.clipboard.writeText(txt); ok = true; } catch { /* celular antigo: tenta o outro jeito */ }
+    if (!ok) {
+      try {
+        const t = document.createElement("textarea");
+        t.value = txt; t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select(); ok = document.execCommand("copy"); t.remove();
+      } catch { /* sem cópia: a chave fica à vista pra copiar à mão */ }
     }
+    setCopiou(ok);
+    trackEvent("revista_pix_copiado", { valor: String(totalPix) });
+    if (ok) setTimeout(() => setCopiou(false), 4000);
   };
 
   return (
-    <div className={r.carFundo} onClick={(e) => { if (e.target === e.currentTarget && !enviando) onFechar(); }}>
+    <div className={r.carFundo} onClick={(e) => { if (e.target === e.currentTarget) onFechar(); }}>
       <div className={r.car} role="dialog" aria-label="Seu carrinho">
         <div className={r.carCab}>
-          <strong>Seu carrinho</strong>
+          <strong>Sua sacola</strong>
           <button className={r.carX} onClick={onFechar} aria-label="Fechar">×</button>
         </div>
 
         {itens.length === 0 ? (
-          <p className={r.carVazio}>Seu carrinho está vazio. Escolha o plano do bebê e toque em Colocar no carrinho.</p>
-        ) : etapa === "itens" ? (
+          <p className={r.carVazio}>Sua sacola está vazia. Escolha o plano do bebê e toque em Quero este plano.</p>
+        ) : (
           <>
-            {acabouDeColocar && <p className={r.carAdicionado}>Plano colocado no carrinho</p>}
+            {acabouDeColocar && <p className={r.carAdicionado}>✓ Plano na sacola. Falta só escolher como pagar.</p>}
             <ul className={r.carItens}>
               {itens.map((it, i) => {
                 const d = detalheItem(it);
@@ -111,46 +130,63 @@ export function Carrinho({ itens, setItens, onFechar, pagamentoOnline, acabouDeC
                       <b>{it.qtd}</b>
                       <button onClick={() => mudarQtd(i, 1)} aria-label="Mais um" disabled={it.qtd >= 4}>+</button>
                     </span>
-                    <b className={r.carValor}>{reais(d.opcao.total * it.qtd)}</b>
                   </li>
                 );
               })}
             </ul>
-            <div className={r.carTotal}>
-              <span>Total</span>
-              <strong>{reais(total)}</strong>
-              <small>ou em até 10x de {reais(total / 10)}</small>
-              <small className={r.avista}>À vista no Pix: {reais(totalAvista(itens))}</small>
+
+            <p className={r.cpTitulo}>Como você quer pagar?</p>
+            <div className={r.cpOpcoes} role="radiogroup" aria-label="Forma de pagamento">
+              <button type="button" role="radio" aria-checked={modo === "pix"} className={`${r.cpOpcao} ${modo === "pix" ? r.cpAtiva : ""}`} onClick={() => setModo("pix")}>
+                <span className={r.cpSelo}>Melhor preço</span>
+                <span className={r.cpNome}>💠 Pix à vista</span>
+                <Preco v={totalPix} />
+                <span className={r.cpObs}>economize {reais(economia)}</span>
+              </button>
+              <button type="button" role="radio" aria-checked={modo === "cartao"} className={`${r.cpOpcao} ${modo === "cartao" ? r.cpAtiva : ""}`} onClick={() => setModo("cartao")}>
+                <span className={r.cpNome}>💳 Cartão de crédito</span>
+                <span className={r.cpParc}>10x de <Preco v={total / 10} /></span>
+                <span className={r.cpObs}>sem juros · total {reais(total)}</span>
+              </button>
             </div>
-            {pagamentoOnline && (
-              <button className={r.botaoContratar} onClick={() => setEtapa("dados")}>Comprar pelo site</button>
+
+            {modo === "pix" && (
+              <div className={r.cpPix}>
+                <ol className={r.cpPassos}>
+                  <li><b>1</b> Copie a chave Pix da Vittalis</li>
+                  <li><b>2</b> Pague <strong>{reais(totalPix)}</strong> no app do seu banco</li>
+                  <li><b>3</b> Envie o comprovante pra Enfermagem no WhatsApp</li>
+                </ol>
+                <div className={r.cpChave}>
+                  <small>Chave Pix {pix.tipo === "evp" ? "aleatória" : "(CNPJ)"}</small>
+                  <code>{chaveBonita(pix)}</code>
+                  <small>Favorecido: {pix.favorecido || "VITTALIS SAÚDE LTDA"}</small>
+                </div>
+                <button type="button" className={r.cpCopiar} onClick={copiar}>{copiou ? "✓ Chave copiada! Agora cole no seu banco" : "📋 Copiar chave Pix"}</button>
+                <LinkWhatsOrigem mensagem={msgPix(itens)} slug="revista-plano-vacinal" nomeCampanha="Revista: pagou no Pix" className={r.cpWhats}>
+                  Já paguei · enviar o comprovante
+                </LinkWhatsOrigem>
+                <p className={r.notaPreco}>A Enfermagem confirma o pagamento e já marca a agenda de vacinas do bebê.</p>
+              </div>
             )}
-            <LinkWhatsOrigem mensagem={textoAjuda(itens)} slug="revista-plano-vacinal" nomeCampanha="Revista: carrinho pediu ajuda" className={r.botaoAjuda}>
-              Pedir ajuda à Enfermagem pelo WhatsApp
+
+            {modo === "cartao" && (
+              <div className={r.cpPix}>
+                <p className={r.cpCartaoTxt}>A nossa Enfermagem envia o link do cartão pelo WhatsApp: <strong>10x de {reais(total / 10)} sem juros</strong>, sem sair de casa.</p>
+                <LinkWhatsOrigem mensagem={msgCartao(itens)} slug="revista-plano-vacinal" nomeCampanha="Revista: quer pagar no cartão" className={r.cpWhats}>
+                  Fechar no cartão com a Enfermagem
+                </LinkWhatsOrigem>
+                <p className={r.notaPreco}>O atendimento é rápido: o carrinho já vai escrito na mensagem.</p>
+              </div>
+            )}
+
+            {!modo && <p className={r.cpEscolha}>Toque numa das opções acima para continuar.</p>}
+
+            <p className={r.cpSeguro}>🔒 Antes de começar, a Enfermagem confere a carteira de vacinação do bebê.</p>
+            <LinkWhatsOrigem mensagem={msgDuvida(itens)} slug="revista-plano-vacinal" nomeCampanha="Revista: carrinho pediu ajuda" className={r.cpDuvida}>
+              Tenho uma dúvida antes de fechar
             </LinkWhatsOrigem>
-            <p className={r.notaPreco}>
-              {pagamentoOnline === false
-                ? "Fale com a nossa Enfermagem no WhatsApp: ela confere a carteira do bebê e envia o pagamento."
-                : "Na ajuda, a Enfermagem responde no WhatsApp com o carrinho que você montou."}
-            </p>
             <button className={r.carVoltar} onClick={onFechar}>← Continuar vendo a revista</button>
-          </>
-        ) : (
-          <>
-            <p className={r.carResumo}>{itens.length === 1 ? "1 plano" : `${itens.length} planos`} · <strong>{reais(total)}</strong></p>
-            <div className={r.carForm}>
-              <label>Seu nome<input value={nome} onChange={(e) => setNome(e.target.value)} autoComplete="name" maxLength={120} /></label>
-              <label>WhatsApp com DDD<input value={tel} onChange={(e) => setTel(e.target.value)} inputMode="tel" autoComplete="tel" placeholder="(98) 9 0000-0000" maxLength={20} /></label>
-              <label>Nome do bebê <span>(opcional)</span><input value={bebe} onChange={(e) => setBebe(e.target.value)} maxLength={120} /></label>
-              <label>Data de nascimento do bebê <span>(opcional)</span><input type="date" value={nasc} onChange={(e) => setNasc(e.target.value)} /></label>
-            </div>
-            <p className={r.notaLgpd}>Usamos esses dados só pra Enfermagem montar a agenda de vacinas do bebê (LGPD).</p>
-            {erro && <p className={r.carErro}>{erro}</p>}
-            <button className={r.botaoContratar} onClick={pagar} disabled={enviando}>
-              {enviando ? "Abrindo o pagamento…" : `Ir para o pagamento · ${reais(total)}`}
-            </button>
-            <p className={r.notaPreco}>Pagamento seguro pela InfinitePay: Pix ou cartão de crédito.</p>
-            <button className={r.carVoltar} onClick={() => setEtapa("itens")} disabled={enviando}>← Voltar ao carrinho</button>
           </>
         )}
       </div>
