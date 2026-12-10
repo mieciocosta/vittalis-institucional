@@ -164,6 +164,7 @@ export function Revista() {
         <img src="/images/revista/capa-familia.webp" alt="Mãe, pai e bebê sorrindo juntos no sofá de casa" className={r.capaImpactoFoto} width={1568} height={882} fetchPriority="high" />
         <img src="/images/revista/capa-familia.webp" alt="" aria-hidden className={r.capaImpactoDesfoque} width={1568} height={882} />
         <div className={r.capaImpactoVeu} />
+        <CelularCapa />
         <div className={r.capaImpactoDentro}>
           <div className={r.capaImpactoTexto}>
             <p className={r.capaImpactoSelo}>Plano Vacinal do bebê · Vittalis Saúde</p>
@@ -778,6 +779,26 @@ const VIDEOS_CELULAR: { secao: string; src: string; poster: string; legenda: str
   { secao: "servicos", src: "/videos/vacinacao-clinica.mp4", poster: "/videos/vacinacao-clinica.jpg", legenda: "Na clínica" },
 ];
 
+/** 10/12, pedido do master: "no celular, deixa esse celular fixo nessa parte de cima, onde tem o casal".
+ *  Só no celular (CSS): um celular pequeno preso no alto da capa, que sobe junto com ela ao rolar. */
+function CelularCapa() {
+  const [som, setSom] = useState(false);
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => { const v = ref.current; if (v) { v.muted = !som; v.play().catch(() => {}); } }, [som]);
+  const v = VIDEOS_CELULAR[0];
+  return (
+    <aside className={r.celCapa} aria-label="Vídeo da Vittalis">
+      <div className={r.celTela}>
+        <span className={r.celNotch} aria-hidden />
+        <video ref={ref} src={v.src} poster={v.poster} autoPlay muted={!som} loop playsInline preload="metadata" aria-label={v.legenda} />
+        <div className={r.celBotoes}>
+          <button type="button" onClick={() => setSom((x) => !x)} aria-label={som ? "Tirar o som" : "Ligar o som"}>{som ? "🔊" : "🔇"}</button>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
 function CelularFlutuante() {
   const [i, setI] = useState(0);
   const [som, setSom] = useState(false);
@@ -810,6 +831,14 @@ function CelularFlutuante() {
     return () => window.removeEventListener("resize", medir);
   }, []);
   const fechado = min || (apertado && !abriuMesmo);
+  // No celular, enquanto a capa está na tela, o vídeo é o da capa (CelularCapa): a pílula espera.
+  const [naCapa, setNaCapa] = useState(true);
+  useEffect(() => {
+    const ver = () => { const h = document.getElementById("topo"); setNaCapa(!!h && h.getBoundingClientRect().bottom > 80); };
+    ver();
+    window.addEventListener("scroll", ver, { passive: true });
+    return () => window.removeEventListener("scroll", ver);
+  }, []);
 
   // Troca o vídeo pelo capítulo que está no meio da tela.
   useEffect(() => {
@@ -839,6 +868,7 @@ function CelularFlutuante() {
   const v = VIDEOS_CELULAR[i];
   const proximo = () => { manual.current = Date.now(); setI((x) => (x + 1) % VIDEOS_CELULAR.length); };
 
+  if (pequeno && naCapa && !abriuMesmo) return null;
   if (fechado) {
     return (
       <button type="button" className={r.celMini} onClick={() => { setMin(false); setAbriuMesmo(true); }} aria-label="Abrir os vídeos">

@@ -2029,3 +2029,9 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 .pvEcoPct { margin-top: 2px !important; font-size: 13px !important; color: #2f6b4b !important; }
 .cpPreco { font-size: 20px !important; font-weight: 800; color: #0d2b3a; font-variant-numeric: lining-nums tabular-nums; }
 :root:has(main[class*="pagina"]) { color-scheme: only light; }
+/* 10/12: celular pequeno fixo no alto da capa, só no celular */
+.celCapa { display: none; }
+@media (max-width: 900px) {
+  .celCapa { display: block; position: absolute; top: 14px; left: 14px; z-index: 3; width: 92px; }
+  .celCapa .celTela { width: 100%; }
+}
