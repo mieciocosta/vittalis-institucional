@@ -310,7 +310,7 @@ export function Revista() {
       <Abertura
         num="03" capitulo="Aplicação de brinco" foto="/images/revista/brinco.webp" ladoEsquerdo
         titulo={<>O primeiro <em>brilho</em> da sua princesa</>}
-        frase="Laserterapia, brincos estéreis em ouro 18 quilates de marcas mundiais e um presente para guardar o momento."
+        frase="Laserterapia, brincos estéreis banhados a ouro 18 quilates, de marcas mundiais e um presente para guardar o momento."
       />
       {/* 03 · BRINCO como vitrine de joalheria (08/12, "aqui também não ficou bom"). */}
       <section id="brinco" className={r.brSecao}>
@@ -754,7 +754,7 @@ function VideoAoRolar({ src, poster, legenda }: { src: string; poster: string; l
 const BRINCO_DETALHES = [
   // 08/12, pedido do master: "laserterapia, marcas mundiais e brincos estéreis e 18 quilates".
   { titulo: "Laserterapia", texto: "Laser de baixa intensidade para mais conforto na aplicação." },
-  { titulo: "Ouro 18 quilates", texto: "Brincos nobres, delicados para a pele do bebê." },
+  { titulo: "Banhado a ouro 18 quilates", texto: "Brincos banhados a ouro 18 quilates, delicados para a pele do bebê." },
   { titulo: "Brincos estéreis", texto: "Embalados um a um, abertos na hora da aplicação." },
   { titulo: "Marcas mundiais", texto: "As mesmas linhas usadas nas melhores clínicas do mundo." },
   { titulo: "Método de amenização da dor", texto: "Técnica delicada para ela sentir o mínimo." },
