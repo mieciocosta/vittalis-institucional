@@ -947,7 +947,8 @@ function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano[
   // 08/12, pedido do master: "cada um de uma cor está ruim, não gera desejo, não gostei da organização dos meses".
   // Os dois cartões no mesmo marfim com ouro (o 0 a 18 só ganha a moldura dourada e a fita), o calendário vira
   // uma linha do tempo de bolinhas com as vacinas por mês, e as duas opções viram uma chave simples.
-  const [escolha, setEscolha] = useState<Opcao["id"]>("maxima");
+  // 10/12, pedido do master: começa SEM o anticorpo (menor valor, "os pais não se assustam"); a chave inclui.
+  const [escolha, setEscolha] = useState<Opcao["id"]>("essencial");
   const o = plano.opcoes.find((x) => x.id === escolha) ?? plano.opcoes[0];
   const doses = plano.etapas.reduce((n, e) => n + e.doses.filter((d) => !d.soMaxima).length, 0);
   const top = plano.id === "ate18";
@@ -985,11 +986,25 @@ function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano[
           })}
         </ol>
 
-        <div className={r.pvChave} role="radiogroup" aria-label={`Opções do plano ${plano.faixa}`}>
-          <button type="button" role="radio" aria-checked={escolha === "maxima"} className={escolha === "maxima" ? r.pvChaveAtiva : undefined} onClick={() => setEscolha("maxima")}>Com anticorpo VSR</button>
-          <button type="button" role="radio" aria-checked={escolha === "essencial"} className={escolha === "essencial" ? r.pvChaveAtiva : undefined} onClick={() => setEscolha("essencial")}>Sem anticorpo</button>
-        </div>
-        <p className={r.pvChaveNota}>{escolha === "maxima" ? "Inclui o anticorpo contra o VSR, que protege da bronquiolite, ao nascer." : "Todas as vacinas do calendário, sem o anticorpo contra o VSR."}</p>
+        {/* 10/12: a escolha virou uma chave em destaque, desligada no começo; a frase embaixo explica. */}
+        <button
+          type="button"
+          role="switch"
+          aria-checked={escolha === "maxima"}
+          className={`${r.vsrChave} ${escolha === "maxima" ? r.vsrLigada : ""}`}
+          onClick={() => setEscolha((x) => (x === "maxima" ? "essencial" : "maxima"))}
+        >
+          <span className={r.vsrTexto}>
+            <strong>🛡️ Incluir o anticorpo contra o VSR</strong>
+            <small>Proteção extra contra a bronquiolite</small>
+          </span>
+          <span className={r.vsrTrilho} aria-hidden><span className={r.vsrBola} /></span>
+        </button>
+        <p className={r.vsrNota}>
+          {escolha === "maxima"
+            ? "✓ Anticorpo incluído: o bebê fica protegido contra a bronquiolite desde o nascimento. Toque na chave para ver o plano sem ele."
+            : "Este é o plano com todas as vacinas, sem o anticorpo. Quer mais proteção contra a bronquiolite? Toque na chave para incluir e ver o novo valor."}
+        </p>
 
         {/* 10/12, pedido do master: "coloca primeiro o orçamento e depois a economia" e "melhora esses números".
             1º o orçamento (de/por, Pix à vista em destaque, cartão em 10x), depois a economia e a comparação. */}
