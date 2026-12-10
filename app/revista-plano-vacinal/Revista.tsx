@@ -170,12 +170,7 @@ export function Revista() {
             <p className={r.capaImpactoSelo}>Plano Vacinal do bebê · Vittalis Saúde</p>
             <h1 className={r.lxCapaTitulo}>O primeiro cuidado da vida dele merece ser <em>inesquecível</em></h1>
             <p className={r.capaImpactoSub}>Todas as vacinas do bebê, com menos dor, duas vacinadoras e o conforto da sua casa. Um calendário pensado em cada detalhe pela nossa enfermagem.</p>
-            <div className={r.capaImpactoBotoes}>
-              <a href="#escolha" className={r.capaBotaoPrincipal}>Conhecer os planos</a>
-              <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero falar com a Enfermagem." slug={SLUG} nomeCampanha="Revista: capa" className={r.capaBotaoWhats}>
-                <IconeWhats /> Falar com a Enfermagem
-              </LinkWhatsOrigem>
-            </div>
+            {/* 10/12, pedido do master: sem os botões Conhecer os planos e Falar com a Enfermagem na capa: a revista apresenta o plano primeiro. */}
             <ul className={r.capaSelos}>
               <li><IconeCheck /> 2 vacinadoras, menos dor</li>
               <li><IconeCheck /> Em casa ou na clínica</li>
