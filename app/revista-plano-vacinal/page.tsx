@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Revista } from "./Revista";
 
@@ -18,6 +18,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+// 10/12: o celular do master abriu a página com o "modo escuro forçado" do navegador, que inverte as
+// cores e deixa os números ilegíveis. A página só tem a versão clara: avisamos isso ao navegador.
+export const viewport: Viewport = { colorScheme: "only light" };
 
 // Títulos em Plus Jakarta Sans, como a página de Pediatria (08/12, pedido do master)
 const fonteTitulos = localFont({

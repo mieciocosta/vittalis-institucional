@@ -787,13 +787,17 @@ function CelularFlutuante() {
   const [apertado, setApertado] = useState(false);
   const [largura, setLargura] = useState<number | null>(null);
   const [abriuMesmo, setAbriuMesmo] = useState(false);
+  const [pequeno, setPequeno] = useState(false);
   const ref = useRef<HTMLVideoElement>(null);
   const manual = useRef(0);
 
   useEffect(() => {
     const medir = () => {
       const vw = window.innerWidth;
-      if (vw <= 900) { setApertado(false); setLargura(null); return; }
+      // 10/12, pedido do master: "pelo celular o vídeo pega boa parte da página". No celular começa
+      // como a pílula "Vídeos" e, aberto, fica num celular pequeno no canto.
+      if (vw <= 900) { setApertado(true); setLargura(null); setPequeno(true); return; }
+      setPequeno(false);
       // Cabe na sobra ao lado do conteúdo (container de 1080 px), com folga de 28 px.
       const sobra = (vw - 1080) / 2 - 28;
       const ideal = Math.min(210, Math.max(110, (window.innerHeight - 84 - 250) * 0.47));
@@ -844,7 +848,7 @@ function CelularFlutuante() {
     );
   }
   return (
-    <aside className={r.celular} aria-label="Vídeos da Vittalis" style={largura && !abriuMesmo ? { width: largura } : undefined}>
+    <aside className={r.celular} aria-label="Vídeos da Vittalis" style={pequeno ? { width: 112 } : largura && !abriuMesmo ? { width: largura } : undefined}>
       <div className={r.celTela}>
         <span className={r.celNotch} aria-hidden />
         <video key={v.src} ref={ref} src={v.src} poster={v.poster} autoPlay muted={!som} playsInline preload="metadata" onEnded={proximo} onError={proximo} aria-label={v.legenda} />
@@ -914,16 +918,6 @@ function VideosCapa() {
 
 /** Cada plano como um produto de vitrine (08/12, "uma verdadeira loja, que gere desejo"):
  *  foto grande, nome, o que vem no plano, preço riscado, parcelas, à vista e a chave do anticorpo contra o VSR. */
-/** 10/12, "o layout dos números não tá bom": R$ e centavos pequenos, o valor grande e alinhado. */
-function Preco({ v, grande }: { v: number; grande?: boolean }) {
-  const [int, cent] = v.toFixed(2).split(".");
-  return (
-    <span className={`${r.preco} ${grande ? r.precoGrande : ""}`}>
-      <small>R$</small>{Number(int).toLocaleString("pt-BR")}<small>,{cent}</small>
-    </span>
-  );
-}
-
 function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano["id"], o: Opcao["id"]) => void }) {
   // 08/12, pedido do master: "cada um de uma cor está ruim, não gera desejo, não gostei da organização dos meses".
   // Os dois cartões no mesmo marfim com ouro (o 0 a 18 só ganha a moldura dourada e a fita), o calendário vira
@@ -932,7 +926,6 @@ function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano[
   const o = plano.opcoes.find((x) => x.id === escolha) ?? plano.opcoes[0];
   const doses = plano.etapas.reduce((n, e) => n + e.doses.filter((d) => !d.soMaxima).length, 0);
   const top = plano.id === "ate18";
-  const off = Math.round((1 - o.total / o.de) * 100);
   return (
     <article className={`${r.pv} ${top ? r.pvTop : ""}`}>
       {top && <span className={r.pvFita}>✦ O mais escolhido</span>}
@@ -975,35 +968,26 @@ function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano[
 
         {/* 10/12, pedido do master: "coloca primeiro o orçamento e depois a economia" e "melhora esses números".
             1º o orçamento (de/por, Pix à vista em destaque, cartão em 10x), depois a economia e a comparação. */}
+        {/* 10/12, 2ª ordem do master: "o valor do investimento no Pix e no crédito, o valor normal de cada um;
+            no crédito o total em 10x de, a parcela sem juros; embaixo a economia; número no formato normal". */}
         <div className={r.pvValor}>
           <div className={r.pvOrc}>
-            <p className={r.pvOrcTopo}><span>Seu orçamento</span><em>Condição de dezembro</em></p>
-            <p className={r.pvOrcDe}>De <s>{reais(o.de)}</s> por</p>
-            <div className={r.pvOrcPix}>
-              <span className={r.pvOrcRot}>À vista no Pix</span>
-              <Preco v={o.avista} grande />
+            <p className={r.pvOrcTopo}><span>Seu investimento</span><em>Condição de dezembro</em></p>
+            <div className={r.pvLinhaPreco}>
+              <span>💠 Pix à vista</span>
+              <strong>{reais(o.avista)}</strong>
             </div>
-            <div className={r.pvOrcCartao}>
-              <span>ou no cartão de crédito</span>
-              <b>{o.parcelas}x de <Preco v={o.total / o.parcelas} /></b>
-              <small>sem juros · total {reais(o.total)} <b className={r.mlOff}>{off}% OFF</b></small>
+            <div className={r.pvLinhaPreco}>
+              <span>💳 No crédito</span>
+              <strong>{reais(o.total)}</strong>
+              <small>em {o.parcelas}x de {reais(o.total / o.parcelas)} sem juros</small>
             </div>
           </div>
-          <div className={r.pvEco}>
-            <small>E a sua família economiza</small>
-            <strong>{reais(o.de - o.avista)}</strong>
-            <span>{Math.round((1 - o.avista / o.de) * 100)}% a menos que pagar as vacinas avulsas</span>
+          <div className={r.pvEcoSimples}>
+            <p>Valor das vacinas avulsas: <s>{reais(o.de)}</s></p>
+            <p className={r.pvEcoValor}>Você economiza <strong>{reais(o.de - o.avista)}</strong> no Pix</p>
+            <p className={r.pvEcoPct}>{Math.round((1 - o.avista / o.de) * 100)}% a menos que pagar as vacinas avulsas</p>
           </div>
-          <ul className={r.pvBarras}>
-            <li>
-              <p><span>Vacinas avulsas</span><s>{reais(o.de)}</s></p>
-              <i className={r.pvBarraAvulsa} style={{ width: "100%" }} />
-            </li>
-            <li className={r.pvBarraMelhor}>
-              <p><span>Plano Vacinal no Pix</span><b>{reais(o.avista)}</b></p>
-              <i className={r.pvBarraPix} style={{ width: `${Math.round((o.avista / o.de) * 100)}%` }} />
-            </li>
-          </ul>
         </div>
 
         <button className={r.pvComprar} onClick={() => onComprar(plano.id, o.id)}>Quero este plano</button>

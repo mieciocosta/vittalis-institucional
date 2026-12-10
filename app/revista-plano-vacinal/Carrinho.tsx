@@ -50,11 +50,6 @@ function chaveBonita(p: Pix) {
   return p.chave;
 }
 
-function Preco({ v }: { v: number }) {
-  const [int, cent] = v.toFixed(2).split(".");
-  return <span className={r.cpPreco}><small>R$</small>{Number(int).toLocaleString("pt-BR")}<small>,{cent}</small></span>;
-}
-
 export function Carrinho({ itens, setItens, onFechar, acabouDeColocar }: {
   acabouDeColocar?: boolean;
   itens: ItemCarrinho[];
@@ -140,13 +135,13 @@ export function Carrinho({ itens, setItens, onFechar, acabouDeColocar }: {
               <button type="button" role="radio" aria-checked={modo === "pix"} className={`${r.cpOpcao} ${modo === "pix" ? r.cpAtiva : ""}`} onClick={() => setModo("pix")}>
                 <span className={r.cpSelo}>Melhor preço</span>
                 <span className={r.cpNome}>💠 Pix à vista</span>
-                <Preco v={totalPix} />
+                <span className={r.cpPreco}>{reais(totalPix)}</span>
                 <span className={r.cpObs}>economize {reais(economia)}</span>
               </button>
               <button type="button" role="radio" aria-checked={modo === "cartao"} className={`${r.cpOpcao} ${modo === "cartao" ? r.cpAtiva : ""}`} onClick={() => setModo("cartao")}>
                 <span className={r.cpNome}>💳 Cartão de crédito</span>
-                <span className={r.cpParc}>10x de <Preco v={total / 10} /></span>
-                <span className={r.cpObs}>sem juros · total {reais(total)}</span>
+                <span className={r.cpPreco}>{reais(total)}</span>
+                <span className={r.cpObs}>em 10x de {reais(total / 10)} sem juros</span>
               </button>
             </div>
 
