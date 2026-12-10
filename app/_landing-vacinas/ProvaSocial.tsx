@@ -53,8 +53,8 @@ export const VIDEOS = {
   rotavirus: {
     src: "/videos/vacinacao-rotavirus.mp4",
     poster: "/videos/vacinacao-rotavirus.jpg",
-    titulo: "Rotavírus, a vacina de gotinha",
-    legenda: "A nossa equipe explica a vacina do bebê",
+    titulo: "Vacinação domiciliar",
+    legenda: "A equipe da Vittalis vai até a sua casa",
   },
 } satisfies Record<string, VideoFamilia>;
 
