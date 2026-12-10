@@ -670,6 +670,20 @@ export function Revista() {
         </div>
       </section>
 
+      {/* 10/12, pedido do master: botão em destaque pro Instagram da clínica. */}
+      <section className={r.igSecao} aria-label="Instagram da Vittalis">
+        <div className={r.igCartao}>
+          <span className={r.igIcone} aria-hidden>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none" /></svg>
+          </span>
+          <div className={r.igTexto}>
+            <strong>Acompanhe a Vittalis no Instagram</strong>
+            <span>Bastidores, dicas de vacinação e o dia a dia das famílias que cuidamos.</span>
+          </div>
+          <a href={BRAND.instagram} target="_blank" rel="noopener noreferrer" className={r.igBotao}>Seguir @vittalissaudeslz</a>
+        </div>
+      </section>
+
       {/* ── RODAPÉ ───────────────────────────────────── */}
       <footer className={r.rodape}>
         <div className={r.container}>

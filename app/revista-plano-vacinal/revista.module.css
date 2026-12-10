@@ -2091,3 +2091,12 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 .vcDifSus strong, .vcDifNossa strong { font-size: 14px; color: #0d2b3a; }
 .vcDifRodape { margin: 10px 0 0; font-size: 12.5px; color: #6b7a80; text-align: center; }
 @media (max-width: 480px) { .vcDifGrade { grid-template-columns: 1fr; } }
+/* 10/12: botão do Instagram em destaque */
+.igSecao { padding: 28px 16px; background: #fdf8ef; }
+.igCartao { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 22px; background: #fff; border: 1px solid #ecdcb5; box-shadow: 0 14px 30px -20px rgba(13,43,58,.5); }
+.igIcone { flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(45deg, #f9ce34, #ee2a7b 50%, #6228d7); }
+.igTexto { flex: 1; display: grid; gap: 3px; }
+.igTexto strong { font-size: 17px; color: #0d2b3a; }
+.igTexto span { font-size: 14px; color: #4b5d66; line-height: 1.4; }
+.igBotao { flex: none; padding: 13px 18px; border-radius: 999px; background: linear-gradient(45deg, #f9ce34, #ee2a7b 50%, #6228d7); color: #fff !important; font-weight: 800; font-size: 14.5px; text-decoration: none; white-space: nowrap; }
+@media (max-width: 640px) { .igCartao { flex-direction: column; text-align: center; } .igBotao { width: 100%; text-align: center; } }
