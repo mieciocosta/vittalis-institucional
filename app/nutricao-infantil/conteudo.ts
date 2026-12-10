@@ -81,7 +81,7 @@ export const C: ConteudoLP = {
     itens: [
       { icone: "☕", titulo: "Conversa com a família", texto: "Rotina, o que ele come, o que recusa e como é a hora da refeição. Sem julgamento." },
       { icone: "📏", titulo: "Avaliação do crescimento", texto: "Peso, altura e a curva de crescimento da criança." },
-      { icone: "🗺️", titulo: "Mapa dos alimentos", texto: "O que ele já aceita vira a ponte para os próximos alimentos." },
+      { icone: "🗺️", titulo: "Mapa dos alimentos", texto: "O que ele já aceita se torna a ponte para os próximos alimentos." },
       { icone: "🧭", titulo: "Plano para casa", texto: "Combinados simples e possíveis, e retornos para ajustar e comemorar cada novo alimento." },
     ],
     levar: ["A Caderneta da Criança", "Uma lista do que ele come numa semana", "Exames de sangue recentes, se tiver"],

@@ -39,7 +39,7 @@ export const C: ConteudoLP = {
     itens: [
       "Escuta que \"cada um tem seu tempo\", mas ele está demorando muito",
       "O bebê nasceu prematuro e você quer acompanhar de perto",
-      "Ele vira a cabeça sempre para o mesmo lado",
+      "Ele gira a cabeça sempre para o mesmo lado",
       "Anda na ponta dos pés ou cai muito mais que os amigos",
       "O pediatra comentou sobre o tônus ou a postura",
       "Ele evita correr, pular ou subir escadas",

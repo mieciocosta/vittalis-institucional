@@ -49,7 +49,7 @@ const msgIdade = (quem: string) => `Olá! Vim pelo site da Vittalis. ${quem} e q
 export const FASES: Fase[] = [
   {
     idade: "Até 1", unidade: "ano", rotulo: "Meu bebê tem até 1 ano",
-    espera: ["Balbucia (“bababa”, “dadada”)", "Vira a cabeça quando ouve a sua voz", "Aponta e dá tchau perto de 1 ano"],
+    espera: ["Balbucia (“bababa”, “dadada”)", "Gira a cabeça quando ouve a sua voz", "Aponta e dá tchau perto de 1 ano"],
     atencao: "Não reage a sons ou quase não balbucia",
     msg: msgIdade("Meu bebê tem até 1 ano"),
   },
