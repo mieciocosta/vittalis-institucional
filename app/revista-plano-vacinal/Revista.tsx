@@ -954,7 +954,8 @@ function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano[
   const top = plano.id === "ate18";
   return (
     <article className={`${r.pv} ${top ? r.pvTop : ""}`}>
-      {top && <span className={r.pvFita}>✦ O mais escolhido</span>}
+      {/* 10/12, pedido do master: no lugar da faixa em cima da testa do bebê, um selo de ouro no canto. */}
+      {top && <span className={r.pvSelo} aria-label="O mais escolhido"><small>★ ★ ★</small><b>O mais</b><b>escolhido</b></span>}
       <div className={r.pvFoto}>
         <img src={plano.foto} alt={`Bebê sorrindo · Plano Vacinal ${plano.faixa}`} loading="lazy" width={640} height={800} />
         <span>{top ? "Coleção completa" : "Primeiros meses"}</span>
