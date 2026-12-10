@@ -2100,3 +2100,25 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 .igTexto span { font-size: 14px; color: #4b5d66; line-height: 1.4; }
 .igBotao { flex: none; padding: 13px 18px; border-radius: 999px; background: linear-gradient(45deg, #f9ce34, #ee2a7b 50%, #6228d7); color: #fff !important; font-weight: 800; font-size: 14.5px; text-decoration: none; white-space: nowrap; }
 @media (max-width: 640px) { .igCartao { flex-direction: column; text-align: center; } .igBotao { width: 100%; text-align: center; } }
+/* 10/12: formaturas dos clientes em quadros flutuantes */
+.fmSecao { padding: 44px 0 52px; background: linear-gradient(180deg, #fdf8ef, #eef8f8); text-align: center; overflow: hidden; }
+.fmEtiqueta { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #9c7a34; }
+.pagina.pagina .fmTitulo { margin: 0; font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 40px; color: #0d2b3a; }
+.fmTitulo em { color: #b8913f; }
+.fmSub { margin: 10px auto 0; max-width: 560px; font-size: 15.5px; line-height: 1.55; color: #4b5d66; }
+.fmGrade { margin-top: 28px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+.fmQuadro { margin: 0; padding: 10px 10px 12px; background: #fff; border-radius: 18px; box-shadow: 0 22px 40px -22px rgba(13,43,58,.55), 0 0 0 1px #ecdcb5; animation: fmFlutua 5s ease-in-out infinite; }
+.fmQuadro:nth-child(odd) { transform: rotate(-2deg); }
+.fmQuadro:nth-child(even) { transform: rotate(2deg); }
+.fmQuadro img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; }
+.fmQuadro figcaption { margin-top: 8px; font-size: 14px; font-weight: 800; color: #0d2b3a; }
+@keyframes fmFlutua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@media (max-width: 900px) {
+  .pagina.pagina .fmTitulo { font-size: 32px; }
+  .fmGrade { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding: 14px 18px 22px; margin: 18px -16px 0; }
+  .fmQuadro { flex: 0 0 68%; scroll-snap-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .fmQuadro { animation: none; } }
+/* 7 formandos: fotos com a altura natural (quadradas e 4:5), 4 por linha no computador */
+.fmGrade { grid-template-columns: repeat(4, 1fr); align-items: start; }
+.fmQuadro img { aspect-ratio: auto; }

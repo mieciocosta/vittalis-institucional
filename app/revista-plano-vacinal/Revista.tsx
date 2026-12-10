@@ -282,6 +282,23 @@ export function Revista() {
         classes={{ secao: r.lxSecaoCreme, container: r.container, cabeca: r.lxCabeca, etiqueta: r.lxEtiqueta, titulo: r.lxTitulo, intro: r.lxSub }}
       />
 
+      {/* 10/12, pedido do master: fotos das formaturas do Plano Vacinal dos nossos clientes, em quadros flutuantes. */}
+      <section className={r.fmSecao} aria-labelledby="fm-titulo">
+        <div className={r.container}>
+          <p className={r.fmEtiqueta}>🎓 Nossos formandos</p>
+          <h2 id="fm-titulo" className={r.fmTitulo}>Formatura do <em>Plano Vacinal</em></h2>
+          <p className={r.fmSub}>Cada bebê que completa o plano ganha a sua formatura, com beca, canudo e muita festa. Olha só alguns dos nossos pequenos formandos:</p>
+          <div className={r.fmGrade}>
+            {[["ana-liz", "Ana Liz"], ["madalena", "Madalena"], ["aurora", "Aurora"], ["murilo", "Murilo"], ["rebeca", "Rebeca"], ["cecilia", "Cecília"], ["matteo", "Matteo"]].map(([f, n], k) => (
+              <figure key={f} className={r.fmQuadro} style={{ animationDelay: `${k * 0.6}s` }}>
+                <img src={`/images/revista/formandos/${f}.jpg`} alt={`Formatura do Plano Vacinal de ${n} na Vittalis`} loading="lazy" width={800} height={800} />
+                <figcaption>🎓 {n}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── 02 · BENEFÍCIOS, cada um com a sua foto (08/12, "imagens reais dos benefícios") ── */}
       <Desejo foto="/images/revista/beneficio-simultanea.webp" frase="Agora imagine tudo isso, do primeiro dia aos 18 meses, sem a sua família se preocupar com nada." chamada="Quero esse cuidado para o meu bebê" />
 
