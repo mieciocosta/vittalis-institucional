@@ -20,8 +20,9 @@ export const metadata: Metadata = {
 };
 
 // 10/12: o celular do master abriu a página com o "modo escuro forçado" do navegador, que inverte as
-// cores e deixa os números ilegíveis. A página só tem a versão clara: avisamos isso ao navegador.
-export const viewport: Viewport = { colorScheme: "only light" };
+// cores (a logo branca ficava preta). "only light" não bastou no navegador dele. Declarando "light dark",
+// o navegador entende que a página já cuida do escuro e não força nada; as cores são as mesmas nos dois.
+export const viewport: Viewport = { colorScheme: "light dark" };
 
 // Títulos em Plus Jakarta Sans, como a página de Pediatria (08/12, pedido do master)
 const fonteTitulos = localFont({
