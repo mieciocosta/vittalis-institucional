@@ -736,20 +736,15 @@ export function Revista() {
       </footer>
 
       {/* Barra fixa: o carrinho (ou o plano escolhido, com o carrinho vazio) */}
+      {/* 10/12, pedido do master: sem a barra "A coleção Vittalis · Ver os planos"; ela só aparece com plano no carrinho. */}
+      {qtdCarrinho > 0 && (
       <div className={r.barra}>
-        {qtdCarrinho > 0 ? (
           <>
             <span><small>{qtdCarrinho === 1 ? "1 plano no carrinho" : `${qtdCarrinho} planos no carrinho`}</small><strong>{reais(totalCarrinho(carrinho))}</strong></span>
             <button className={r.barraBotao} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }}>Ver carrinho</button>
           </>
-        ) : (
-          <>
-            {/* Sem valor na barra: o preço só aparece na coleção (pedido da direção, 08/12). */}
-            <span><small>Plano Vacinal do bebê</small><strong>A coleção Vittalis</strong></span>
-            <a className={r.barraBotao} href="#escolha">Ver os planos</a>
-          </>
-        )}
       </div>
+      )}
 
       {carrinhoAberto && (
         <Carrinho
