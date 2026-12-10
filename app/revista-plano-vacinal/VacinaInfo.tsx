@@ -10,6 +10,25 @@ import r from "./revista.module.css";
 
 type Info = { icone: string; protege: string; esquema: string; publico: string; como: string; nota?: string };
 
+/** 10/12, pedido do master: a diferença entre a vacina da rede pública e a da Vittalis, em cada vacina. */
+export const DIFERENCA: Record<string, { sus: string; nossa: string }> = {
+  "BCG": { sus: "Oferecida na maternidade e nos postos.", nossa: "Hoje só existe na rede pública. A Enfermagem confere se o bebê já tomou." },
+  "Hepatite B": { sus: "Dose ao nascer e depois dentro da pentavalente de células inteiras.", nossa: "Dose ao nascer (bônus do plano) e depois dentro da hexavalente acelular, com menos reação." },
+  "Anticorpo contra o VSR": { sus: "Oferecido só para grupos específicos, como prematuros e bebês com doenças de risco, pelos critérios do Ministério.", nossa: "Para todo bebê no 1º ano de vida, conforme indicação, na opção Com anticorpo VSR." },
+  "Hexavalente": { sus: "Não existe na rotina. O bebê toma a pentavalente de células inteiras e a poliomielite em outra picada. A de células inteiras costuma dar mais febre, dor e reações.", nossa: "Hexavalente acelular: 6 doenças numa só picada, com menos febre e menos dor." },
+  "Pentacelular": { sus: "Pentavalente de células inteiras, sem a pólio (que vai em outra picada), com mais reações.", nossa: "Penta acelular, já com a poliomielite inativada junto: menos picadas e menos reações." },
+  "Rotavírus": { sus: "Monovalente: protege contra 1 cepa do vírus, em 2 doses.", nossa: "Pentavalente: protege contra 5 cepas do vírus, em 3 doses." },
+  "Pneumocócica 20": { sus: "Usou a Pneumo 10 (10 tipos) por anos. Desde junho de 2026 está trocando pela Pneumo 20, conforme o estoque chega a cada município.", nossa: "Pneumo 20 em todas as doses, sem depender de estoque: 20 tipos de pneumococo." },
+  "Meningocócica B": { sus: "Não faz parte da rotina do bebê.", nossa: "Aplicada aos 3 e 5 meses, com reforço: proteção contra o meningococo B, um dos que mais causam meningite em bebês." },
+  "Meningocócica ACWY": { sus: "Para o bebê, a rotina usa principalmente a Meningocócica C, que protege contra 1 tipo.", nossa: "ACWY desde os 3 meses: protege contra 4 tipos de meningococo (A, C, W e Y)." },
+  "Influenza": { sus: "Aplicada na campanha anual, nos postos, conforme o estoque.", nossa: "Aplicada em casa, na data marcada pela Enfermagem, com a vacina da temporada." },
+  "Febre Amarela": { sus: "Oferecida nos postos.", nossa: "A mesma proteção, aplicada em casa e no mês certo, sem fila." },
+  "Tríplice Viral": { sus: "Aos 12 meses; aos 15 meses vem na tetra viral (junto com a catapora).", nossa: "A mesma proteção, no calendário certo, aplicada em casa." },
+  "Varicela": { sus: "1 dose aos 15 meses (na tetra viral) e a outra só aos 4 anos.", nossa: "As 2 doses já aos 12 e 15 meses: o bebê fica protegido bem mais cedo." },
+  "Hepatite A": { sus: "1 dose, aos 15 meses.", nossa: "Esquema completo de 2 doses (12 e 18 meses), como recomenda a SBIm." },
+};
+
+
 export const VACINAS_INFO: Record<string, Info> = {
   "BCG": { icone: "🛡️", protege: "Formas graves de tuberculose, como a meníngea e a disseminada.", esquema: "Dose única, de preferência logo ao nascer.", publico: "Recém-nascidos; crianças até 5 anos que ainda não tomaram.", como: "Injeção na pele do braço direito. Deixa uma pequena marquinha, o que é esperado.", nota: "Hoje está disponível na rede pública. A Enfermagem confere se o bebê já recebeu na maternidade." },
   "Hepatite B": { icone: "🫀", protege: "Hepatite B, infecção do fígado causada por vírus.", esquema: "1ª dose nas primeiras horas de vida; depois segue junto da vacina combinada (hexavalente).", publico: "Todas as idades, a partir do nascimento.", como: "Injeção no músculo da coxa, no bebê.", nota: "No Plano Vacinal Vittalis, a dose ao nascer é bônus." },
@@ -96,6 +115,16 @@ export function GuiaVacina() {
           <div><dt>💉 Como é</dt><dd>{info.como}</dd></div>
         </dl>
         {info.nota && <p className={r.vcNota}>{info.nota}</p>}
+        {DIFERENCA[nome] && (
+          <div className={r.vcDif}>
+            <p className={r.vcDifTitulo}>Mesmo nome não é a mesma vacina</p>
+            <div className={r.vcDifGrade}>
+              <div className={r.vcDifSus}><strong>🏥 Rede pública</strong><span>{DIFERENCA[nome].sus}</span></div>
+              <div className={r.vcDifNossa}><strong>💎 Na Vittalis</strong><span>{DIFERENCA[nome].nossa}</span></div>
+            </div>
+            <p className={r.vcDifRodape}>As nossas vacinas são importadas, de laboratórios internacionais de ponta.</p>
+          </div>
+        )}
         {planos.length > 0 && (
           <div className={r.vcPlanos}>
             <p>✦ No Plano Vacinal Vittalis</p>

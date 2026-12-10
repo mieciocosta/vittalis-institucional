@@ -2081,3 +2081,13 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 /* 10/12: valor normal riscado em destaque acima dos preços */
 .pagina .pvOrcDe { margin: 6px 0 4px; font-size: 16px; color: #6b7a80; text-align: center; }
 .pagina .pvOrcDe s { font-size: 20px; font-weight: 700; color: #8a969b; text-decoration-thickness: 2px; text-decoration-color: #c0392b; }
+/* 10/12: rede pública × Vittalis dentro do guia de cada vacina */
+.vcDif { margin-top: 14px; padding: 14px; border-radius: 16px; background: #fffaf0; border: 1px solid #ecdcb5; }
+.vcDifTitulo { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #9c7a34; text-align: center; }
+.vcDifGrade { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vcDifSus, .vcDifNossa { display: grid; gap: 4px; align-content: start; padding: 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.45; }
+.vcDifSus { background: #f1f3f4; color: #4b5d66; }
+.vcDifNossa { background: #ecfdf3; color: #0f5132; border: 1px solid #b7e4c7; }
+.vcDifSus strong, .vcDifNossa strong { font-size: 14px; color: #0d2b3a; }
+.vcDifRodape { margin: 10px 0 0; font-size: 12.5px; color: #6b7a80; text-align: center; }
+@media (max-width: 480px) { .vcDifGrade { grid-template-columns: 1fr; } }
