@@ -9,7 +9,9 @@ import { Revista } from "./Revista";
 export const metadata: Metadata = {
   title: "Revista Plano Vacinal | Vittalis Saúde",
   description: "Planejamento vacinal do bebê na Vittalis Saúde, em São Luís: calendário, benefícios e como contratar.",
-  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+  // 10/12, pedido do master: "coloca para visualização pública": a revista entra no Google.
+  robots: { index: true, follow: true },
+  alternates: { canonical: "/revista-plano-vacinal" },
   openGraph: {
     title: "Revista Plano Vacinal · Vittalis Saúde",
     description: "Planejamento vacinal do bebê: calendário completo, benefícios exclusivos e atendimento em casa.",
