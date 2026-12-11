@@ -97,8 +97,8 @@ export function RevistaPediatria() {
 
       {/* ── CAPA ── */}
       <header id="topo" className={r.capaImpacto}>
-        <img src="/images/revista-pediatria/capa.webp" alt="Pediatra da Vittalis sorrindo para um bebê na consulta" className={`${r.capaImpactoFoto} ${p.capaFoto}`} width={2096} height={1024} fetchPriority="high" />
-        <img src="/images/revista-pediatria/capa.webp" alt="" aria-hidden className={`${r.capaImpactoDesfoque} ${p.capaFoto}`} width={2096} height={1024} />
+        <img src="/images/revista-pediatria/capa2.webp" alt="Pediatra da Vittalis sorrindo para um bebê na consulta" className={`${r.capaImpactoFoto} ${p.capaFoto}`} width={2096} height={1024} fetchPriority="high" />
+        {/* Sem a cópia desfocada: nesta foto ela borrava o cabelo da pediatra ("tá manchada a imagem", 11/12). */}
         <div className={r.capaImpactoVeu} />
         <div className={`${r.capaImpactoDentro} ${p.capaDentro}`}>
           <div className={r.capaImpactoTexto}>
