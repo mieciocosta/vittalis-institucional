@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Revista Pediatria · Vittalis Saúde",
     description: "Consulta pediátrica com retorno incluído, em São Luís.",
-    images: [{ url: "/images/revista-pediatria/capa-og.jpg", width: 1200, height: 1200 }],
+    images: [{ url: "/images/revista-pediatria/capa-og2.jpg", width: 1200, height: 1200 }],
     locale: "pt_BR",
     type: "website",
   },
