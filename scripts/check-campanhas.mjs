@@ -189,6 +189,8 @@ async function modoHtml() {
   const terapias = new Set(SPECIALTIES.filter((s) => usaWhatsappTerapias(s)).map((s) => s.slug));
   // 10/12: a Revista do Plano Terapêutico também leva ao WhatsApp do setor de terapias.
   terapias.add("revista-terapias");
+  // 11/12: a Revista da Pediatria leva ao mesmo WhatsApp (pediatria fica no 92005 desde 10/11).
+  terapias.add("revista-pediatria");
   const SO_TERAPIAS = CFG.numerosSoTerapias ?? [];
   for (const f of arquivos(out, (p) => /\.(html|txt|xml)$/.test(p))) {
     const rel = relative(out, f);

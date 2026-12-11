@@ -1,0 +1,36 @@
+/* Revista da Pediatria (11/12): o acabamento vem das revistas de vacinas e terapias. */
+.ped .capaFoto { object-position: 50% 30%; }
+@media (max-width: 900px) {
+  .ped .capaFoto { object-position: 40% 25%; }
+  .ped.ped .capaDentro { padding-top: 260px; }
+}
+
+.capaPreco { display: inline-grid; gap: 2px; margin: 6px 0 20px; padding: 14px 20px; border-radius: 6px; background: rgba(255, 253, 248, .96); color: #0d2b3a; border: 1px solid rgba(201, 164, 90, .6); box-shadow: 0 20px 40px -24px rgba(0, 0, 0, .6); text-align: left; }
+.capaPreco span { font-size: 11.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #a8812f; }
+.capaPreco s { color: #6b7f89; font-size: 15px; }
+.capaPreco b { font-size: 34px; font-weight: 800; line-height: 1.1; color: #0d2b3a; }
+.capaPreco b small { font-size: 15px; font-weight: 700; color: #0d7d82; }
+.capaPreco i { font-style: normal; font-size: 14.5px; color: #4b6573; }
+
+.inclui { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+@media (min-width: 700px) { .inclui { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1060px) { .inclui { grid-template-columns: repeat(3, 1fr); } }
+.inclui li { position: relative; padding: 24px 22px 22px 82px; background: #fff; border-radius: 4px; border: 1px solid rgba(201, 164, 90, .35); box-shadow: 0 24px 50px -40px rgba(13, 43, 58, .5); }
+.inclui li > span { position: absolute; left: 20px; top: 22px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 21px; background: radial-gradient(circle at 35% 30%, #fff3cf, #e5c98c 60%, #c9a45a); }
+.inclui strong { display: block; font-family: var(--font-display), Georgia, serif; font-weight: 500; font-size: 23px; color: #0d2b3a; margin-bottom: 4px; }
+.inclui p { margin: 0; font-size: 15.5px; line-height: 1.6; color: #4b6573; }
+
+.duas { display: grid; gap: 34px; margin-top: 46px; }
+@media (min-width: 900px) { .duas { grid-template-columns: 1fr 1fr; gap: 56px; } }
+.sub { margin: 0 0 16px; font-family: var(--font-display), Georgia, serif; font-weight: 500; font-size: 30px; color: #0d2b3a; }
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lista li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: #2c4552; }
+.lista svg { flex: none; margin-top: 3px; color: #0d7d82; }
+.passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.passos li { display: flex; gap: 14px; align-items: flex-start; }
+.passos b { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff3cf, #d8b36a 55%, #a8812f); color: #0d2b3a; font-family: var(--font-display), Georgia, serif; font-size: 18px; }
+.passos strong { display: block; color: #0d2b3a; font-size: 16.5px; }
+.passos span { font-size: 15px; line-height: 1.55; color: #4b6573; }
+
+.ped .planos { max-width: 440px; margin-left: auto; margin-right: auto; grid-template-columns: 1fr; }
+.cartao .economia { margin: 0 0 16px; font-weight: 800; color: #0d7d82 !important; }

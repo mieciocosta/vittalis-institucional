@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Revista Plano Vacinal (10/12, pública por ordem do master).
     { url: `${SITE_URL}/revista-plano-vacinal`, changeFrequency: "weekly" as const, priority: 0.9 },
     { url: `${SITE_URL}/revista-terapias`, changeFrequency: "weekly" as const, priority: 0.9 },
+    { url: `${SITE_URL}/revista-pediatria`, changeFrequency: "weekly" as const, priority: 0.9 },
     { url: `${SITE_URL}/politica-de-privacidade`, changeFrequency: "yearly", priority: 0.3 },
   ];
 }

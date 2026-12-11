@@ -34,6 +34,10 @@ function destino(caminho: string) {
   if (slug === "revista-terapias") {
     return { slug, numero: WHATSAPP_TERAPIAS, mensagem: "Olá! Vi a Revista do Plano Terapêutico no site e quero saber mais sobre a Terapia Casulo Vittalis.", barra: false, nome: "Revista Terapias" };
   }
+  // 11/12: a Revista da Pediatria leva ao mesmo WhatsApp da pediatria.
+  if (slug === "revista-pediatria") {
+    return { slug, numero: WHATSAPP_TERAPIAS, mensagem: "Olá! Vi a Revista da Pediatria no site e quero agendar a consulta pediátrica com retorno.", barra: false, nome: "Revista Pediatria" };
+  }
   // Campanhas: a mesma mensagem neutra com a referência da campanha (regra do check-campanhas).
   if (slug === "campanhas") {
     const c = getCampanha(caminho.split("/").filter(Boolean)[1] ?? "");
