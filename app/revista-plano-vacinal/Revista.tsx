@@ -59,10 +59,10 @@ const SB_LINHAS: { v: string; obs?: string; d: Record<number, "d" | "r"> }[] = [
 /* 12/12, pedido do master: na revista do Pacote Mensal a história usa fotos reais das famílias
    vacinadas mês a mês (as mães autorizaram), pra não ficar igual à do Plano Vacinal. */
 const FOTOS_JORNADA_MENSAL = [
-  "/images/revista/familias/nova-08.webp",
-  "/images/revista/familias/nova-03.webp",
-  "/images/revista/familias/nova-07.webp",
-  "/images/revista/familias/nova-06.webp",
+  "/images/revista/familias/nova-08.webp?v=2",
+  "/images/revista/familias/nova-03.webp?v=2",
+  "/images/revista/familias/nova-07.webp?v=2",
+  "/images/revista/familias/nova-06.webp?v=2",
 ];
 
 const MURAL: [string, string][] = [
@@ -227,7 +227,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
 
       {/* ── 01 · NOSSA HISTÓRIA, com as famílias que cuidamos ── */}
       <Abertura
-        num="01" capitulo="Nossa história" foto={mensal ? "/images/revista/mensal/capitulo-2.webp?v=1" : "/images/revista/hero.webp"}
+        num="01" capitulo="Nossa história" foto={mensal ? "/images/revista/mensal/historia-abertura.webp" : "/images/revista/hero.webp"}
         titulo={mensal ? <>A cada mês, uma vacina com <em>carinho</em></> : <>Quem cuida do seu bebê também cuida de <em>você</em></>}
         frase={mensal
           ? "Desde 2019 cuidamos das vacinas de cada mês dos bebês de São Luís, com duas vacinadoras, em casa ou na clínica."
@@ -240,8 +240,8 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
         <div className={r.container}>
           <div className={r.hsTopo}>
             <div className={r.hsColagem}>
-              <img className={r.hsFotoGrande} src={mensal ? "/images/revista/familias/nova-01.webp" : "/images/revista/historia.webp"} alt={mensal ? "Família com o bebê e o certificado da vacina do mês" : "Família sendo recebida na recepção da Vittalis Saúde"} loading="lazy" width={800} height={1000} />
-              <img className={r.hsFotoPequena} src={mensal ? "/images/revista/familias/nova-02.webp" : "/images/revista/beneficio-clinica.webp"} alt={mensal ? "Pai com a bebê e o certificado de vacinação" : "Mãe e bebê na sala de vacinação da Vittalis"} loading="lazy" width={1200} height={800} />
+              <img className={r.hsFotoGrande} src={mensal ? "/images/revista/mensal/historia-recepcao.webp" : "/images/revista/historia.webp"} alt={mensal ? "Família sendo recebida pela enfermeira na recepção da clínica" : "Família sendo recebida na recepção da Vittalis Saúde"} loading="lazy" width={800} height={1000} />
+              <img className={r.hsFotoPequena} src={mensal ? "/images/revista/mensal/historia-sala.webp" : "/images/revista/beneficio-clinica.webp"} alt={mensal ? "Mãe com o bebê conversando com a enfermeira" : "Mãe e bebê na sala de vacinação da Vittalis"} loading="lazy" width={1200} height={800} />
               <span className={r.hsSelo}><small>desde</small><b>2019</b><small>São Luís</small></span>
             </div>
             <div>
@@ -325,7 +325,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
 
 
       {/* ── 02 · BENEFÍCIOS, cada um com a sua foto (08/12, "imagens reais dos benefícios") ── */}
-      <Desejo foto={mensal ? "/images/revista/familias/nova-04.webp" : "/images/revista/beneficio-simultanea.webp"} frase="Agora imagine tudo isso, do primeiro dia aos 18 meses, sem a sua família se preocupar com nada." chamada="Quero esse cuidado para o meu bebê" />
+      <Desejo foto={mensal ? "/images/revista/familias/nova-04.webp?v=2" : "/images/revista/beneficio-simultanea.webp"} frase="Agora imagine tudo isso, do primeiro dia aos 18 meses, sem a sua família se preocupar com nada." chamada="Quero esse cuidado para o meu bebê" />
 
       <Abertura
         num="02" capitulo="Benefícios exclusivos" foto={mensal ? "/images/revista/mensal/capitulo-4.webp?v=1" : "/images/revista/beneficio-calmo.webp"}
@@ -454,7 +454,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
             <div className={r.mrMural}>
               {MURAL.map(([n, legenda], k) => (
                 <figure key={n} className={`${r.mrFoto} ${k === 0 ? r.mrDestaque : ""}`}>
-                  <img src={`/images/revista/familias/nova-${n}.webp`} alt={`Família vacinada na Vittalis Saúde: ${legenda}`} loading="lazy" width={600} height={800} />
+                  <img src={`/images/revista/familias/nova-${n}.webp?v=2`} alt={`Família vacinada na Vittalis Saúde: ${legenda}`} loading="lazy" width={600} height={800} />
                   <figcaption>{legenda}</figcaption>
                 </figure>
               ))}
