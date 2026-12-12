@@ -59,10 +59,10 @@ const SB_LINHAS: { v: string; obs?: string; d: Record<number, "d" | "r"> }[] = [
 /* 12/12, pedido do master: na revista do Pacote Mensal a história usa fotos reais das famílias
    vacinadas mês a mês (as mães autorizaram), pra não ficar igual à do Plano Vacinal. */
 const FOTOS_JORNADA_MENSAL = [
-  "/images/revista/familias/familia-04.webp",
-  "/images/revista/familias/familia-05.webp",
-  "/images/revista/familias/familia-09.webp",
-  "/images/revista/familias/familia-13.webp",
+  "/images/revista/familias/nova-08.webp",
+  "/images/revista/familias/nova-03.webp",
+  "/images/revista/familias/nova-07.webp",
+  "/images/revista/familias/nova-06.webp",
 ];
 
 const JORNADA = [
@@ -229,8 +229,8 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
         <div className={r.container}>
           <div className={r.hsTopo}>
             <div className={r.hsColagem}>
-              <img className={r.hsFotoGrande} src={mensal ? "/images/revista/familias/familia-06.webp" : "/images/revista/historia.webp"} alt={mensal ? "Família com o bebê e o certificado da vacina do mês" : "Família sendo recebida na recepção da Vittalis Saúde"} loading="lazy" width={800} height={1000} />
-              <img className={r.hsFotoPequena} src={mensal ? "/images/revista/familias/familia-12.webp" : "/images/revista/beneficio-clinica.webp"} alt={mensal ? "Pai com a bebê e o certificado de vacinação" : "Mãe e bebê na sala de vacinação da Vittalis"} loading="lazy" width={1200} height={800} />
+              <img className={r.hsFotoGrande} src={mensal ? "/images/revista/familias/nova-01.webp" : "/images/revista/historia.webp"} alt={mensal ? "Família com o bebê e o certificado da vacina do mês" : "Família sendo recebida na recepção da Vittalis Saúde"} loading="lazy" width={800} height={1000} />
+              <img className={r.hsFotoPequena} src={mensal ? "/images/revista/familias/nova-02.webp" : "/images/revista/beneficio-clinica.webp"} alt={mensal ? "Pai com a bebê e o certificado de vacinação" : "Mãe e bebê na sala de vacinação da Vittalis"} loading="lazy" width={1200} height={800} />
               <span className={r.hsSelo}><small>desde</small><b>2019</b><small>São Luís</small></span>
             </div>
             <div>
@@ -314,7 +314,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
 
 
       {/* ── 02 · BENEFÍCIOS, cada um com a sua foto (08/12, "imagens reais dos benefícios") ── */}
-      <Desejo foto={mensal ? "/images/revista/familias/familia-07.webp" : "/images/revista/beneficio-simultanea.webp"} frase="Agora imagine tudo isso, do primeiro dia aos 18 meses, sem a sua família se preocupar com nada." chamada="Quero esse cuidado para o meu bebê" />
+      <Desejo foto={mensal ? "/images/revista/familias/nova-04.webp" : "/images/revista/beneficio-simultanea.webp"} frase="Agora imagine tudo isso, do primeiro dia aos 18 meses, sem a sua família se preocupar com nada." chamada="Quero esse cuidado para o meu bebê" />
 
       <Abertura
         num="02" capitulo="Benefícios exclusivos" foto={mensal ? "/images/revista/mensal/capitulo-4.webp?v=1" : "/images/revista/beneficio-calmo.webp"}
@@ -438,9 +438,9 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
             <h2 id="fm-titulo" className={r.fmTitulo}>Vacinados na <em>Vittalis</em></h2>
             <p className={r.fmSub}>Famílias que confiam na nossa enfermagem a cada mês. Olha só alguns dos nossos pequenos, com o certificado de coragem depois da vacina:</p>
             <div className={r.fmGrade}>
-              {Array.from({ length: 13 }, (_, k) => (
+              {Array.from({ length: 8 }, (_, k) => (
                 <figure key={k} className={r.fmQuadro} style={{ animationDelay: `${k * 0.6}s` }}>
-                  <img src={`/images/revista/familias/familia-${String(k + 1).padStart(2, "0")}.webp`} alt="Família vacinada na Vittalis Saúde" loading="lazy" width={720} height={720} />
+                  <img src={`/images/revista/familias/nova-${String(k + 1).padStart(2, "0")}.webp`} alt="Família vacinada na Vittalis Saúde" loading="lazy" width={600} height={800} />
                   <figcaption>💙 Família Vittalis</figcaption>
                 </figure>
               ))}

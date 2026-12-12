@@ -2212,6 +2212,7 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 .mes .mesFoto img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 20px; display: block; }
 
 /* 12/12, Pacote Mensal: fotos reais das famílias na história, inteiras (o master não gosta de recorte). */
-.hsMensal .hsFotoGrande { aspect-ratio: 1 / 1; border-radius: 20px; }
-.hsMensal .hsFotoPequena { aspect-ratio: 1 / 1; width: 46%; border-radius: 18px; }
-.hsMensal .jrFoto { aspect-ratio: 1 / 1; border-radius: 20px; }
+.hsMensal .hsFotoGrande { aspect-ratio: 3 / 4; border-radius: 20px; }
+.hsMensal .hsFotoPequena { aspect-ratio: 3 / 4; width: 42%; border-radius: 18px; }
+.hsMensal .jrFoto { aspect-ratio: 3 / 4; border-radius: 20px; }
+.fmQuadro img[src*="/nova-"] { aspect-ratio: 3 / 4; }
