@@ -15,6 +15,7 @@ import { Ico } from "../campanhas/_componentes/Icones";
 import { fonteTitulo } from "../campanhas/_componentes/fonteTitulo";
 import { FormularioVacina } from "./FormularioVacina";
 import { LinkWhatsOrigem } from "./LinkWhatsOrigem";
+import { MESES_MENSAL, valoresDoMes } from "@/lib/content/revistaMensal";
 import { PAGINAS_VACINAS } from "@/lib/content/vacinasPaginas";
 import { CATALOGO, avista, itemPorId, parcelas, reais, type Idade } from "@/lib/content/lojaVacinas";
 import { PLANOS } from "@/lib/content/revistaPlano";
@@ -306,6 +307,50 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
             </ul>
           </div>
         </section>
+
+        {/* 2-mensal. Pacote Mensal mês a mês, com o valor normal riscado e o valor do mês (11/12, pedido do master:
+            "isso coloca agora na landing page"; a mesma tabela da Revista do Pacote Mensal). Aqui é destino de anúncio:
+            a palavra "desconto" fica de fora (check:campanhas), o "De ~~X~~ por Y" diz o mesmo. */}
+        {variante === "pacotes-de-vacinas" && (
+          <section className={s.secao} aria-labelledby="precos-mensal">
+            <div className={s.container}>
+              <div className={s.secaoCabeca}>
+                <p className={s.etiqueta}>Pacote Mensal</p>
+                <h2 id="precos-mensal" className={s.secaoTitulo}>O pacote de cada <em>mês</em>, do nascer aos 18 meses</h2>
+                <p className={s.secaoIntro}>Você paga só as vacinas do mês do bebê, com valor especial à vista.</p>
+              </div>
+              <ul className={v.planosPreco}>
+                {MESES_MENSAL.map((m) => {
+                  const { normal, comDesconto } = valoresDoMes(m);
+                  const vsr = m.itens.find((i) => i.opcional);
+                  return (
+                    <li key={m.id} className={`${v.planoPreco} ${m.combo ? v.planoPrecoMax : ""}`}>
+                      {m.combo && <span className={v.planoSelo}>Combo do mês</span>}
+                      <p className={v.planoFaixa}>{m.mes}</p>
+                      <h3 className={v.planoNome}>{m.titulo}</h3>
+                      <p className={v.planoDetalhe}>{m.itens.filter((i) => !i.opcional).map((i) => i.nome).join(" + ")}</p>
+                      <p className={v.planoDe}>De <s>{reais(normal)}</s> por</p>
+                      <p className={v.planoValor}><small>à vista</small><strong>{reais(comDesconto)}</strong></p>
+                      {m.combo && <p className={v.planoAvista}>🏠 {m.combo.bonus}</p>}
+                      {vsr && <p className={v.planoAvista}>Opcional: {vsr.nome}, {reais(vsr.avista)} à vista</p>}
+                      <LinkWhatsOrigem
+                        mensagem={`Olá! Quero o Pacote Mensal de ${m.mes.toLowerCase()} do meu bebê.`}
+                        slug={p.slug}
+                        nomeCampanha={`${p.nome}: mensal ${m.mes}`}
+                        className={`${s.botao} ${s.botaoPrimario} ${v.produtoBotao}`}
+                      >
+                        <Ico nome="whats" tamanho={20} /> Quero o pacote de {m.mes.toLowerCase()}
+                      </LinkWhatsOrigem>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className={`${v.centro}`} style={{ marginTop: 18 }}>
+                <Link href="/revista-pacote-mensal" className={v.vacinaLink}>Ver a Revista do Pacote Mensal</Link>
+              </p>
+            </div>
+          </section>
+        )}
 
         {/* 2a. Prova social em vídeo (06/12): os mesmos depoimentos dos anúncios */}
         <VideosFamilias
