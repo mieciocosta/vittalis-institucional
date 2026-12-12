@@ -65,6 +65,17 @@ const FOTOS_JORNADA_MENSAL = [
   "/images/revista/familias/nova-06.webp",
 ];
 
+const MURAL: [string, string][] = [
+  ["04", "A família toda junta"],
+  ["01", "Coragem de sobra"],
+  ["02", "Os primeiros meses"],
+  ["03", "Mais uma dose, sem choro"],
+  ["05", "Vacina de Natal"],
+  ["06", "Orgulho de pai e mãe"],
+  ["07", "Em casa, no colo da mãe"],
+  ["08", "Bem-vindo ao mundo"],
+];
+
 const JORNADA = [
   { marco: "2019", titulo: "O começo", texto: "Nasce a Vittalis, com a vacinação humanizada, segura e acolhedora como propósito.", foto: "/images/revista/historia.webp", alt: "A história da Vittalis" },
   { marco: "Conforto", titulo: "Menos dor", texto: "Buzzy, ambientes lúdicos e duas vacinadoras para a criança sofrer menos.", foto: "/images/revista/beneficio-buzzy.webp", alt: "Vacinação com menos dor na Vittalis" },
@@ -433,17 +444,26 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
       <section className={r.fmSecao} aria-labelledby="fm-titulo">
         <div className={r.container}>
           {mensal ? (<>
-            {/* 11/12, pedido do master: no Pacote Mensal, fotos reais das famílias vacinadas (grupo Fotos Ativos, com autorização das mães) no lugar das formaturas. */}
-            <p className={r.fmEtiqueta}>💙 Nossas famílias</p>
-            <h2 id="fm-titulo" className={r.fmTitulo}>Vacinados na <em>Vittalis</em></h2>
-            <p className={r.fmSub}>Famílias que confiam na nossa enfermagem a cada mês. Olha só alguns dos nossos pequenos, com o certificado de coragem depois da vacina:</p>
-            <div className={r.fmGrade}>
-              {Array.from({ length: 8 }, (_, k) => (
-                <figure key={k} className={r.fmQuadro} style={{ animationDelay: `${k * 0.6}s` }}>
-                  <img src={`/images/revista/familias/nova-${String(k + 1).padStart(2, "0")}.webp`} alt="Família vacinada na Vittalis Saúde" loading="lazy" width={600} height={800} />
-                  <figcaption>💙 Família Vittalis</figcaption>
+            {/* 12/12, pedido do master: "melhore, cria um layout, um título". Mural editorial das famílias
+                (fotos reais do grupo Fotos Ativos, com autorização das mães; nomes nos certificados desfocados). */}
+            <div className={r.mrCabeca}>
+              <p className={r.fmEtiqueta}>💙 Mural das famílias Vittalis</p>
+              <h2 id="fm-titulo" className={r.mrTitulo}>Mês a mês, pequenos <em>heróis</em></h2>
+              <p className={r.mrSub}>A cada vacina, um certificado de coragem. Estes são alguns dos pequenos que a nossa enfermagem acompanha todo mês, em casa ou na clínica.</p>
+            </div>
+            <div className={r.mrMural}>
+              {MURAL.map(([n, legenda], k) => (
+                <figure key={n} className={`${r.mrFoto} ${k === 0 ? r.mrDestaque : ""}`}>
+                  <img src={`/images/revista/familias/nova-${n}.webp`} alt={`Família vacinada na Vittalis Saúde: ${legenda}`} loading="lazy" width={600} height={800} />
+                  <figcaption>{legenda}</figcaption>
                 </figure>
               ))}
+              <div className={r.mrCartao}>
+                <span className={r.mrEstrelas}>★★★★★</span>
+                <b>4,9</b>
+                <p>nota das famílias no Google</p>
+                <i>Desde 2019 cuidando dos bebês de São Luís, uma vacina de cada vez.</i>
+              </div>
             </div>
           </>) : (<>
           <p className={r.fmEtiqueta}>🎓 Nossos formandos</p>

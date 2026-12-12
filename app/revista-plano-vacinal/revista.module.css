@@ -2216,3 +2216,32 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 .hsMensal .hsFotoPequena { aspect-ratio: 3 / 4; width: 42%; border-radius: 18px; }
 .hsMensal .jrFoto { aspect-ratio: 3 / 4; border-radius: 20px; }
 .fmQuadro img[src*="/nova-"] { aspect-ratio: 3 / 4; }
+
+/* ── Mural das famílias (Pacote Mensal, 12/12) ── */
+.mrCabeca { max-width: 720px; margin: 0 auto; }
+.pagina.pagina .mrTitulo { margin: 6px 0 0; font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05; color: #fff; }
+.mrTitulo em { font-style: italic; color: #e9d5a6; }
+.mrSub { margin: 14px auto 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.8); }
+.mrMural { margin: 40px auto 0; max-width: 1080px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: left; }
+.mrFoto { position: relative; margin: 0; border-radius: 18px; overflow: hidden; background: #0a2230; box-shadow: 0 0 0 1px rgba(233,213,166,.45), 0 28px 50px -28px rgba(0,0,0,.8); }
+.mrFoto img { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 1s ease; }
+.mrFoto:hover img { transform: scale(1.04); }
+.mrFoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,28,38,0) 62%, rgba(9,28,38,.82)); pointer-events: none; }
+.mrFoto figcaption { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; font-size: 13.5px; font-weight: 700; color: #fff; letter-spacing: .01em; }
+.mrFoto figcaption::before { content: ""; display: block; width: 22px; height: 2px; margin-bottom: 7px; background: #e9d5a6; border-radius: 2px; }
+.mrDestaque { grid-column: span 2; grid-row: span 2; }
+.mrDestaque figcaption { left: 22px; bottom: 20px; font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 500; }
+.mrCartao { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 22px 18px; border-radius: 18px; background: linear-gradient(150deg, #f7e7b5, #c9a45a 55%, #a8812f); color: #0d2b3a; box-shadow: 0 28px 50px -28px rgba(0,0,0,.8); }
+.mrEstrelas { font-size: 16px; letter-spacing: 3px; }
+.mrCartao b { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-size: 64px; font-weight: 600; line-height: 1; margin-top: 6px; }
+.mrCartao p { margin: 4px 0 12px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.mrCartao i { font-family: var(--font-display), "Cormorant Garamond", Georgia, serif; font-size: 17px; line-height: 1.35; }
+@media (max-width: 900px) {
+  .mrMural { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 26px; }
+  .mrFoto, .mrCartao { border-radius: 14px; }
+  .mrFoto figcaption { font-size: 12px; left: 10px; bottom: 9px; }
+  .mrDestaque figcaption { font-size: 22px; left: 14px; bottom: 14px; }
+  .mrCartao b { font-size: 48px; }
+  .mrCartao i { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .mrFoto img { transition: none; } }
