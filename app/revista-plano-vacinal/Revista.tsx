@@ -1105,7 +1105,7 @@ function TrilhoMeses({ slug, nomeRev }: { slug: string; nomeRev: string }) {
 
 /** Cartão de um mês do Pacote Mensal, no mesmo desenho do cartão do Plano Vacinal (pv). */
 function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: { foto: string; cor: string; claro: string }; slug: string; nomeRev: string }) {
-  const foto = `/images/revista/mensal/${estilo.foto}.webp`;
+  const foto = `/images/revista/mensal/${estilo.foto}.webp?v=4`; // ?v muda a cada troca de foto (o cache do celular guardava a antiga)
   const num = m.mes.match(/\d+/)?.[0];
   const { normal, comDesconto } = valoresDoMes(m);
   const base = m.itens.filter((i) => !i.opcional);
