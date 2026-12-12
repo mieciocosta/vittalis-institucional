@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
+import { MESES_MENSAL } from "@/lib/content/revistaMensal";
 import { BRAND } from "@/lib/brand";
 import { ENDERECO, WHATSAPP_EXIBICAO } from "@/lib/config/contato";
 import {
@@ -374,41 +375,65 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
 
       {/* ── 04 · PLANOS VACINAIS: a loja (08/12, "uma verdadeira loja, que gere desejo") ── */}
       <Abertura
-        num="04" capitulo="A coleção Plano Vacinal" foto="/images/revista/beneficio-formatura.webp"
+        num="04" capitulo={mensal ? "O Pacote Mensal" : "A coleção Plano Vacinal"} foto="/images/revista/beneficio-formatura.webp"
         titulo={<>Do primeiro dia à <em>formatura</em></>}
         frase="Cada vacina no mês certo, em casa, com a mesma equipe, até o dia de celebrar com beca e certificado."
       />
       <section id="escolha" className={r.lxLoja}>
         <div className={r.container}>
           <div className={r.lxCabeca}>
-            <p className={r.lxEtiquetaClara}><span>04</span> A coleção Plano Vacinal</p>
-            <h2 className={r.lxTituloClaro}>Escolha o plano do <em>seu bebê</em></h2>
-            <p className={r.lxSubClaro}>Valores especiais de dezembro. Personalize com o anticorpo contra o VSR, que protege contra a bronquiolite.</p>
+            <p className={r.lxEtiquetaClara}><span>04</span> {mensal ? "O Pacote Mensal" : "A coleção Plano Vacinal"}</p>
+            {mensal ? (<>
+              <h2 className={r.lxTituloClaro}>O pacote de cada <em>mês</em></h2>
+              <p className={r.lxSubClaro}>Você paga só as vacinas do mês do bebê, à vista ou no crédito.</p>
+            </>) : (<>
+              <h2 className={r.lxTituloClaro}>Escolha o plano do <em>seu bebê</em></h2>
+              <p className={r.lxSubClaro}>Valores especiais de dezembro. Personalize com o anticorpo contra o VSR, que protege contra a bronquiolite.</p>
+            </>)}
           </div>
           {mensal ? (
-            <div className={r.premiumGrade} style={{ gridTemplateColumns: "minmax(0, 1fr)", maxWidth: 460 }}>
-              <article className={`${r.premiumCartao} ${r.premiumDestaque}`}>
-                <span className={r.premiumSelo}>Mês a mês</span>
-                <p className={r.premiumFaixa}>Pacote Mensal</p>
-                <h3 className={r.premiumNome}>As vacinas do mês do seu bebê</h3>
-                <p className={r.premiumDe}>O valor muda conforme a idade e as vacinas de cada mês.</p>
-                <p className={r.premiumAvista}>A Enfermagem confere a carteira e te passa o valor do mês</p>
-                <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero saber o valor do pacote do mês do meu bebê.`} slug={slug} nomeCampanha="Revista mensal: valor do mês" className={r.capaBotaoPrincipal}>
-                  <IconeWhats /> Quero o valor do mês
-                </LinkWhatsOrigem>
-              </article>
+            <div className={r.premiumGrade} style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", maxWidth: 1100 }}>
+              {MESES_MENSAL.map((m) => {
+                const base = m.itens.filter((i) => !i.opcional);
+                const totalAvista = base.reduce((a, i) => a + i.avista, 0);
+                const totalCredito = base.reduce((a, i) => a + i.credito, 0);
+                return (
+                  <article key={m.id} className={`${r.premiumCartao} ${m.combo ? r.premiumDestaque : ""}`}>
+                    {m.combo && <span className={r.premiumSelo}>Combo com desconto</span>}
+                    <p className={r.premiumFaixa} style={m.combo ? { marginTop: 10 } : undefined}>{m.mes}</p>
+                    <h3 className={r.premiumNome} style={{ fontSize: 24 }}>{m.titulo}</h3>
+                    <ul style={{ listStyle: "none", margin: "6px 0 0", padding: 0, display: "grid", gap: 8, textAlign: "left" }}>
+                      {m.itens.map((i) => (
+                        <li key={i.nome} style={{ color: m.combo ? "#fff" : "#0d2b3a", display: "flex", justifyContent: "space-between", gap: 10, fontSize: 14.5, borderBottom: "1px dashed rgba(184,145,63,.35)", paddingBottom: 7 }}>
+                          <span><b>{i.nome}</b>{i.opcional && <><br /><small style={{ opacity: .75 }}>{i.opcional}</small></>}</span>
+                          <span style={{ textAlign: "right", whiteSpace: "nowrap" }}><b>{reais(i.avista)}</b><br /><small style={{ opacity: .75 }}>{reais(i.credito)} crédito</small></span>
+                        </li>
+                      ))}
+                    </ul>
+                    {m.combo ? (
+                      <p className={r.premiumPor}><small>{m.combo.texto}</small><s style={{ opacity: .6, fontSize: 14 }}>{reais(totalAvista)}</s><strong>{reais(m.combo.avista)}</strong><span>à vista</span></p>
+                    ) : base.length > 1 ? (
+                      <p className={r.premiumPor}><small>Total do mês</small><strong>{reais(totalAvista)}</strong><span>à vista ou {reais(totalCredito)} no crédito</span></p>
+                    ) : null}
+                    {m.combo && <p className={r.premiumAvista}>🏠 {m.combo.bonus}</p>}
+                    <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero o pacote de ${m.mes.toLowerCase()} do meu bebê.`} slug={slug} nomeCampanha={`Revista mensal: ${m.mes}`} className={r.capaBotaoPrincipal}>
+                      <IconeWhats /> Quero o pacote de {m.mes.toLowerCase()}
+                    </LinkWhatsOrigem>
+                  </article>
+                );
+              })}
             </div>
           ) : (
             <div className={r.premiumGrade}>
               {PLANOS.map((p) => <CartaoPlano key={p.id} plano={p} onComprar={colocarDireto} />)}
             </div>
           )}
-          <ul className={r.premiumInclui}>
+          {!mensal && <ul className={r.premiumInclui}>
             <li><IconeCheck /> Todas as vacinas da faixa, no calendário certo</li>
             <li><IconeCheck /> Atendimento em casa sem taxa</li>
             <li><IconeCheck /> Sempre 2 vacinadoras</li>
             <li><IconeCheck /> Certificado de coragem e formatura</li>
-          </ul>
+          </ul>}
           <p className={r.lxNotaPreco}>Valores de dezembro de 2026. Antes de começar, a Enfermagem confere a carteira de vacinação do bebê.</p>
           {/* 11/12, pedido do master: plano anual e pacote mensal em páginas separadas, com uma ponte entre elas. */}
           <p className={r.lxAjudaClara}>
