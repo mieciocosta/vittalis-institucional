@@ -396,7 +396,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
               {MESES_MENSAL.map((m) => {
                 const base = m.itens.filter((i) => !i.opcional);
                 const totalAvista = base.reduce((a, i) => a + i.avista, 0);
-                const totalCredito = base.reduce((a, i) => a + i.credito, 0);
+                const totalCredito = base.every((i) => i.credito) ? base.reduce((a, i) => a + (i.credito ?? 0), 0) : 0;
                 return (
                   <article key={m.id} className={`${r.premiumCartao} ${m.combo ? r.premiumDestaque : ""}`}>
                     {m.combo && <span className={r.premiumSelo}>Combo com desconto</span>}
@@ -406,7 +406,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
                       {m.itens.map((i) => (
                         <li key={i.nome} style={{ color: m.combo ? "#fff" : "#0d2b3a", display: "flex", justifyContent: "space-between", gap: 10, fontSize: 14.5, borderBottom: "1px dashed rgba(184,145,63,.35)", paddingBottom: 7 }}>
                           <span><b>{i.nome}</b>{i.opcional && <><br /><small style={{ opacity: .75 }}>{i.opcional}</small></>}</span>
-                          <span style={{ textAlign: "right", whiteSpace: "nowrap" }}><b>{reais(i.avista)}</b><br /><small style={{ opacity: .75 }}>{reais(i.credito)} crédito</small></span>
+                          <span style={{ textAlign: "right", whiteSpace: "nowrap" }}><b>{reais(i.avista)}</b><br /><small style={{ opacity: .75 }}>{i.credito ? `${reais(i.credito)} crédito` : "crédito: consulte"}</small></span>
                         </li>
                       ))}
                     </ul>
@@ -420,7 +420,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
                         <span>à vista</span>
                       </div>
                     ) : base.length > 1 ? (
-                      <p className={r.premiumPor}><small>Total do mês</small><strong>{reais(totalAvista)}</strong><span>à vista ou {reais(totalCredito)} no crédito</span></p>
+                      <p className={r.premiumPor}><small>Total do mês</small><strong>{reais(totalAvista)}</strong><span>{totalCredito ? `à vista ou ${reais(totalCredito)} no crédito` : "à vista"}</span></p>
                     ) : null}
                     {m.combo && <p className={r.premiumAvista}>🏠 {m.combo.bonus}</p>}
                     <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero o pacote de ${m.mes.toLowerCase()} do meu bebê.`} slug={slug} nomeCampanha={`Revista mensal: ${m.mes}`} className={r.capaBotaoPrincipal}>
