@@ -23,7 +23,19 @@ export type MesMensal = {
   titulo: string;
   itens: ItemMensal[];
   combo?: { avista: number; texto: string; bonus: string };
+  /** Valor com desconto do mês, quando o master ditar (senão vale DESCONTO_MES). */
+  desconto?: number;
 };
+
+/** 11/12, pedido do master: "sempre valor normal e valor com desconto". Nos meses sem combo
+ *  ditado, o desconto é de 10% sobre a soma das vacinas à vista (o mesmo % do "à vista" do plano). */
+export const DESCONTO_MES = 0.1;
+export function valoresDoMes(m: MesMensal) {
+  const base = m.itens.filter((i) => !i.opcional);
+  const normal = base.reduce((a, i) => a + i.avista, 0);
+  const comDesconto = m.combo?.avista ?? m.desconto ?? Math.round(normal * (1 - DESCONTO_MES));
+  return { normal, comDesconto };
+}
 
 const HEXA: ItemMensal = { nome: "Hexa acelular", avista: 480, credito: 490 };
 const PENTA_HEXA: ItemMensal = { nome: "Penta ou Hexa acelular", avista: 480, credito: 490 };
