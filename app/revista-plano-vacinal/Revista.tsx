@@ -136,7 +136,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
   const qtdCarrinho = carrinho.reduce((s, it) => s + it.qtd, 0);
 
   return (
-    <main className={`${r.pagina} ${mensal ? r.temaMensal : ""}`}>
+    <main className={r.pagina}>
       {resultado && (
         <div className={resultado.status === "pago" ? r.resultadoOk : r.resultadoEspera} role="status">
           {resultado.status === "pago"
