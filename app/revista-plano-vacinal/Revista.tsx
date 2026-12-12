@@ -207,7 +207,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
 
       {/* ── 01 · NOSSA HISTÓRIA, com as famílias que cuidamos ── */}
       <Abertura
-        num="01" capitulo="Nossa história" foto="/images/revista/hero.webp"
+        num="01" capitulo="Nossa história" foto={mensal ? "/images/revista/mensal/capitulo-1.webp?v=1" : "/images/revista/hero.webp"}
         titulo={<>Quem cuida do seu bebê também cuida de <em>você</em></>}
         frase="Duas vacinadoras, o tempo que for preciso e um carinho que as famílias de São Luís conhecem desde 2019."
       />
@@ -303,10 +303,10 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
 
 
       {/* ── 02 · BENEFÍCIOS, cada um com a sua foto (08/12, "imagens reais dos benefícios") ── */}
-      <Desejo foto="/images/revista/beneficio-simultanea.webp" frase="Agora imagine tudo isso, do primeiro dia aos 18 meses, sem a sua família se preocupar com nada." chamada="Quero esse cuidado para o meu bebê" />
+      <Desejo foto={mensal ? "/images/revista/mensal/capitulo-4.webp?v=1" : "/images/revista/beneficio-simultanea.webp"} frase="Agora imagine tudo isso, do primeiro dia aos 18 meses, sem a sua família se preocupar com nada." chamada="Quero esse cuidado para o meu bebê" />
 
       <Abertura
-        num="02" capitulo="Benefícios exclusivos" foto="/images/revista/beneficio-calmo.webp"
+        num="02" capitulo="Benefícios exclusivos" foto={mensal ? "/images/revista/mensal/capitulo-2.webp?v=1" : "/images/revista/beneficio-calmo.webp"}
         titulo={<>Treze cuidados que transformam a vacina em <em>carinho</em></>}
         frase="Menos dor, mais calma e um ambiente pensado para a mãe e para o bebê, do começo ao fim."
       />
@@ -379,7 +379,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
 
       {/* ── 04 · PLANOS VACINAIS: a loja (08/12, "uma verdadeira loja, que gere desejo") ── */}
       <Abertura
-        num="04" capitulo={mensal ? "O Pacote Mensal" : "A coleção Plano Vacinal"} foto="/images/revista/beneficio-formatura.webp"
+        num="04" capitulo={mensal ? "O Pacote Mensal" : "A coleção Plano Vacinal"} foto={mensal ? "/images/revista/mensal/capitulo-3.webp?v=1" : "/images/revista/beneficio-formatura.webp"}
         titulo={<>Do primeiro dia à <em>formatura</em></>}
         frase="Cada vacina no mês certo, em casa, com a mesma equipe, até o dia de celebrar com beca e certificado."
       />
@@ -488,7 +488,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
       <Desejo foto="/images/revista/beneficio-carteira.webp" frase="A família escolhe o plano, a Enfermagem cuida de cada data. Vocês só aproveitam." chamada="Escolher o plano do meu bebê" />
 
       <Abertura
-        num="05" capitulo="Tudo num lugar só" foto="/images/revista/beneficio-clinica.webp"
+        num="05" capitulo="Tudo num lugar só" foto={mensal ? "/images/revista/mensal/capitulo-5.webp?v=1" : "/images/revista/beneficio-clinica.webp"}
         titulo={<>Da primeira vacina a cada fase do <em>crescimento</em></>}
         frase="Consultas, terapias e vacinas para toda a família, na clínica ou na sua casa."
       />
