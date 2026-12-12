@@ -2213,7 +2213,7 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 
 /* ===== TEMA MENSAL (gerado) ===== */
 /* 11/12, pedido do master: "quero tão bonito quanto o de plano, porém ainda está muito igual". O Pacote Mensal
-   troca o azul-noite da revista dos planos por um vinho/ameixa com o mesmo dourado. Gerado por scratchpad/tema.py. */
+   troca o azul-noite da revista dos planos por um vinho/ameixa com o mesmo dourado. Gerado por scripts/tema.py (rode de novo se mudar as cores da revista dos planos). */
 .temaMensal .destaques li { box-shadow: 0 6px 18px rgba(84, 34, 69, 0.06) !important; }
 .temaMensal .capaFoto { box-shadow: 0 0 0 4px #8fe3e7, 0 24px 50px rgba(84, 34, 69, 0.18) !important; }
 .temaMensal .botaoOuro { box-shadow: 0 10px 22px rgba(120, 49, 99, 0.32) !important; }
