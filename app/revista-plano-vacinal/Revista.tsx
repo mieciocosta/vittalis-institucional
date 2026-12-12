@@ -412,13 +412,12 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
                     </ul>
                     {m.combo ? (
                       <div className={r.premiumPor} style={{ gap: 4 }}>
-                        {/* 11/12, pedido do master: "o valor normal do combo e o valor com desconto". */}
+                        {/* 11/12, pedido do master: "o valor normal do combo e o valor com desconto"; sem a linha de economia ("retira economia"). */}
                         <small>{m.combo.texto}</small>
                         <span style={{ fontSize: 14 }}>Valor normal: <s>{reais(totalAvista)}</s></span>
                         <span style={{ fontSize: 13, letterSpacing: ".12em", textTransform: "uppercase", fontWeight: 700, color: "#e9d5a6", marginTop: 6 }}>Com desconto</span>
                         <strong>{reais(m.combo.avista)}</strong>
                         <span>à vista</span>
-                        <span style={{ marginTop: 6, background: "rgba(34,197,94,.18)", color: "#bbf7d0", borderRadius: 999, padding: "5px 12px", fontWeight: 700, fontSize: 13 }}>Você economiza {reais(totalAvista - m.combo.avista)}</span>
                       </div>
                     ) : base.length > 1 ? (
                       <p className={r.premiumPor}><small>Total do mês</small><strong>{reais(totalAvista)}</strong><span>à vista ou {reais(totalCredito)} no crédito</span></p>
