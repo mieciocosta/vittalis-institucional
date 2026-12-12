@@ -147,7 +147,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
       {/* ── TOPO FIXO ── */}
       <nav className={r.topo} aria-label="Navegação da revista">
         <div className={r.topoDentro}>
-          <img src="/images/logo-vertical.png" alt="Vittalis Saúde" className={r.topoLogo} />
+          <img src="/images/logo-vertical-branco.png" alt="Vittalis Saúde" className={r.topoLogo} />
           <div className={r.topoLinks}>
             <a href="#historia">História</a>
             <a href="#beneficios">Benefícios</a>
@@ -421,6 +421,20 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
       {/* 10/12, pedido do master: fotos das formaturas do Plano Vacinal dos nossos clientes, em quadros flutuantes; 2ª ordem: "logo abaixo dos planos com orçamento, para gerar desejo", com bordas douradas. */}
       <section className={r.fmSecao} aria-labelledby="fm-titulo">
         <div className={r.container}>
+          {mensal ? (<>
+            {/* 11/12, pedido do master: no Pacote Mensal, fotos reais das famílias vacinadas (grupo Fotos Ativos, com autorização das mães) no lugar das formaturas. */}
+            <p className={r.fmEtiqueta}>💙 Nossas famílias</p>
+            <h2 id="fm-titulo" className={r.fmTitulo}>Vacinados na <em>Vittalis</em></h2>
+            <p className={r.fmSub}>Famílias que confiam na nossa enfermagem a cada mês. Olha só alguns dos nossos pequenos, com o certificado de coragem depois da vacina:</p>
+            <div className={r.fmGrade}>
+              {Array.from({ length: 13 }, (_, k) => (
+                <figure key={k} className={r.fmQuadro} style={{ animationDelay: `${k * 0.6}s` }}>
+                  <img src={`/images/revista/familias/familia-${String(k + 1).padStart(2, "0")}.webp`} alt="Família vacinada na Vittalis Saúde" loading="lazy" width={720} height={720} />
+                  <figcaption>💙 Família Vittalis</figcaption>
+                </figure>
+              ))}
+            </div>
+          </>) : (<>
           <p className={r.fmEtiqueta}>🎓 Nossos formandos</p>
           <h2 id="fm-titulo" className={r.fmTitulo}>Formatura do <em>Plano Vacinal</em></h2>
           <p className={r.fmSub}>Cada bebê que completa o plano ganha a sua formatura, com beca, canudo e muita festa. Olha só alguns dos nossos pequenos formandos:</p>
@@ -432,6 +446,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
               </figure>
             ))}
           </div>
+          </>)}
         </div>
       </section>
 
@@ -761,7 +776,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
       {/* ── RODAPÉ ───────────────────────────────────── */}
       <footer className={r.rodape}>
         <div className={r.container}>
-          <img src="/images/logo-vertical.png" alt="Vittalis Saúde" className={r.logoRodape} />
+          <img src="/images/logo-vertical-branco.png" alt="Vittalis Saúde" className={r.logoRodape} />
           <p><strong>Nosso endereço</strong><br />{BRAND.street}<br />São Luís, MA · <a href={ENDERECO.mapsUrl} target="_blank" rel="noopener noreferrer">Ver no mapa</a></p>
           <p><strong>Agendamentos e vacinas</strong><br />WhatsApp {WHATSAPP_EXIBICAO}</p>
           <p><a href={BRAND.instagram} target="_blank" rel="noopener noreferrer">@vittalissaudeslz</a> · <Link href="/">vittalissaude.com.br</Link></p>

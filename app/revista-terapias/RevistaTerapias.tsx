@@ -89,7 +89,7 @@ export function RevistaTerapias() {
       {/* ── TOPO FIXO ── */}
       <nav className={r.topo} aria-label="Navegação da revista">
         <div className={r.topoDentro}>
-          <img src="/images/logo-vertical.png" alt="Vittalis Saúde" className={r.topoLogo} />
+          <img src="/images/logo-vertical-branco.png" alt="Vittalis Saúde" className={r.topoLogo} />
           <div className={r.topoLinks}>
             <a href="#historia">História</a>
             <a href="#casulo">Terapia Casulo</a>
@@ -407,7 +407,7 @@ export function RevistaTerapias() {
 
       <footer className={r.rodape}>
         <div className={r.container}>
-          <img src="/images/logo-vertical.png" alt="Vittalis Saúde" className={r.logoRodape} />
+          <img src="/images/logo-vertical-branco.png" alt="Vittalis Saúde" className={r.logoRodape} />
           <p><strong>Nosso endereço</strong><br />{BRAND.street}<br />São Luís, MA · <a href={ENDERECO.mapsUrl} target="_blank" rel="noopener noreferrer">Ver no mapa</a></p>
           <p><a href={BRAND.instagram} target="_blank" rel="noopener noreferrer">@vittalissaudeslz</a> · <Link href="/">vittalissaude.com.br</Link></p>
           <p className={r.legal}>{BRAND.legalName} · CNPJ {BRAND.cnpj}<br />{BRAND.legalAddress}<br /><Link href="/politica-de-privacidade">Política de privacidade</Link></p>
