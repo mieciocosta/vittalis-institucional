@@ -2159,3 +2159,35 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 @media (min-width: 1180px) {
   .pagina .premiumGrade { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1240px; gap: 24px; }
 }
+
+/* ===== PACOTE MENSAL: meses na horizontal, cada mês com o seu bebê e a sua cor (11/12) ===== */
+.mesWrap { position: relative; max-width: 1240px; margin: 0 auto; min-width: 0; }
+.mesMeses { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 16px; scrollbar-width: none; justify-content: safe center; }
+.mesMeses::-webkit-scrollbar { display: none; }
+.mesMeses button { flex: 0 0 auto; border: 1px solid color-mix(in srgb, var(--mc) 60%, #fff 0%); background: color-mix(in srgb, var(--mc) 18%, transparent); color: #fff; border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; letter-spacing: .02em; transition: background .2s; }
+.mesMeses button:hover { background: var(--mc); }
+.mesPista { position: relative; }
+.mesTrilho { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 18px 6px 26px; scroll-padding: 6px; scrollbar-width: thin; scrollbar-color: rgba(233, 213, 166, .5) transparent; }
+.mesTrilho > article { flex: 0 0 330px; scroll-snap-align: start; }
+.mesSeta { position: absolute; z-index: 5; top: 42%; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(233, 213, 166, .6); background: rgba(13, 43, 58, .88); color: #e9d5a6; font-size: 28px; line-height: 1; cursor: pointer; display: grid; place-items: center; box-shadow: 0 12px 26px -10px rgba(0, 0, 0, .6); }
+.mesSetaE { left: -18px; } .mesSetaD { right: -18px; }
+.mesDica { text-align: center; color: rgba(233, 213, 166, .85); font-size: 13px; margin: 2px 0 0; letter-spacing: .04em; }
+.mes { background: linear-gradient(180deg, var(--mc2) 0, #fffdf8 46%); border: 1px solid color-mix(in srgb, var(--mc) 40%, transparent); }
+.mesCombo { border: 2px solid var(--mc); box-shadow: 0 0 0 6px color-mix(in srgb, var(--mc) 16%, transparent), 0 50px 90px -40px rgba(0, 0, 0, .7); }
+.mesFoto { aspect-ratio: 1 / 1; background: radial-gradient(circle at 50% 38%, #fff 0, var(--mc2) 62%); padding: 22px 22px 0; overflow: visible; }
+.mesFoto img { border-radius: 999px 999px 22px 22px; border: 5px solid #fff; box-shadow: 0 22px 40px -22px color-mix(in srgb, var(--mc) 80%, #000); object-position: center 30%; }
+.mes:hover .mesFoto img { transform: scale(1.02); }
+.mesNum { position: absolute !important; z-index: 2; left: 12px !important; top: 12px !important; bottom: auto !important; width: 70px; height: 70px; padding: 0 !important; border-radius: 50% !important; display: grid !important; place-content: center; text-align: center; background: var(--mc) !important; color: #fff !important; border: 3px solid #fff; box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .5); letter-spacing: 0 !important; text-transform: none !important; backdrop-filter: none !important; }
+.mesNum b { font-family: var(--font-fraunces, Georgia, serif); font-size: 28px; line-height: .9; font-weight: 700; }
+.mesNum small { max-width: 56px; margin: 0 auto; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; line-height: 1.1; }
+.mesFita { position: absolute; z-index: 3; top: 26px; right: -46px; transform: rotate(38deg); width: 180px; text-align: center; padding: 5px 0; background: var(--mc); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .5); }
+.mes .pvMarca { color: var(--mc); }
+.mes .pvNome { font-size: 24px; }
+.mes .pvInclui b { color: var(--mc); }
+.mes .pvComprar { background: linear-gradient(135deg, color-mix(in srgb, var(--mc) 70%, #fff), var(--mc)); color: #fff; box-shadow: 0 16px 30px -14px var(--mc); }
+.mes .pvLinhaPreco strong { color: var(--mc); }
+@media (max-width: 760px) {
+  .mesTrilho > article { flex-basis: 82%; }
+  .mesSeta { display: none; }
+  .mesMeses { justify-content: flex-start; }
+}

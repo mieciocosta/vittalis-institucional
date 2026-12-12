@@ -392,10 +392,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
             </>)}
           </div>
           {mensal ? (
-            <div className={r.premiumGrade}>
-              {/* 11/12, pedido do master: "quero igual a dos planos vacinais, só mudando algumas imagens". */}
-              {MESES_MENSAL.map((m, k) => <CartaoMes key={m.id} mes={m} foto={FOTOS_MES[k % FOTOS_MES.length]} slug={slug} nomeRev={nomeRev} />)}
-            </div>
+            <TrilhoMeses slug={slug} nomeRev={nomeRev} />
           ) : (
             <div className={r.premiumGrade}>
               {PLANOS.map((p) => <CartaoPlano key={p.id} plano={p} onComprar={colocarDireto} />)}
@@ -1040,30 +1037,71 @@ function VideosCapa() {
 
 /** Cada plano como um produto de vitrine (08/12, "uma verdadeira loja, que gere desejo"):
  *  foto grande, nome, o que vem no plano, preço riscado, parcelas, à vista e a chave do anticorpo contra o VSR. */
-/** Fotos dos cartões do Pacote Mensal, uma por mês, na ordem (11/12: "só mudando algumas imagens"). */
-const FOTOS_MES = [
-  "/images/revista/menina.webp", "/images/revista/menino.webp", "/images/revista/gemeos.webp",
-  "/images/revista/renovacao-bebe.webp", "/images/revista/beneficio-calmo.webp", "/images/revista/beneficio-simultanea.webp",
-  "/images/revista/beneficio-domiciliar.webp", "/images/revista/beneficio-brinquedos.webp", "/images/revista/beneficio-certificado.webp",
-  "/images/revista/beneficio-massagem.webp", "/images/revista/hero.webp", "/images/revista/jornada.webp",
-  "/images/revista/beneficio-formatura.webp",
+/** 11/12, pedido do master: "meses na horizontal, cada mês com uma imagem de bebê" e "cada um com sua beleza":
+ *  um bebê e uma cor própria por mês (cor forte, cor clara). */
+const ESTILO_MES: { foto: string; cor: string; claro: string }[] = [
+  { foto: "nascer", cor: "#b5527a", claro: "#fbe3ec" },
+  { foto: "2m", cor: "#3f7cb8", claro: "#e1edf9" },
+  { foto: "3m", cor: "#2f8f83", claro: "#dcf2ee" },
+  { foto: "4m", cor: "#c07a2c", claro: "#fbeedb" },
+  { foto: "5m", cor: "#7c5bb5", claro: "#ece4f8" },
+  { foto: "6m", cor: "#c25a48", claro: "#fbe4de" },
+  { foto: "7m", cor: "#3d8a54", claro: "#e0f2e5" },
+  { foto: "9m", cor: "#a8812f", claro: "#f6ecd4" },
+  { foto: "12m", cor: "#d0466b", claro: "#fde2ea" },
+  { foto: "13m", cor: "#4a6fb0", claro: "#e2e9f7" },
+  { foto: "15m", cor: "#a3608a", claro: "#f5e3ee" },
+  { foto: "16m", cor: "#2b7a8c", claro: "#dbeff3" },
+  { foto: "18m", cor: "#8a6d3b", claro: "#f1e8d6" },
 ];
 
+/** Os meses lado a lado, numa faixa que desliza (setas no computador, dedo no celular). */
+function TrilhoMeses({ slug, nomeRev }: { slug: string; nomeRev: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const rolar = (dir: number) => {
+    const el = ref.current;
+    if (el) el.scrollBy({ left: dir * Math.max(300, el.clientWidth * 0.8), behavior: "smooth" });
+  };
+  return (
+    <div className={r.mesWrap}>
+      <div className={r.mesMeses} aria-label="Ir para o mês">
+        {MESES_MENSAL.map((m, k) => (
+          <button key={m.id} type="button" style={{ ["--mc" as string]: ESTILO_MES[k % ESTILO_MES.length].cor }}
+            onClick={() => document.getElementById(`mes-${m.id}`)?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" })}>
+            {m.mes}
+          </button>
+        ))}
+      </div>
+      <div className={r.mesPista}>
+        <button type="button" className={`${r.mesSeta} ${r.mesSetaE}`} onClick={() => rolar(-1)} aria-label="Meses anteriores">‹</button>
+        <div ref={ref} className={r.mesTrilho}>
+          {MESES_MENSAL.map((m, k) => <CartaoMes key={m.id} mes={m} estilo={ESTILO_MES[k % ESTILO_MES.length]} slug={slug} nomeRev={nomeRev} />)}
+        </div>
+        <button type="button" className={`${r.mesSeta} ${r.mesSetaD}`} onClick={() => rolar(1)} aria-label="Próximos meses">›</button>
+      </div>
+      <p className={r.mesDica}>Deslize para o lado e veja todos os meses →</p>
+    </div>
+  );
+}
+
 /** Cartão de um mês do Pacote Mensal, no mesmo desenho do cartão do Plano Vacinal (pv). */
-function CartaoMes({ mes: m, foto, slug, nomeRev }: { mes: MesMensal; foto: string; slug: string; nomeRev: string }) {
+function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: { foto: string; cor: string; claro: string }; slug: string; nomeRev: string }) {
+  const foto = `/images/revista/mensal/${estilo.foto}.webp`;
+  const num = m.mes.match(/\d+/)?.[0];
   const { normal, comDesconto } = valoresDoMes(m);
   const base = m.itens.filter((i) => !i.opcional);
   const extra = m.itens.filter((i) => i.opcional);
   return (
-    <article className={`${r.pv} ${m.combo ? r.pvTop : ""}`}>
-      {m.combo && <span className={r.pvSelo} aria-label="Combo do mês"><small>★ ★ ★</small><b>Combo</b><b>do mês</b></span>}
-      <div className={r.pvFoto}>
-        <img src={foto} alt={`Bebê · Pacote Mensal ${m.mes}`} loading="lazy" width={640} height={800} />
-        <span>{m.titulo}</span>
+    <article id={`mes-${m.id}`} className={`${r.pv} ${r.mes} ${m.combo ? r.mesCombo : ""}`}
+      style={{ ["--mc" as string]: estilo.cor, ["--mc2" as string]: estilo.claro }}>
+      {m.combo && <span className={r.mesFita}>★ Combo do mês</span>}
+      <div className={`${r.pvFoto} ${r.mesFoto}`}>
+        <span className={r.mesNum} aria-hidden>{num ? <><b>{num}</b><small>{num === "1" ? "mês" : "meses"}</small></> : <><small>Ao</small><b style={{ fontSize: 17 }}>nascer</b></>}</span>
+        <img src={foto} alt={`Bebê · Pacote Mensal ${m.mes}`} loading="lazy" width={640} height={640} />
       </div>
       <div className={r.pvCorpo}>
-        <p className={r.pvMarca}>Pacote Mensal</p>
-        <h3 className={r.pvNome}>{m.mes}</h3>
+        <p className={r.pvMarca}>Pacote Mensal · {m.mes}</p>
+        <h3 className={r.pvNome}>{m.titulo}</h3>
         <p className={r.mlNota}><span aria-hidden>★★★★★</span> 4,9 · famílias no Google</p>
 
         <ul className={r.pvInclui}>
@@ -1076,7 +1114,7 @@ function CartaoMes({ mes: m, foto, slug, nomeRev }: { mes: MesMensal; foto: stri
         <p className={r.pvTitulo}>As vacinas do mês</p>
         <ul style={{ listStyle: "none", margin: "0 0 6px", padding: 0, display: "grid", gap: 8, textAlign: "left" }}>
           {m.itens.map((i) => (
-            <li key={i.nome} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 14.5, color: "#0d2b3a", borderBottom: "1px dashed rgba(184,145,63,.35)", paddingBottom: 7 }}>
+            <li key={i.nome} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 14.5, color: "#0d2b3a", borderBottom: "1px dashed color-mix(in srgb, var(--mc) 35%, transparent)", paddingBottom: 7 }}>
               <span><b>{i.nome}</b>{i.opcional && <><br /><small style={{ opacity: .75 }}>{i.opcional}</small></>}</span>
               <span style={{ textAlign: "right", whiteSpace: "nowrap" }}><b>{reais(i.avista)}</b><br /><small style={{ opacity: .75 }}>{i.credito ? `${reais(i.credito)} crédito` : "crédito: consulte"}</small></span>
             </li>
