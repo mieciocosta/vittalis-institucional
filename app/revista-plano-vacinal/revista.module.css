@@ -2210,3 +2210,8 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 /* 11/12, pedido do master: "não gosto de imagens recortadas": a foto do mês aparece inteira (quadrada, cantos só arredondados) */
 .mes .mesFoto { aspect-ratio: auto; padding: 18px 18px 0; }
 .mes .mesFoto img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 20px; display: block; }
+
+/* 12/12, Pacote Mensal: fotos reais das famílias na história, inteiras (o master não gosta de recorte). */
+.hsMensal .hsFotoGrande { aspect-ratio: 1 / 1; border-radius: 20px; }
+.hsMensal .hsFotoPequena { aspect-ratio: 1 / 1; width: 46%; border-radius: 18px; }
+.hsMensal .jrFoto { aspect-ratio: 1 / 1; border-radius: 20px; }

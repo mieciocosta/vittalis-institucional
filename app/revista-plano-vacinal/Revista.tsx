@@ -56,6 +56,15 @@ const SB_LINHAS: { v: string; obs?: string; d: Record<number, "d" | "r"> }[] = [
 ];
 
 /* Os quatro capítulos da jornada da Vittalis (seção História). */
+/* 12/12, pedido do master: na revista do Pacote Mensal a história usa fotos reais das famílias
+   vacinadas mês a mês (as mães autorizaram), pra não ficar igual à do Plano Vacinal. */
+const FOTOS_JORNADA_MENSAL = [
+  "/images/revista/familias/familia-04.webp",
+  "/images/revista/familias/familia-05.webp",
+  "/images/revista/familias/familia-09.webp",
+  "/images/revista/familias/familia-13.webp",
+];
+
 const JORNADA = [
   { marco: "2019", titulo: "O começo", texto: "Nasce a Vittalis, com a vacinação humanizada, segura e acolhedora como propósito.", foto: "/images/revista/historia.webp", alt: "A história da Vittalis" },
   { marco: "Conforto", titulo: "Menos dor", texto: "Buzzy, ambientes lúdicos e duas vacinadoras para a criança sofrer menos.", foto: "/images/revista/beneficio-buzzy.webp", alt: "Vacinação com menos dor na Vittalis" },
@@ -207,19 +216,21 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
 
       {/* ── 01 · NOSSA HISTÓRIA, com as famílias que cuidamos ── */}
       <Abertura
-        num="01" capitulo="Nossa história" foto={mensal ? "/images/revista/mensal/capitulo-1.webp?v=1" : "/images/revista/hero.webp"}
-        titulo={<>Quem cuida do seu bebê também cuida de <em>você</em></>}
-        frase="Duas vacinadoras, o tempo que for preciso e um carinho que as famílias de São Luís conhecem desde 2019."
+        num="01" capitulo="Nossa história" foto={mensal ? "/images/revista/mensal/capitulo-2.webp?v=1" : "/images/revista/hero.webp"}
+        titulo={mensal ? <>A cada mês, uma vacina com <em>carinho</em></> : <>Quem cuida do seu bebê também cuida de <em>você</em></>}
+        frase={mensal
+          ? "Desde 2019 cuidamos das vacinas de cada mês dos bebês de São Luís, com duas vacinadoras, em casa ou na clínica."
+          : "Duas vacinadoras, o tempo que for preciso e um carinho que as famílias de São Luís conhecem desde 2019."}
       />
       {/* 01 · NOSSA HISTÓRIA (08/12, pedido do master: "essa parte está muito simples").
           Colagem de fotos com o selo de 2019, texto de revista com letra capitular, números da casa,
           a jornada em 4 passos, a citação em faixa escura e os princípios em cartões. */}
-      <section id="historia" className={r.hsSecao}>
+      <section id="historia" className={`${r.hsSecao} ${mensal ? r.hsMensal : ""}`}>
         <div className={r.container}>
           <div className={r.hsTopo}>
             <div className={r.hsColagem}>
-              <img className={r.hsFotoGrande} src="/images/revista/historia.webp" alt="Família sendo recebida na recepção da Vittalis Saúde" loading="lazy" width={800} height={1000} />
-              <img className={r.hsFotoPequena} src="/images/revista/beneficio-clinica.webp" alt="Mãe e bebê na sala de vacinação da Vittalis" loading="lazy" width={1200} height={800} />
+              <img className={r.hsFotoGrande} src={mensal ? "/images/revista/familias/familia-06.webp" : "/images/revista/historia.webp"} alt={mensal ? "Família com o bebê e o certificado da vacina do mês" : "Família sendo recebida na recepção da Vittalis Saúde"} loading="lazy" width={800} height={1000} />
+              <img className={r.hsFotoPequena} src={mensal ? "/images/revista/familias/familia-12.webp" : "/images/revista/beneficio-clinica.webp"} alt={mensal ? "Pai com a bebê e o certificado de vacinação" : "Mãe e bebê na sala de vacinação da Vittalis"} loading="lazy" width={1200} height={800} />
               <span className={r.hsSelo}><small>desde</small><b>2019</b><small>São Luís</small></span>
             </div>
             <div>
@@ -254,7 +265,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
               {JORNADA.map((j, i) => (
                 <li key={j.marco} className={r.jrItem}>
                   <div className={r.jrFoto}>
-                    <img src={j.foto} alt={j.alt} loading="lazy" />
+                    <img src={mensal ? FOTOS_JORNADA_MENSAL[i] : j.foto} alt={j.alt} loading="lazy" />
                     <span className={r.jrNum}>{String(i + 1).padStart(2, "0")}</span>
                   </div>
                   <div className={r.jrTexto}>
@@ -303,10 +314,10 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
 
 
       {/* ── 02 · BENEFÍCIOS, cada um com a sua foto (08/12, "imagens reais dos benefícios") ── */}
-      <Desejo foto={mensal ? "/images/revista/mensal/capitulo-4.webp?v=1" : "/images/revista/beneficio-simultanea.webp"} frase="Agora imagine tudo isso, do primeiro dia aos 18 meses, sem a sua família se preocupar com nada." chamada="Quero esse cuidado para o meu bebê" />
+      <Desejo foto={mensal ? "/images/revista/familias/familia-07.webp" : "/images/revista/beneficio-simultanea.webp"} frase="Agora imagine tudo isso, do primeiro dia aos 18 meses, sem a sua família se preocupar com nada." chamada="Quero esse cuidado para o meu bebê" />
 
       <Abertura
-        num="02" capitulo="Benefícios exclusivos" foto={mensal ? "/images/revista/mensal/capitulo-2.webp?v=1" : "/images/revista/beneficio-calmo.webp"}
+        num="02" capitulo="Benefícios exclusivos" foto={mensal ? "/images/revista/mensal/capitulo-4.webp?v=1" : "/images/revista/beneficio-calmo.webp"}
         titulo={<>Treze cuidados que transformam a vacina em <em>carinho</em></>}
         frase="Menos dor, mais calma e um ambiente pensado para a mãe e para o bebê, do começo ao fim."
       />
