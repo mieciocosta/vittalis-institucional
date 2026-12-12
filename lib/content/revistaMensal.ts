@@ -25,6 +25,10 @@ export type MesMensal = {
   combo?: { avista: number; texto: string; bonus: string };
   /** Valor com desconto do mês, quando o master ditar (senão vale DESCONTO_MES). */
   desconto?: number;
+  /** Valor normal ditado (senão é a soma das vacinas à vista). */
+  normal?: number;
+  /** Observação curta embaixo do preço. */
+  nota?: string;
 };
 
 /** 11/12, pedido do master: "sempre valor normal e valor com desconto". Nos meses sem combo
@@ -32,7 +36,7 @@ export type MesMensal = {
 export const DESCONTO_MES = 0.1;
 export function valoresDoMes(m: MesMensal) {
   const base = m.itens.filter((i) => !i.opcional);
-  const normal = base.reduce((a, i) => a + i.avista, 0);
+  const normal = m.normal ?? base.reduce((a, i) => a + i.avista, 0);
   const comDesconto = m.combo?.avista ?? m.desconto ?? Math.round(normal * (1 - DESCONTO_MES));
   return { normal, comDesconto };
 }
@@ -57,8 +61,17 @@ export const MESES_MENSAL: MesMensal[] = [
     titulo: "As primeiras vacinas",
     itens: [
       { nome: "BCG + Hepatite B", avista: 250, credito: 280 },
-      { nome: "Anticorpo contra o VSR (nirsevimabe)", avista: 3800, credito: 3990, opcional: "Opcional · no crédito em até 10x sem juros" },
     ],
+  },
+  // 11/12, pedido do master: "os pais contratam só o anticorpo, deixa ele sozinho" (cartão próprio, logo depois do Ao nascer).
+  {
+    id: "vsr",
+    mes: "Anticorpo VSR",
+    titulo: "Proteção contra a bronquiolite",
+    itens: [{ nome: "Anticorpo contra o VSR (nirsevimabe)", avista: 3800, credito: 3990 }],
+    normal: 3990,
+    desconto: 3800,
+    nota: "No crédito em até 10x sem juros. Pode ser contratado sozinho, sem as vacinas do mês.",
   },
   { id: "2m", mes: "2 meses", titulo: "O mês das três proteções", itens: [HEXA, PNEUMO20, ROTA], combo: { avista: 1200, texto: "As três juntas, no combo", bonus: BONUS } },
   { id: "3m", mes: "3 meses", titulo: "As meningites", itens: [MENB, ACWY], combo: { avista: 1200, texto: "As duas juntas, no combo", bonus: BONUS } },

@@ -1060,6 +1060,7 @@ function VideosCapa() {
  *  um bebê e uma cor própria por mês (cor forte, cor clara). */
 const ESTILO_MES: { foto: string; cor: string; claro: string }[] = [
   { foto: "nascer", cor: "#b5527a", claro: "#fbe3ec" },
+  { foto: "vsr", cor: "#5b6fb8", claro: "#e5e9f8" },
   { foto: "2m", cor: "#3f7cb8", claro: "#e1edf9" },
   { foto: "3m", cor: "#2f8f83", claro: "#dcf2ee" },
   { foto: "4m", cor: "#c07a2c", claro: "#fbeedb" },
@@ -1115,7 +1116,7 @@ function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: 
       style={{ ["--mc" as string]: estilo.cor, ["--mc2" as string]: estilo.claro }}>
       {m.combo && <span className={r.mesFita}>★ Combo do mês</span>}
       <div className={`${r.pvFoto} ${r.mesFoto}`}>
-        <span className={r.mesNum} aria-hidden>{num ? <><b>{num}</b><small>{num === "1" ? "mês" : "meses"}</small></> : <><small>Ao</small><b style={{ fontSize: 17 }}>nascer</b></>}</span>
+        <span className={r.mesNum} aria-hidden>{m.id === "vsr" ? <><b style={{ fontSize: 20 }}>VSR</b><small>sozinho</small></> : num ? <><b>{num}</b><small>{num === "1" ? "mês" : "meses"}</small></> : <><small>Ao</small><b style={{ fontSize: 17 }}>nascer</b></>}</span>
         <img src={foto} alt={`Bebê · Pacote Mensal ${m.mes}`} loading="lazy" width={640} height={640} />
       </div>
       <div className={r.pvCorpo}>
@@ -1124,13 +1125,13 @@ function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: 
         <p className={r.mlNota}><span aria-hidden>★★★★★</span> 4,9 · famílias no Google</p>
 
         <ul className={r.pvInclui}>
-          <li><b>{base.length}</b><span>{base.length === 1 ? "vacina" : "vacinas"}</span></li>
+          <li><b>{base.length}</b><span>{m.id === "vsr" ? "dose" : base.length === 1 ? "vacina" : "vacinas"}</span></li>
           <li><b>1</b><span>visita</span></li>
           <li><b>2</b><span>vacinadoras</span></li>
           <li><b>🏠</b><span>em casa</span></li>
         </ul>
 
-        <p className={r.pvTitulo}>As vacinas do mês</p>
+        <p className={r.pvTitulo}>{m.id === "vsr" ? "O que inclui" : "As vacinas do mês"}</p>
         <ul style={{ listStyle: "none", margin: "0 0 6px", padding: 0, display: "grid", gap: 8, textAlign: "left" }}>
           {m.itens.map((i) => (
             <li key={i.nome} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 14.5, color: "#0d2b3a", borderBottom: "1px dashed color-mix(in srgb, var(--mc) 35%, transparent)", paddingBottom: 7 }}>
@@ -1151,6 +1152,7 @@ function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: 
             </div>
           </div>
           {m.combo && <div className={r.pvEcoSimples}><p className={r.pvEcoPct}>🏠 {m.combo.bonus}</p></div>}
+          {m.nota && <div className={r.pvEcoSimples}><p className={r.pvEcoPct}>💳 {m.nota}</p></div>}
           {extra.length > 0 && <div className={r.pvEcoSimples}><p className={r.pvEcoPct}>Opcional: {extra.map((i) => `${i.nome}, ${reais(i.avista)} à vista`).join(" · ")}</p></div>}
         </div>
 
