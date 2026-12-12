@@ -72,7 +72,11 @@ const SV_MEDICOS = [
     itens: ["Avaliação do desenvolvimento", "Atraso na fala, sono e crises", "Terapias no mesmo endereço"] },
 ];
 
-export function Revista() {
+export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
+  // 11/12, pedido do master: a Revista do Pacote Mensal é uma cópia desta, com outra capa e a escolha
+  // trocada pelo pacote mensal; o resto (história, benefícios, passo a passo, calendário) fica igual.
+  const slug = mensal ? "revista-pacote-mensal" : SLUG;
+  const nomeRev = mensal ? "Revista do Pacote Mensal de Vacinas" : "Revista do Plano Vacinal";
   const [planoId, setPlanoId] = useState<Plano["id"]>("ate9");
   const [opcaoId, setOpcaoId] = useState<Opcao["id"]>("essencial");
   const plano = PLANOS.find((p) => p.id === planoId)!;
@@ -161,15 +165,25 @@ export function Revista() {
       <header id="topo" className={r.capaImpacto}>
         {/* 08/12, pedido do master: na capa só a mãe, o pai e o bebê; o cenário do lado esquerdo
             fica desfocado e escuro pro texto, mas as pessoas ficam nítidas. */}
-        <img src="/images/revista/capa-familia.webp" alt="Mãe, pai e bebê sorrindo juntos no sofá de casa" className={r.capaImpactoFoto} width={1568} height={882} fetchPriority="high" />
-        <img src="/images/revista/capa-familia.webp" alt="" aria-hidden className={r.capaImpactoDesfoque} width={1568} height={882} />
+        {mensal ? (
+          <img src="/images/revista/capa-mensal.webp" alt="Pai, mãe e bebê sorrindo juntos no tapete de casa" className={r.capaImpactoFoto} width={2292} height={941} fetchPriority="high" />
+        ) : (<>
+          <img src="/images/revista/capa-familia.webp" alt="Mãe, pai e bebê sorrindo juntos no sofá de casa" className={r.capaImpactoFoto} width={1568} height={882} fetchPriority="high" />
+          <img src="/images/revista/capa-familia.webp" alt="" aria-hidden className={r.capaImpactoDesfoque} width={1568} height={882} />
+        </>)}
         <div className={r.capaImpactoVeu} />
         <CelularCapa />
         <div className={r.capaImpactoDentro}>
           <div className={r.capaImpactoTexto}>
-            <p className={r.capaImpactoSelo}>Plano Vacinal do bebê · Vittalis Saúde</p>
-            <h1 className={r.lxCapaTitulo}>O primeiro cuidado da vida dele merece ser <em>inesquecível</em></h1>
-            <p className={r.capaImpactoSub}>Todas as vacinas do bebê, com menos dor, duas vacinadoras e o conforto da sua casa. Um calendário pensado em cada detalhe pela nossa enfermagem.</p>
+            {mensal ? (<>
+              <p className={r.capaImpactoSelo}>Pacote Mensal de Vacinas · Vittalis Saúde</p>
+              <h1 className={r.lxCapaTitulo}>As vacinas do bebê, <em>mês a mês</em></h1>
+              <p className={r.capaImpactoSub}>As vacinas de cada mês com menos dor, duas vacinadoras e o conforto da sua casa. Você paga só o mês da vacina, e a nossa enfermagem cuida de cada data.</p>
+            </>) : (<>
+              <p className={r.capaImpactoSelo}>Plano Vacinal do bebê · Vittalis Saúde</p>
+              <h1 className={r.lxCapaTitulo}>O primeiro cuidado da vida dele merece ser <em>inesquecível</em></h1>
+              <p className={r.capaImpactoSub}>Todas as vacinas do bebê, com menos dor, duas vacinadoras e o conforto da sua casa. Um calendário pensado em cada detalhe pela nossa enfermagem.</p>
+            </>)}
             {/* 10/12, pedido do master: sem os botões Conhecer os planos e Falar com a Enfermagem na capa: a revista apresenta o plano primeiro. */}
             <ul className={r.capaSelos}>
               <li><IconeCheck /> 2 vacinadoras, menos dor</li>
@@ -348,7 +362,7 @@ export function Revista() {
                   </li>
                 ))}
               </ul>
-              <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero saber da aplicação de brinco." slug={SLUG} nomeCampanha="Revista: brinco" className={r.capaBotaoPrincipal}>
+              <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero saber da aplicação de brinco.`} slug={slug} nomeCampanha="Revista: brinco" className={r.capaBotaoPrincipal}>
                 Agendar a aplicação de brinco
               </LinkWhatsOrigem>
             </div>
@@ -371,9 +385,24 @@ export function Revista() {
             <h2 className={r.lxTituloClaro}>Escolha o plano do <em>seu bebê</em></h2>
             <p className={r.lxSubClaro}>Valores especiais de dezembro. Personalize com o anticorpo contra o VSR, que protege contra a bronquiolite.</p>
           </div>
-          <div className={r.premiumGrade}>
-            {PLANOS.map((p) => <CartaoPlano key={p.id} plano={p} onComprar={colocarDireto} />)}
-          </div>
+          {mensal ? (
+            <div className={r.premiumGrade} style={{ gridTemplateColumns: "minmax(0, 1fr)", maxWidth: 460 }}>
+              <article className={`${r.premiumCartao} ${r.premiumDestaque}`}>
+                <span className={r.premiumSelo}>Mês a mês</span>
+                <p className={r.premiumFaixa}>Pacote Mensal</p>
+                <h3 className={r.premiumNome}>As vacinas do mês do seu bebê</h3>
+                <p className={r.premiumDe}>O valor muda conforme a idade e as vacinas de cada mês.</p>
+                <p className={r.premiumAvista}>A Enfermagem confere a carteira e te passa o valor do mês</p>
+                <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero saber o valor do pacote do mês do meu bebê.`} slug={slug} nomeCampanha="Revista mensal: valor do mês" className={r.capaBotaoPrincipal}>
+                  <IconeWhats /> Quero o valor do mês
+                </LinkWhatsOrigem>
+              </article>
+            </div>
+          ) : (
+            <div className={r.premiumGrade}>
+              {PLANOS.map((p) => <CartaoPlano key={p.id} plano={p} onComprar={colocarDireto} />)}
+            </div>
+          )}
           <ul className={r.premiumInclui}>
             <li><IconeCheck /> Todas as vacinas da faixa, no calendário certo</li>
             <li><IconeCheck /> Atendimento em casa sem taxa</li>
@@ -381,6 +410,12 @@ export function Revista() {
             <li><IconeCheck /> Certificado de coragem e formatura</li>
           </ul>
           <p className={r.lxNotaPreco}>Valores de dezembro de 2026. Antes de começar, a Enfermagem confere a carteira de vacinação do bebê.</p>
+          {/* 11/12, pedido do master: plano anual e pacote mensal em páginas separadas, com uma ponte entre elas. */}
+          <p className={r.lxAjudaClara}>
+            {mensal
+              ? <>Quer economizar mais? O plano anual sai mais barato no total. <a className={r.lxLinkOuro} href="/revista-plano-vacinal#escolha">Conheça os Planos Vacinais →</a></>
+              : <>Prefere pagar mês a mês? <a className={r.lxLinkOuro} href="/revista-pacote-mensal">Conheça o Pacote Mensal →</a></>}
+          </p>
         </div>
       </section>
 
@@ -406,7 +441,7 @@ export function Revista() {
           <CalendarioBebe onComprar={colocarNoCarrinho} />
           <p className={r.lxAjudaClara}>
             Na dúvida sobre qual escolher?{" "}
-            <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero ajuda pra escolher o plano do meu bebê." slug={SLUG} nomeCampanha="Revista: ajuda pra escolher" className={r.lxLinkOuro}>
+            <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero ajuda pra escolher o plano do meu bebê.`} slug={slug} nomeCampanha="Revista: ajuda pra escolher" className={r.lxLinkOuro}>
               A Enfermagem te ajuda no WhatsApp
             </LinkWhatsOrigem>
           </p>
@@ -644,7 +679,7 @@ export function Revista() {
           </div>
           <p className={r.faqMais}>
             Ficou outra dúvida?{" "}
-            <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e tenho uma dúvida." slug={SLUG} nomeCampanha="Revista: dúvidas" className={r.linkAzul}>
+            <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e tenho uma dúvida.`} slug={slug} nomeCampanha="Revista: dúvidas" className={r.linkAzul}>
               Pergunte à nossa Enfermagem no WhatsApp
             </LinkWhatsOrigem>
           </p>
@@ -703,7 +738,7 @@ export function Revista() {
           <p>{CHAMADA_FINAL.texto}</p>
           <div className={r.finalBotoes}>
             <a href="#escolha" className={r.capaBotaoPrincipal}>Escolher o plano</a>
-            <LinkWhatsOrigem mensagem="Olá! Vi a Revista do Plano Vacinal no site e quero ajuda da Enfermagem pra escolher o plano." slug={SLUG} nomeCampanha="Revista: chamada final" className={r.botaoClaro}>
+            <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero ajuda da Enfermagem pra escolher o plano.`} slug={slug} nomeCampanha="Revista: chamada final" className={r.botaoClaro}>
               <IconeWhats /> Pedir ajuda à Enfermagem
             </LinkWhatsOrigem>
           </div>

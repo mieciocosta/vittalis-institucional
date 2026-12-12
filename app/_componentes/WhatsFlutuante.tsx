@@ -23,6 +23,8 @@ const PAGINAS_COM_BARRA = [
   "psicologia-aba", "dermatologia", "nutricao-infantil", "fisioterapia-infantil",
   // 07/12: revista do Plano Vacinal, com barra fixa de contratar.
   "revista-plano-vacinal",
+  // 11/12: revista do Pacote Mensal (cópia da do Plano Vacinal).
+  "revista-pacote-mensal",
 ];
 
 function destino(caminho: string) {
