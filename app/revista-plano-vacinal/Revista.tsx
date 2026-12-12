@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
-import { MESES_MENSAL, valoresDoMes } from "@/lib/content/revistaMensal";
+import { MESES_MENSAL, valoresDoMes, type MesMensal } from "@/lib/content/revistaMensal";
 import { BRAND } from "@/lib/brand";
 import { ENDERECO, WHATSAPP_EXIBICAO } from "@/lib/config/contato";
 import {
@@ -392,38 +392,9 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
             </>)}
           </div>
           {mensal ? (
-            <div className={r.premiumGrade} style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", maxWidth: 1100 }}>
-              {MESES_MENSAL.map((m) => {
-                const base = m.itens.filter((i) => !i.opcional);
-                const { normal: totalAvista, comDesconto } = valoresDoMes(m);
-                return (
-                  <article key={m.id} className={`${r.premiumCartao} ${m.combo ? r.premiumDestaque : ""}`}>
-                    {m.combo && <span className={r.premiumSelo}>Combo com desconto</span>}
-                    <p className={r.premiumFaixa} style={m.combo ? { marginTop: 10 } : undefined}>{m.mes}</p>
-                    <h3 className={r.premiumNome} style={{ fontSize: 24 }}>{m.titulo}</h3>
-                    <ul style={{ listStyle: "none", margin: "6px 0 0", padding: 0, display: "grid", gap: 8, textAlign: "left" }}>
-                      {m.itens.map((i) => (
-                        <li key={i.nome} style={{ color: m.combo ? "#fff" : "#0d2b3a", display: "flex", justifyContent: "space-between", gap: 10, fontSize: 14.5, borderBottom: "1px dashed rgba(184,145,63,.35)", paddingBottom: 7 }}>
-                          <span><b>{i.nome}</b>{i.opcional && <><br /><small style={{ opacity: .75 }}>{i.opcional}</small></>}</span>
-                          <span style={{ textAlign: "right", whiteSpace: "nowrap" }}><b>{reais(i.avista)}</b><br /><small style={{ opacity: .75 }}>{i.credito ? `${reais(i.credito)} crédito` : "crédito: consulte"}</small></span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className={r.premiumPor} style={{ gap: 4 }}>
-                      {/* 11/12, pedido do master: "sempre valor normal e valor com desconto", em todo mês (sem a linha de economia). */}
-                      {m.combo ? <small>{m.combo.texto}</small> : base.length > 1 ? <small>As vacinas do mês juntas</small> : null}
-                      <span style={{ fontSize: 14 }}>Valor normal: <s>{reais(totalAvista)}</s></span>
-                      <span style={{ fontSize: 13, letterSpacing: ".12em", textTransform: "uppercase", fontWeight: 700, color: m.combo ? "#e9d5a6" : "#b8913f", marginTop: 6 }}>Com desconto</span>
-                      <strong>{reais(comDesconto)}</strong>
-                      <span>à vista</span>
-                    </div>
-                    {m.combo && <p className={r.premiumAvista}>🏠 {m.combo.bonus}</p>}
-                    <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero o pacote de ${m.mes.toLowerCase()} do meu bebê.`} slug={slug} nomeCampanha={`Revista mensal: ${m.mes}`} className={r.capaBotaoPrincipal}>
-                      <IconeWhats /> Quero o pacote de {m.mes.toLowerCase()}
-                    </LinkWhatsOrigem>
-                  </article>
-                );
-              })}
+            <div className={r.premiumGrade}>
+              {/* 11/12, pedido do master: "quero igual a dos planos vacinais, só mudando algumas imagens". */}
+              {MESES_MENSAL.map((m, k) => <CartaoMes key={m.id} mes={m} foto={FOTOS_MES[k % FOTOS_MES.length]} slug={slug} nomeRev={nomeRev} />)}
             </div>
           ) : (
             <div className={r.premiumGrade}>
@@ -1069,6 +1040,73 @@ function VideosCapa() {
 
 /** Cada plano como um produto de vitrine (08/12, "uma verdadeira loja, que gere desejo"):
  *  foto grande, nome, o que vem no plano, preço riscado, parcelas, à vista e a chave do anticorpo contra o VSR. */
+/** Fotos dos cartões do Pacote Mensal, uma por mês, na ordem (11/12: "só mudando algumas imagens"). */
+const FOTOS_MES = [
+  "/images/revista/menina.webp", "/images/revista/menino.webp", "/images/revista/gemeos.webp",
+  "/images/revista/renovacao-bebe.webp", "/images/revista/beneficio-calmo.webp", "/images/revista/beneficio-simultanea.webp",
+  "/images/revista/beneficio-domiciliar.webp", "/images/revista/beneficio-brinquedos.webp", "/images/revista/beneficio-certificado.webp",
+  "/images/revista/beneficio-massagem.webp", "/images/revista/hero.webp", "/images/revista/jornada.webp",
+  "/images/revista/beneficio-formatura.webp",
+];
+
+/** Cartão de um mês do Pacote Mensal, no mesmo desenho do cartão do Plano Vacinal (pv). */
+function CartaoMes({ mes: m, foto, slug, nomeRev }: { mes: MesMensal; foto: string; slug: string; nomeRev: string }) {
+  const { normal, comDesconto } = valoresDoMes(m);
+  const base = m.itens.filter((i) => !i.opcional);
+  const extra = m.itens.filter((i) => i.opcional);
+  return (
+    <article className={`${r.pv} ${m.combo ? r.pvTop : ""}`}>
+      {m.combo && <span className={r.pvSelo} aria-label="Combo do mês"><small>★ ★ ★</small><b>Combo</b><b>do mês</b></span>}
+      <div className={r.pvFoto}>
+        <img src={foto} alt={`Bebê · Pacote Mensal ${m.mes}`} loading="lazy" width={640} height={800} />
+        <span>{m.titulo}</span>
+      </div>
+      <div className={r.pvCorpo}>
+        <p className={r.pvMarca}>Pacote Mensal</p>
+        <h3 className={r.pvNome}>{m.mes}</h3>
+        <p className={r.mlNota}><span aria-hidden>★★★★★</span> 4,9 · famílias no Google</p>
+
+        <ul className={r.pvInclui}>
+          <li><b>{base.length}</b><span>{base.length === 1 ? "vacina" : "vacinas"}</span></li>
+          <li><b>1</b><span>visita</span></li>
+          <li><b>2</b><span>vacinadoras</span></li>
+          <li><b>🏠</b><span>em casa</span></li>
+        </ul>
+
+        <p className={r.pvTitulo}>As vacinas do mês</p>
+        <ul style={{ listStyle: "none", margin: "0 0 6px", padding: 0, display: "grid", gap: 8, textAlign: "left" }}>
+          {m.itens.map((i) => (
+            <li key={i.nome} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 14.5, color: "#0d2b3a", borderBottom: "1px dashed rgba(184,145,63,.35)", paddingBottom: 7 }}>
+              <span><b>{i.nome}</b>{i.opcional && <><br /><small style={{ opacity: .75 }}>{i.opcional}</small></>}</span>
+              <span style={{ textAlign: "right", whiteSpace: "nowrap" }}><b>{reais(i.avista)}</b><br /><small style={{ opacity: .75 }}>{i.credito ? `${reais(i.credito)} crédito` : "crédito: consulte"}</small></span>
+            </li>
+          ))}
+        </ul>
+
+        <div className={r.pvValor}>
+          <div className={r.pvOrc}>
+            <p className={r.pvOrcTopo}><span>Seu investimento</span><em>{m.combo ? m.combo.texto : base.length > 1 ? "As vacinas do mês juntas" : "Condição de dezembro"}</em></p>
+            {/* 11/12, pedido do master: "sempre valor normal e valor com desconto" (sem a linha de economia). */}
+            <p className={r.pvOrcDe}>Valor normal: <s>{reais(normal)}</s></p>
+            <div className={r.pvLinhaPreco}>
+              <span>💠 Com desconto, à vista</span>
+              <strong>{reais(comDesconto)}</strong>
+            </div>
+          </div>
+          {m.combo && <div className={r.pvEcoSimples}><p className={r.pvEcoPct}>🏠 {m.combo.bonus}</p></div>}
+          {extra.length > 0 && <div className={r.pvEcoSimples}><p className={r.pvEcoPct}>Opcional: {extra.map((i) => `${i.nome}, ${reais(i.avista)} à vista`).join(" · ")}</p></div>}
+        </div>
+
+        <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero o pacote de ${m.mes.toLowerCase()} do meu bebê.`} slug={slug} nomeCampanha={`Revista mensal: ${m.mes}`} className={r.pvComprar}>
+          Quero o pacote de {m.mes.toLowerCase()}
+        </LinkWhatsOrigem>
+        <p className={r.pvPagamentos}>💠 Pix à vista · 💳 cartão de crédito</p>
+        <p className={r.mlSeguro}><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="currentColor" /></svg> Duas vacinadoras · Em casa ou na clínica</p>
+      </div>
+    </article>
+  );
+}
+
 function CartaoPlano({ plano, onComprar }: { plano: Plano; onComprar: (p: Plano["id"], o: Opcao["id"]) => void }) {
   // 08/12, pedido do master: "cada um de uma cor está ruim, não gera desejo, não gostei da organização dos meses".
   // Os dois cartões no mesmo marfim com ouro (o 0 a 18 só ganha a moldura dourada e a fita), o calendário vira
