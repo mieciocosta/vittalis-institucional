@@ -1127,7 +1127,7 @@ function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: 
             {/* 11/12, pedido do master: "sempre valor normal e valor com desconto" (sem a linha de economia). */}
             <p className={r.pvOrcDe}>Valor normal: <s>{reais(normal)}</s></p>
             <div className={r.pvLinhaPreco}>
-              <span>💠 Com desconto, à vista</span>
+              <span>{m.combo ? "Combo à vista" : "À vista"}</span>
               <strong>{reais(comDesconto)}</strong>
             </div>
           </div>
@@ -1136,7 +1136,7 @@ function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: 
         </div>
 
         <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero o pacote de ${m.mes.toLowerCase()} do meu bebê.`} slug={slug} nomeCampanha={`Revista mensal: ${m.mes}`} className={r.pvComprar}>
-          Quero o pacote de {m.mes.toLowerCase()}
+          Quero este pacote
         </LinkWhatsOrigem>
         <p className={r.pvPagamentos}>💠 Pix à vista · 💳 cartão de crédito</p>
         <p className={r.mlSeguro}><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="currentColor" /></svg> Duas vacinadoras · Em casa ou na clínica</p>
