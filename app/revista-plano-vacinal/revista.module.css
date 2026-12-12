@@ -2199,3 +2199,11 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 .mes .pvLinhaPreco strong { font-size: 30px; line-height: 1.1; }
 .mes .pvComprar { display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; min-height: 54px; padding: 0 18px; font-size: 14px; letter-spacing: .08em; }
 .mes .pvPagamentos, .mes .mlSeguro { text-align: center; justify-content: center; }
+
+/* 11/12: capa do Pacote Mensal no celular e no tablet, com a família inteira e o celular do vídeo pequeno no canto */
+@media (max-width: 900px) {
+  .capaMensal .capaImpactoFoto { top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 1672 / 941; object-fit: cover; object-position: center; }
+  .capaMensal .capaImpactoVeu { background: linear-gradient(180deg, rgba(9, 28, 38, 0) 0, rgba(9, 28, 38, 0) calc(56.3vw - 70px), #0d2b3a calc(56.3vw + 1px)); }
+  .capaMensal .celCapa { top: calc(56.3vw - 100px); left: 12px; width: 80px; }
+  .pagina .capaMensal .capaImpactoDentro { padding-top: calc(56.3vw + 86px); }
+}

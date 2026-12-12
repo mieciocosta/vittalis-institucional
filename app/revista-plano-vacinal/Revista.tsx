@@ -163,11 +163,15 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
       </nav>
 
       {/* ── CAPA (08/12, pedido do master: imagem e vídeo, sem preço na capa, para pais da alta sociedade) ── */}
-      <header id="topo" className={r.capaImpacto}>
+      <header id="topo" className={`${r.capaImpacto} ${mensal ? r.capaMensal : ""}`}>
         {/* 08/12, pedido do master: na capa só a mãe, o pai e o bebê; o cenário do lado esquerdo
             fica desfocado e escuro pro texto, mas as pessoas ficam nítidas. */}
         {mensal ? (
-          <img src="/images/revista/capa-mensal.webp" alt="Pai, mãe e bebê sorrindo juntos no tapete de casa" className={r.capaImpactoFoto} width={2292} height={941} fetchPriority="high" />
+          /* 11/12, pedido do master: no celular e no tablet a família aparece inteira (pai, bebê e mãe). */
+          <picture>
+            <source media="(max-width: 900px)" srcSet="/images/otim/vac_familia.webp" />
+            <img src="/images/revista/capa-mensal.webp" alt="Pai, mãe e bebê sorrindo juntos no tapete de casa" className={r.capaImpactoFoto} width={2292} height={941} fetchPriority="high" />
+          </picture>
         ) : (<>
           <img src="/images/revista/capa-familia.webp" alt="Mãe, pai e bebê sorrindo juntos no sofá de casa" className={r.capaImpactoFoto} width={1568} height={882} fetchPriority="high" />
           <img src="/images/revista/capa-familia.webp" alt="" aria-hidden className={r.capaImpactoDesfoque} width={1568} height={882} />
