@@ -12,7 +12,19 @@
 
 type Janela = Window & {
   gtag?: (...args: unknown[]) => void;
+  fbq?: (...args: unknown[]) => void;
   dataLayer?: Record<string, unknown>[];
+};
+
+/** Pixel da Meta do site (BM 02, conta VittalisSaúde-01), criado em 14/12. */
+export const META_PIXEL_ID = "1694359222394848";
+
+/** Evento padrão da Meta para cada evento neutro, sem parâmetro nenhum
+ *  (domínio de saúde: a Meta bloqueia parâmetro com dado de serviço). */
+const EVENTO_META: Record<string, string> = {
+  click_whatsapp: "Contact",
+  click_phone: "Contact",
+  generate_lead: "Lead",
 };
 
 /** Conta do Google Ads da clínica (Clínica Vittalis Saúde São Luis). */
@@ -31,6 +43,10 @@ export function trackEvent(eventName: string, params?: Record<string, string>) {
     // vindas do anúncio. Todo clique no WhatsApp (de qualquer página) conta
     // como conversão no Google Ads; sem dado pessoal, só o evento.
     if (eventName === "click_whatsapp") w.gtag?.("event", "conversion", { send_to: CONVERSAO_WHATSAPP });
+    // 14/12: o mesmo clique vira Contact (ou Lead) no Pixel da Meta, para os
+    // anúncios que levam ao site otimizarem por quem chama no WhatsApp.
+    const meta = EVENTO_META[eventName];
+    if (meta) w.fbq?.("track", meta);
   } catch {
     // Analytics nunca pode quebrar a página.
   }

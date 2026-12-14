@@ -86,7 +86,7 @@ export default function PoliticaDePrivacidade() {
 
           <Bloco titulo="8. Cookies e medição">
             <p>
-              O site usa cookies do Google Analytics e do Google Tag Manager para medir visitas. Ele também guarda no seu navegador, por
+              O site usa cookies do Google Analytics, do Google Tag Manager e do Pixel da Meta para medir visitas e saber quantas pessoas chegaram por um anúncio e chamaram no WhatsApp, sem enviar nome, telefone ou o serviço procurado. Ele também guarda no seu navegador, por
               até 30 dias, de onde veio a sua visita (por exemplo, o anúncio clicado), sem identificar você. Você pode bloquear ou apagar
               cookies e dados do site nas configurações do seu navegador, sem prejuízo para o uso das páginas.
             </p>
