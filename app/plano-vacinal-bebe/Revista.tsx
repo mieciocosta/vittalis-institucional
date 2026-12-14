@@ -52,9 +52,9 @@ function BotaoWhats({ mensagem, nome, children, className, slug = SLUG }: { mens
   );
 }
 
-// 14/12, pedido do master: a frase do Buzzy diz que é aparelho da Europa e ameniza cerca de 90% da dor local.
+// 14/12: frase do Buzzy suavizada (o aparelho é importado dos EUA, e a Meta barra promessa em %).
 const BENEFICIOS_PAG = BENEFICIOS.map((b) => /buzzy/i.test(b.titulo)
-  ? { ...b, texto: "A abelhinha Buzzy é um aparelho da Europa que ameniza cerca de 90% da dor local da picada, com frio e vibração. Mais conforto para o bebê." }
+  ? { ...b, texto: "A abelhinha Buzzy é um aparelho importado que ameniza a dor local da picada, com frio e vibração. Mais conforto para o bebê." }
   : b);
 
 // 14/12: o Plano Mensal tem o passo a passo e as perguntas dele (o do Plano Vacinal falava de 0 a 9 e 0 a 18 meses).
