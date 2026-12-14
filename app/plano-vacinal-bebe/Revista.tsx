@@ -239,10 +239,10 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
         <div className={r.hsNumeros}>
           <div className={r.container}>
             <ul>
-              <li><b>2019</b><span>o começo de tudo, em São Luís</span></li>
-              <li><b>4,9<i>★</i></b><span>nota das famílias no Google</span></li>
-              <li><b>2</b><span>vacinadoras em cada aplicação</span></li>
-              <li><b>Casa</b><span>ou clínica, você escolhe onde</span></li>
+              <li><b>2019</b><span>desde então, cuidando dos bebês de São Luís</span></li>
+              <li><b>4,9<i>★</i></b><span>a nota que as famílias nos dão no Google</span></li>
+              <li><b>2</b><span>vacinadoras juntas: mais rápido e com menos dor</span></li>
+              <li><b>Em casa</b><span>ou na clínica, no horário da sua família</span></li>
             </ul>
           </div>
         </div>
