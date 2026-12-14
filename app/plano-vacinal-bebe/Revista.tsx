@@ -52,6 +52,11 @@ function BotaoWhats({ mensagem, nome, children, className, slug = SLUG }: { mens
   );
 }
 
+// 14/12, pedido do master: a frase do Buzzy diz que é aparelho da Europa e ameniza cerca de 90% da dor local.
+const BENEFICIOS_PAG = BENEFICIOS.map((b) => /buzzy/i.test(b.titulo)
+  ? { ...b, texto: "A abelhinha Buzzy é um aparelho da Europa que ameniza cerca de 90% da dor local da picada, com frio e vibração. Mais conforto para o bebê." }
+  : b);
+
 const FAQ_SEM_VALOR = FAQ.map((f) => /formas de pagamento/i.test(f.p)
   ? { ...f, r: "Pix à vista ou cartão de crédito em até 10x sem juros. A Enfermagem envia as condições pelo WhatsApp e já marca a agenda do bebê." }
   : f);
@@ -242,6 +247,8 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
 
       </section>
 
+      <Desejo slug={slug} produto={produto} foto="/images/revista/historia.webp" frase="Desde 2019 cuidando dos bebês de São Luís. Agora é a vez do seu." chamada="Quero conhecer o plano" />
+
       {/* 10/12, pedido do master: "esse vídeo explica muita coisa sobre os benefícios; coloca em destaque logo no início"; 2ª ordem: "quero esse vídeo depois da história da clínica". */}
       <section className={r.bnDestaque} aria-labelledby="bn-titulo">
         <div className={r.bnDentro}>
@@ -284,7 +291,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
             <h2 className={r.lxTitulo}>Tudo pensado para o <em>conforto</em> do seu bebê</h2>
           </div>
           <ul className={r.lxBeneficios}>
-            {BENEFICIOS.map((b, i) => (
+            {BENEFICIOS_PAG.map((b, i) => (
               <li key={b.titulo}>
                 {b.foto && <img src={b.foto} alt="" loading="lazy" width={1200} height={800} />}
                 <div>
@@ -424,6 +431,8 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
           </>)}
         </div>
       </section>
+
+      <Desejo slug={slug} produto={produto} foto="/images/revista/formatura.webp" frase="O seu bebê também pode ter a formatura dele, com beca, canudo e muita festa." chamada="Quero a formatura do meu bebê" />
 
       <section className={r.lxLoja}>
         <div className={r.container}>
@@ -678,6 +687,8 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
           </p>
         </div>
       </section>
+
+      <Desejo slug={slug} produto={produto} foto="/images/revista/acompanhamento.webp" frase="Ainda com dúvida? A nossa Enfermagem responde rapidinho no WhatsApp." chamada="Tirar minha dúvida agora" />
 
       {/* AVALIAÇÕES no fim, em palco (08/12, "essas avaliações podem ser no final e de forma mais
           espetacular"): a nota 4,9 grande e as avaliações correndo em duas faixas. */}
