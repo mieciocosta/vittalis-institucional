@@ -78,6 +78,17 @@ const SB_LINHAS: { v: string; obs?: string; d: Record<number, "d" | "r"> }[] = [
   { v: "Hepatite A", d: { 9: "d", 11: "d" } },
 ];
 
+const MURAL: [string, string][] = [
+  ["04", "A família toda junta"],
+  ["01", "Coragem de sobra"],
+  ["02", "Os primeiros meses"],
+  ["03", "Mais uma dose, sem choro"],
+  ["05", "Vacina de Natal"],
+  ["06", "Orgulho de pai e mãe"],
+  ["07", "Em casa, no colo da mãe"],
+  ["08", "Bem-vindo ao mundo"],
+];
+
 /* Pediatria e Neuropediatria em destaque na seção de serviços (08/12). Fotos das landing pages. */
 const SV_MEDICOS = [
   { slug: "pediatria", area: "👶 Pediatria", selo: "Acompanha o plano", titulo: "Cada fase do crescimento, com quem conhece o seu bebê", foto: "/images/otim/inicio_hero.webp", alt: "Pediatra da Vittalis com um bebê",
@@ -247,7 +258,10 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
       </section>
 
       <VideosFamilias
-        videos={[VIDEOS.familia, VIDEOS.plano, VIDEOS.casa, VIDEOS.rotavirus]}
+        videos={[VIDEOS.familia, VIDEOS.plano, VIDEOS.casa, VIDEOS.rotavirus,
+          // 13/12, pedido do master: "nessa parte coloca mais 2 vídeos"
+          { src: "/videos/vacinacao-clinica.mp4", poster: "/videos/vacinacao-clinica.jpg", titulo: "Vacina na clínica", legenda: "Duas vacinadoras e o bebê sorrindo no colo da mãe" },
+          { src: "/videos/vacinacao-planejamento.mp4", poster: "/videos/vacinacao-planejamento.jpg", titulo: "O planejamento vacinal", legenda: "A enfermagem mostra como organiza cada vacina do bebê" }]}
         auto
         titulo="As famílias que cuidamos"
         intro="Clientes de verdade contando como foi, na clínica e em casa. Toque no vídeo pra ouvir com som."
