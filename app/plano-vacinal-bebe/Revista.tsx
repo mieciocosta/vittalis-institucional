@@ -223,8 +223,8 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
         <div className={r.container}>
           <div className={r.hsTopo}>
             <div className={r.hsColagem}>
-              <img className={r.hsFotoGrande} src={mensal ? "/images/revista/mensal/historia-recepcao.webp" : "/images/revista/historia.webp"} alt={mensal ? "Família sendo recebida pela enfermeira na recepção da clínica" : "Família sendo recebida na recepção da Vittalis Saúde"} loading="lazy" width={800} height={1000} />
-              <img className={r.hsFotoPequena} src={mensal ? "/images/revista/mensal/historia-sala.webp" : "/images/revista/beneficio-clinica.webp"} alt={mensal ? "Mãe com o bebê conversando com a enfermeira" : "Mãe e bebê na sala de vacinação da Vittalis"} loading="lazy" width={1200} height={800} />
+              <img className={r.hsFotoGrande} src="/images/revista/historia.webp" alt="Família sendo recebida na recepção da Vittalis Saúde" loading="lazy" width={800} height={1000} />
+              <img className={r.hsFotoPequena} src={mensal ? "/images/revista/beneficio-massagem.webp" : "/images/revista/beneficio-clinica.webp"} alt={mensal ? "Pai, mãe e bebê com as duas vacinadoras da Vittalis" : "Mãe e bebê na sala de vacinação da Vittalis"} loading="lazy" width={1200} height={800} />
               <span className={r.hsSelo}><small>desde</small><b>2019</b><small>São Luís</small></span>
             </div>
             <div>
