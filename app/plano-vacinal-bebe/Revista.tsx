@@ -210,7 +210,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
 
       {/* ── 01 · NOSSA HISTÓRIA, com as famílias que cuidamos ── */}
       <Abertura
-        num="01" capitulo="Nossa história" foto={mensal ? "/images/revista/mensal/historia-abertura.webp" : "/images/revista/hero.webp"}
+        num="01" capitulo="Nossa história" foto="/images/revista/hero.webp"
         titulo={mensal ? <>A cada mês, uma vacina com <em>carinho</em></> : <>Quem cuida do seu bebê também cuida de <em>você</em></>}
         frase={mensal
           ? "Desde 2019 cuidamos das vacinas de cada mês dos bebês de São Luís, com duas vacinadoras, em casa ou na clínica."
