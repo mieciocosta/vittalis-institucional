@@ -152,7 +152,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
             <a href="#servicos">Serviços</a>
             <a href="#sbim">SBIm</a>
           </div>
-          <button className={r.topoCarrinho} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }} aria-label="Abrir a sacola">
+          <button className={r.topoCarrinho} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }} aria-label="Abrir o carrinho">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></svg>{qtdCarrinho > 0 && <b>{qtdCarrinho}</b>}
           </button>
         </div>
@@ -791,11 +791,11 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
         </div>
       </footer>
 
-      {/* 13/12: barra fixa sempre à vista: com plano na sacola, enviar a sacola; sem, falar com a Enfermagem. */}
+      {/* 13/12: barra fixa sempre à vista: com plano no carrinho, enviar o carrinho; sem, falar com a Enfermagem. */}
       {/* paddingRight: o balão flutuante do WhatsApp fica no canto e cobria o botão da barra */}
       <div className={r.barra} style={{ paddingRight: 96 }}>
         {qtdCarrinho > 0 ? (<>
-          <span><small>Sua sacola</small><strong>{qtdCarrinho === 1 ? "1 plano" : `${qtdCarrinho} planos`}</strong></span>
+          <span><small>Seu carrinho</small><strong>{qtdCarrinho === 1 ? "1 plano" : `${qtdCarrinho} planos`}</strong></span>
           <button className={r.barraBotao} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }}>Enviar no WhatsApp</button>
         </>) : (<>
           <span><small>Dúvidas sobre o plano?</small><strong>Fale com a Enfermagem</strong></span>

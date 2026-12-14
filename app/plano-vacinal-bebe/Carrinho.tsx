@@ -5,9 +5,9 @@ import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { detalheItem, type ItemCarrinho } from "@/lib/content/revistaPlano";
 import r from "./revista.module.css";
 
-// 🛒 Sacola da página dos anúncios (13/12, pedido do master: "deveria ter carrinho e quando clicasse caísse
-// direto no WhatsApp"). Mesma sacola da revista, SEM NENHUM VALOR: a família escolhe os planos e o botão
-// abre o WhatsApp da central (7016) com a sacola escrita. A Enfermagem envia o investimento por lá.
+// 🛒 Carrinho da página dos anúncios (13/12, pedido do master: "deveria ter carrinho e quando clicasse caísse
+// direto no WhatsApp"). Mesmo carrinho da revista, SEM NENHUM VALOR: a família escolhe os planos e o botão
+// abre o WhatsApp da central (7016) com o carrinho escrito. A Enfermagem envia o investimento por lá.
 
 function linhas(itens: ItemCarrinho[]) {
   return itens.map((it) => {
@@ -18,7 +18,7 @@ function linhas(itens: ItemCarrinho[]) {
 }
 
 export const msgSacola = (itens: ItemCarrinho[]) =>
-  `Olá! Montei a minha sacola do Plano Vacinal pelo site:\n${linhas(itens)}\nQuero receber o investimento e fechar com a Enfermagem. 💙`;
+  `Olá! Montei o meu carrinho do Plano Vacinal pelo site:\n${linhas(itens)}\nQuero receber o investimento e fechar com a Enfermagem. 💙`;
 
 export function Carrinho({ itens, setItens, onFechar, acabouDeColocar, slug }: {
   itens: ItemCarrinho[];
@@ -40,17 +40,17 @@ export function Carrinho({ itens, setItens, onFechar, acabouDeColocar, slug }: {
 
   return (
     <div className={r.carFundo} onClick={(e) => { if (e.target === e.currentTarget) onFechar(); }}>
-      <div className={r.car} role="dialog" aria-label="Sua sacola">
+      <div className={r.car} role="dialog" aria-label="Seu carrinho">
         <div className={r.carCab}>
-          <strong>Sua sacola</strong>
+          <strong>Seu carrinho</strong>
           <button className={r.carX} onClick={onFechar} aria-label="Fechar">×</button>
         </div>
 
         {itens.length === 0 ? (
-          <p className={r.carVazio}>Sua sacola está vazia. Escolha o plano do bebê e toque em Quero este plano.</p>
+          <p className={r.carVazio}>Seu carrinho está vazio. Escolha o plano do bebê e toque em Quero este plano.</p>
         ) : (
           <>
-            {acabouDeColocar && <p className={r.carAdicionado}>✓ Plano na sacola. Agora é só enviar para a Enfermagem no WhatsApp.</p>}
+            {acabouDeColocar && <p className={r.carAdicionado}>✓ Plano no carrinho. Agora é só enviar para a Enfermagem no WhatsApp.</p>}
             <ul className={r.carItens}>
               {itens.map((it, i) => {
                 const d = detalheItem(it);
@@ -73,11 +73,11 @@ export function Carrinho({ itens, setItens, onFechar, acabouDeColocar, slug }: {
             </ul>
 
             <div className={r.cpPix}>
-              <p className={r.cpCartaoTxt}>A Enfermagem recebe a sua sacola no WhatsApp e envia o investimento e as condições de dezembro: <strong>Pix à vista ou cartão em até 10x sem juros</strong>.</p>
+              <p className={r.cpCartaoTxt}>A Enfermagem recebe o seu carrinho no WhatsApp e envia o investimento e as condições de dezembro: <strong>Pix à vista ou cartão em até 10x sem juros</strong>.</p>
               <LinkWhatsOrigem mensagem={msgSacola(itens)} slug={slug} nomeCampanha="Plano Vacinal: enviou a sacola" className={r.cpWhats}>
-                Enviar minha sacola no WhatsApp
+                Enviar meu carrinho no WhatsApp
               </LinkWhatsOrigem>
-              <p className={r.notaPreco}>A sacola já vai escrita na mensagem. É só tocar em enviar.</p>
+              <p className={r.notaPreco}>O carrinho já vai escrito na mensagem. É só tocar em enviar.</p>
             </div>
 
             <p className={r.cpSeguro}>🔒 Antes de começar, a Enfermagem confere a carteira de vacinação do bebê.</p>
