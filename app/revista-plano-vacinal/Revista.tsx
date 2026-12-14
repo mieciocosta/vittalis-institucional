@@ -1182,9 +1182,9 @@ function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: 
         <p className={r.pvTitulo}>{m.id === "vsr" ? "O que inclui" : "As vacinas do mês"}</p>
         <ul style={{ listStyle: "none", margin: "0 0 6px", padding: 0, display: "grid", gap: 8, textAlign: "left" }}>
           {m.itens.map((i) => (
-            <li key={i.nome} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 14.5, color: "#0d2b3a", borderBottom: "1px dashed color-mix(in srgb, var(--mc) 35%, transparent)", paddingBottom: 7 }}>
-              <span><ListaVacinas nomes={nomesDoGuia(i.nome.replace(/\s*\(nirsevimabe\)/i, ""))} />{i.opcional && <><br /><small style={{ opacity: .75 }}>{i.opcional}</small></>}</span>
-              <span style={{ textAlign: "right", whiteSpace: "nowrap" }}><b>{reais(i.avista)}</b><br /><small style={{ opacity: .75 }}>{i.credito ? `${reais(i.credito)} crédito` : "crédito: consulte"}</small></span>
+            <li key={i.nome} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "6px 10px", fontSize: 14.5, color: "#0d2b3a", borderBottom: "1px dashed color-mix(in srgb, var(--mc) 35%, transparent)", paddingBottom: 7 }}>
+              <span style={{ flex: "1 1 150px", minWidth: 0 }}><ListaVacinas nomes={nomesDoGuia(i.nome.replace(/\s*\(nirsevimabe\)/i, ""))} />{i.opcional && <><br /><small style={{ opacity: .75 }}>{i.opcional}</small></>}</span>
+              <span style={{ textAlign: "right", whiteSpace: "nowrap", marginLeft: "auto" }}><b>{reais(i.avista)}</b><br /><small style={{ opacity: .75 }}>{i.credito ? `${reais(i.credito)} crédito` : "crédito: consulte"}</small></span>
             </li>
           ))}
         </ul>
