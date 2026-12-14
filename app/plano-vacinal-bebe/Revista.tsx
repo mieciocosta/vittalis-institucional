@@ -187,7 +187,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
             </>)}
             {/* 13/12: na página dos anúncios a capa já tem o WhatsApp (pedido do master: vários botões pro WhatsApp). */}
             <div className={r.finalBotoes} style={{ justifyContent: "flex-start", margin: "18px 0 6px" }}>
-              <BotaoWhats mensagem="Olá! Quero um Plano Vacinal para o meu bebê." nome="capa">Quero um Plano Vacinal para meu Bebê</BotaoWhats>
+              <BotaoWhats mensagem="Olá! Vi o Plano Vacinal do bebê no site e quero falar com a Enfermagem." nome="capa">Falar com a Enfermagem</BotaoWhats>
               <a href="#escolha" className={r.botaoClaro}>Ver os planos</a>
             </div>
             <ul className={r.capaSelos}>
@@ -798,9 +798,8 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
           <span><small>Seu carrinho</small><strong>{qtdCarrinho === 1 ? "1 plano" : `${qtdCarrinho} planos`}</strong></span>
           <button className={r.barraBotao} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }}>Enviar no WhatsApp</button>
         </>) : (<>
-          <LinkWhatsOrigem mensagem="Olá! Quero um Plano Vacinal para o meu bebê." slug={slug} nomeCampanha="Plano Vacinal: barra fixa" className={`${r.barraBotao} ${r.barraBotaoLargo}`}>
-            <IconeWhats /> Quero um Plano Vacinal para meu Bebê
-          </LinkWhatsOrigem>
+          <span><small>Dúvidas sobre o plano?</small><strong>Fale com a Enfermagem</strong></span>
+          <LinkWhatsOrigem mensagem="Olá! Vi o Plano Vacinal do bebê no site e quero falar com a Enfermagem." slug={slug} nomeCampanha="Plano Vacinal: barra fixa" className={r.barraBotao}>WhatsApp</LinkWhatsOrigem>
         </>)}
       </div>
 
