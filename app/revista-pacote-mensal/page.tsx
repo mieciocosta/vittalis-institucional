@@ -6,13 +6,13 @@ import { Revista } from "../revista-plano-vacinal/Revista";
 // algumas coisas, como foto principal, mas o passo a passo deixa igual"). É a mesma revista do Plano
 // Vacinal (componente compartilhado, com mensal), em página separada para o plano anual não perder venda.
 export const metadata: Metadata = {
-  title: "Revista Pacote Mensal de Vacinas | Vittalis Saúde",
+  title: "Revista Plano Mensal de Vacinas | Vittalis Saúde",
   description: "Pacote mensal de vacinas do bebê na Vittalis Saúde, em São Luís: as vacinas de cada mês, em casa ou na clínica, com duas vacinadoras.",
   // 10/12, pedido do master: "coloca para visualização pública": a revista entra no Google.
   robots: { index: true, follow: true },
   alternates: { canonical: "/revista-pacote-mensal" },
   openGraph: {
-    title: "Revista Pacote Mensal de Vacinas · Vittalis Saúde",
+    title: "Revista Plano Mensal de Vacinas · Vittalis Saúde",
     description: "As vacinas do bebê mês a mês: em casa ou na clínica, com duas vacinadoras.",
     images: [{ url: "/images/revista/capa-og-mensal.jpg", width: 1200, height: 1200 }],
     locale: "pt_BR",

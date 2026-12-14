@@ -55,25 +55,25 @@ const SB_LINHAS: { v: string; obs?: string; d: Record<number, "d" | "r"> }[] = [
   { v: "Hepatite A", d: { 9: "d", 11: "d" } },
 ];
 
-/* Os quatro capítulos da jornada da Vittalis (seção História). */
-/* 12/12, pedido do master: na revista do Pacote Mensal a história usa fotos reais das famílias
-   vacinadas mês a mês (as mães autorizaram), pra não ficar igual à do Plano Vacinal. */
-const FOTOS_JORNADA_MENSAL = [
-  "/images/revista/familias/nova-08.webp?v=2",
-  "/images/revista/familias/nova-03.webp?v=2",
-  "/images/revista/familias/nova-07.webp?v=2",
-  "/images/revista/familias/nova-06.webp?v=2",
+// 14/12, pedido do master: a revista com preço do Plano Mensal fica igual à página sem preço
+// (fotos, textos, vídeos e convites), mantendo os valores.
+const BENEFICIOS_MENSAL = BENEFICIOS.map((b) => /buzzy/i.test(b.titulo)
+  ? { ...b, texto: "A abelhinha Buzzy é um aparelho importado que ameniza a dor local da picada, com frio e vibração. Mais conforto para o bebê." }
+  : b);
+
+const PASSOS_MENSAL = [
+  { titulo: "Escolha o mês", texto: "As vacinas do mês do bebê, ou só o anticorpo contra o VSR." },
+  { titulo: "Chame a Enfermagem", texto: "No WhatsApp, a Enfermagem tira as dúvidas e confirma as vacinas do mês." },
+  { titulo: "Pague só o mês", texto: "Pix à vista ou cartão de crédito, só das vacinas daquele mês." },
+  { titulo: "Agenda do bebê", texto: "A enfermagem confere a carteira de vacinação e marca a data, em casa ou na clínica." },
 ];
 
-const MURAL: [string, string][] = [
-  ["04", "A família toda junta"],
-  ["01", "Coragem de sobra"],
-  ["02", "Os primeiros meses"],
-  ["03", "Mais uma dose, sem choro"],
-  ["05", "Vacina de Natal"],
-  ["06", "Orgulho de pai e mãe"],
-  ["07", "Em casa, no colo da mãe"],
-  ["08", "Bem-vindo ao mundo"],
+const FAQ_MENSAL = [
+  { p: "O que é o Plano Mensal?", r: "É a forma de vacinar o bebê mês a mês: você faz só as vacinas do mês, com o calendário organizado pela nossa enfermagem, lembretes, duas vacinadoras e atendimento em casa ou na clínica." },
+  { p: "Qual a diferença para o Plano Vacinal?", r: "No Plano Vacinal você garante todas as vacinas até os 18 meses de uma vez. No Plano Mensal você faz mês a mês, no seu ritmo. Nos dois a Enfermagem cuida de cada data." },
+  { p: "Posso fazer só o anticorpo contra o VSR?", r: "Pode. Ele tem o mês próprio e pode ser feito sozinho, sem as vacinas do mês, conforme a indicação para o bebê." },
+  ...FAQ.filter((f) => !/plano de 0 a 9|Proteção Máxima|O que é o Plano Vacinal|formas de pagamento/i.test(f.p)),
+  { p: "Quais são as formas de pagamento?", r: "Pix à vista ou cartão de crédito, só das vacinas daquele mês. A Enfermagem confirma as vacinas pelo WhatsApp e já marca a agenda do bebê." },
 ];
 
 const JORNADA = [
@@ -97,7 +97,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
   // 11/12, pedido do master: a Revista do Pacote Mensal é uma cópia desta, com outra capa e a escolha
   // trocada pelo pacote mensal; o resto (história, benefícios, passo a passo, calendário) fica igual.
   const slug = mensal ? "revista-pacote-mensal" : SLUG;
-  const nomeRev = mensal ? "Revista do Pacote Mensal de Vacinas" : "Revista do Plano Vacinal";
+  const nomeRev = mensal ? "Revista do Plano Mensal de vacinas" : "Revista do Plano Vacinal";
   const [planoId, setPlanoId] = useState<Plano["id"]>("ate9");
   const [opcaoId, setOpcaoId] = useState<Opcao["id"]>("essencial");
   const plano = PLANOS.find((p) => p.id === planoId)!;
@@ -201,7 +201,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
         <div className={r.capaImpactoDentro}>
           <div className={r.capaImpactoTexto}>
             {mensal ? (<>
-              <p className={r.capaImpactoSelo}>Pacote Mensal de Vacinas · Vittalis Saúde</p>
+              <p className={r.capaImpactoSelo}>Plano Mensal de vacinas · Vittalis Saúde</p>
               <h1 className={r.lxCapaTitulo}>As vacinas do bebê, <em>mês a mês</em></h1>
               <p className={r.capaImpactoSub}>As vacinas de cada mês com menos dor, duas vacinadoras e o conforto da sua casa. Você paga só o mês da vacina, e a nossa enfermagem cuida de cada data.</p>
             </>) : (<>
@@ -209,7 +209,12 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
               <h1 className={r.lxCapaTitulo}>O primeiro cuidado da vida dele merece ser <em>inesquecível</em></h1>
               <p className={r.capaImpactoSub}>Todas as vacinas do bebê, com menos dor, duas vacinadoras e o conforto da sua casa. Um calendário pensado em cada detalhe pela nossa enfermagem.</p>
             </>)}
-            {/* 10/12, pedido do master: sem os botões Conhecer os planos e Falar com a Enfermagem na capa: a revista apresenta o plano primeiro. */}
+            {/* 10/12, pedido do master: sem os botões Conhecer os planos e Falar com a Enfermagem na capa: a revista apresenta o plano primeiro.
+                14/12: no Plano Mensal a capa tem os botões, igual à página sem preço. */}
+            {mensal && <div className={r.finalBotoes} style={{ justifyContent: "flex-start", margin: "18px 0 6px" }}>
+              <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero falar com a Enfermagem.`} slug={slug} nomeCampanha="Revista mensal: capa" className={r.capaBotaoPrincipal}><IconeWhats /> Falar com a Enfermagem</LinkWhatsOrigem>
+              <a href="#escolha" className={r.botaoClaro} style={{ color: "#fff", borderColor: "rgba(255,255,255,.75)" }}>Ver as vacinas de cada mês</a>
+            </div>}
             <ul className={r.capaSelos}>
               <li><IconeCheck /> 2 vacinadoras, menos dor</li>
               <li><IconeCheck /> Em casa ou na clínica</li>
@@ -227,7 +232,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
 
       {/* ── 01 · NOSSA HISTÓRIA, com as famílias que cuidamos ── */}
       <Abertura
-        num="01" capitulo="Nossa história" foto={mensal ? "/images/revista/mensal/historia-abertura.webp" : "/images/revista/hero.webp"}
+        num="01" capitulo="Nossa história" foto="/images/revista/hero.webp"
         titulo={mensal ? <>A cada mês, uma vacina com <em>carinho</em></> : <>Quem cuida do seu bebê também cuida de <em>você</em></>}
         frase={mensal
           ? "Desde 2019 cuidamos das vacinas de cada mês dos bebês de São Luís, com duas vacinadoras, em casa ou na clínica."
@@ -240,8 +245,8 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
         <div className={r.container}>
           <div className={r.hsTopo}>
             <div className={r.hsColagem}>
-              <img className={r.hsFotoGrande} src={mensal ? "/images/revista/mensal/historia-recepcao.webp" : "/images/revista/historia.webp"} alt={mensal ? "Família sendo recebida pela enfermeira na recepção da clínica" : "Família sendo recebida na recepção da Vittalis Saúde"} loading="lazy" width={800} height={1000} />
-              <img className={r.hsFotoPequena} src={mensal ? "/images/revista/mensal/historia-sala.webp" : "/images/revista/beneficio-clinica.webp"} alt={mensal ? "Mãe com o bebê conversando com a enfermeira" : "Mãe e bebê na sala de vacinação da Vittalis"} loading="lazy" width={1200} height={800} />
+              <img className={r.hsFotoGrande} src="/images/revista/historia.webp" alt="Família sendo recebida na recepção da Vittalis Saúde" loading="lazy" width={800} height={1000} />
+              <img className={r.hsFotoPequena} src={mensal ? "/images/revista/beneficio-massagem.webp" : "/images/revista/beneficio-clinica.webp"} alt={mensal ? "Pai, mãe e bebê com as duas vacinadoras da Vittalis" : "Mãe e bebê na sala de vacinação da Vittalis"} loading="lazy" width={1200} height={800} />
               <span className={r.hsSelo}><small>desde</small><b>2019</b><small>São Luís</small></span>
             </div>
             <div>
@@ -256,17 +261,25 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
         <div className={r.hsNumeros}>
           <div className={r.container}>
             <ul>
-              <li><b>2019</b><span>o começo de tudo, em São Luís</span></li>
-              <li><b>4,9<i>★</i></b><span>nota das famílias no Google</span></li>
-              <li><b>2</b><span>vacinadoras em cada aplicação</span></li>
-              <li><b>Casa</b><span>ou clínica, você escolhe onde</span></li>
+              {mensal ? (<>
+                <li><b>2019</b><span>desde então, cuidando dos bebês de São Luís</span></li>
+                <li><b>4,9<i>★</i></b><span>a nota que as famílias nos dão no Google</span></li>
+                <li><b>2</b><span>vacinadoras juntas: mais rápido e com menos dor</span></li>
+                <li><b>Em casa</b><span>ou na clínica, no horário da sua família</span></li>
+              </>) : (<>
+                <li><b>2019</b><span>o começo de tudo, em São Luís</span></li>
+                <li><b>4,9<i>★</i></b><span>nota das famílias no Google</span></li>
+                <li><b>2</b><span>vacinadoras em cada aplicação</span></li>
+                <li><b>Casa</b><span>ou clínica, você escolhe onde</span></li>
+              </>)}
             </ul>
           </div>
         </div>
 
         {/* A nossa jornada (08/12, "não gostei, ou um ou outro, mais estilo e premium"): ficou só a
             jornada, em quatro capítulos com foto; os princípios saíram. */}
-        <div className={r.jrFaixa}>
+        {/* 14/12: no Plano Mensal sem a faixa A nossa jornada ("ficou muito repetido"), igual à página sem preço. */}
+        {!mensal && <div className={r.jrFaixa}>
           <div className={r.container}>
             <div className={r.jrCabeca}>
               <p className={r.sbEtiqueta}><span>✦</span> A nossa jornada</p>
@@ -276,7 +289,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
               {JORNADA.map((j, i) => (
                 <li key={j.marco} className={r.jrItem}>
                   <div className={r.jrFoto}>
-                    <img src={mensal ? FOTOS_JORNADA_MENSAL[i] : j.foto} alt={j.alt} loading="lazy" />
+                    <img src={j.foto} alt={j.alt} loading="lazy" />
                     <span className={r.jrNum}>{String(i + 1).padStart(2, "0")}</span>
                   </div>
                   <div className={r.jrTexto}>
@@ -288,7 +301,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
               ))}
             </ol>
           </div>
-        </div>
+        </div>}
 
         <figure className={r.hsCitacao}>
           <div className={r.container}>
@@ -299,6 +312,8 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
         </figure>
 
       </section>
+
+      {mensal && <Desejo foto="/images/revista/historia.webp" frase="Desde 2019 cuidando dos bebês de São Luís. Agora é a vez do seu." chamada="Quero conhecer o Plano Mensal" />}
 
       {/* 10/12, pedido do master: "esse vídeo explica muita coisa sobre os benefícios; coloca em destaque logo no início"; 2ª ordem: "quero esse vídeo depois da história da clínica". */}
       <section className={r.bnDestaque} aria-labelledby="bn-titulo">
@@ -316,7 +331,11 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
       </section>
 
       <VideosFamilias
-        videos={[VIDEOS.familia, VIDEOS.plano, VIDEOS.casa, VIDEOS.rotavirus]}
+        videos={mensal
+          ? [VIDEOS.familia, VIDEOS.plano, VIDEOS.casa, VIDEOS.rotavirus,
+            { src: "/videos/vacinacao-clinica.mp4", poster: "/videos/vacinacao-clinica.jpg", titulo: "Vacina na clínica", legenda: "Duas vacinadoras e o bebê sorrindo no colo da mãe" },
+            { src: "/videos/vacinacao-planejamento.mp4", poster: "/videos/vacinacao-planejamento.jpg", titulo: "O planejamento vacinal", legenda: "A enfermagem mostra como organiza cada vacina do bebê" }]
+          : [VIDEOS.familia, VIDEOS.plano, VIDEOS.casa, VIDEOS.rotavirus]}
         auto
         titulo="As famílias que cuidamos"
         intro="Clientes de verdade contando como foi, na clínica e em casa. Toque no vídeo pra ouvir com som."
@@ -325,10 +344,10 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
 
 
       {/* ── 02 · BENEFÍCIOS, cada um com a sua foto (08/12, "imagens reais dos benefícios") ── */}
-      <Desejo foto={mensal ? "/images/revista/familias/nova-04.webp?v=2" : "/images/revista/beneficio-simultanea.webp"} frase="Agora imagine tudo isso, do primeiro dia aos 18 meses, sem a sua família se preocupar com nada." chamada="Quero esse cuidado para o meu bebê" />
+      <Desejo foto={mensal ? "/images/revista/familias/nova-04.webp?v=2" : "/images/revista/beneficio-simultanea.webp"} frase={mensal ? "Agora imagine tudo isso em cada mês, sem a sua família se preocupar com nada." : "Agora imagine tudo isso, do primeiro dia aos 18 meses, sem a sua família se preocupar com nada."} chamada="Quero esse cuidado para o meu bebê" />
 
       <Abertura
-        num="02" capitulo="Benefícios exclusivos" foto={mensal ? "/images/revista/mensal/capitulo-4.webp?v=1" : "/images/revista/beneficio-calmo.webp"}
+        num="02" capitulo="Benefícios exclusivos" foto="/images/revista/beneficio-calmo.webp"
         titulo={<>Treze cuidados que transformam a vacina em <em>carinho</em></>}
         frase="Menos dor, mais calma e um ambiente pensado para a mãe e para o bebê, do começo ao fim."
       />
@@ -339,7 +358,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
             <h2 className={r.lxTitulo}>Tudo pensado para o <em>conforto</em> do seu bebê</h2>
           </div>
           <ul className={r.lxBeneficios}>
-            {BENEFICIOS.map((b, i) => (
+            {(mensal ? BENEFICIOS_MENSAL : BENEFICIOS).map((b, i) => (
               <li key={b.titulo}>
                 {b.foto && <img src={b.foto} alt="" loading="lazy" width={1200} height={800} />}
                 <div>
@@ -362,7 +381,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
       </section>
 
       {/* ── 03 · APLICAÇÃO DE BRINCO ── */}
-      <Desejo foto="/images/revista/beneficio-formatura.webp" frase="Treze cuidados em cada vacina, e no final a formatura com beca, fotos e certificado." chamada="Quero o plano com tudo isso" />
+      <Desejo foto="/images/revista/beneficio-formatura.webp" frase="Treze cuidados em cada vacina, e no final a formatura com beca, fotos e certificado." chamada={mensal ? "Quero tudo isso para o meu bebê" : "Quero o plano com tudo isso"} />
 
       <Abertura
         num="03" capitulo="Aplicação de brinco" foto="/images/revista/brinco.webp" ladoEsquerdo
@@ -397,20 +416,20 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
         </div>
       </section>
 
-      <Desejo foto="/images/revista/brinco-zoom.webp" frase="O brinco é a lembrança. A proteção do Plano Vacinal é o presente que fica para a vida toda." chamada="Ver a coleção Plano Vacinal" />
+      <Desejo foto="/images/revista/brinco-zoom.webp" frase={mensal ? "O brinco é a lembrança. A proteção de cada vacina é o presente que fica para a vida toda." : "O brinco é a lembrança. A proteção do Plano Vacinal é o presente que fica para a vida toda."} chamada={mensal ? "Quero o Plano Mensal" : "Ver a coleção Plano Vacinal"} />
 
       {/* ── 04 · PLANOS VACINAIS: a loja (08/12, "uma verdadeira loja, que gere desejo") ── */}
       <Abertura
-        num="04" capitulo={mensal ? "O Pacote Mensal" : "A coleção Plano Vacinal"} foto={mensal ? "/images/revista/mensal/capitulo-3.webp?v=1" : "/images/revista/beneficio-formatura.webp"}
+        num="04" capitulo={mensal ? "O Plano Mensal" : "A coleção Plano Vacinal"} foto="/images/revista/beneficio-formatura.webp"
         titulo={<>Do primeiro dia à <em>formatura</em></>}
         frase="Cada vacina no mês certo, em casa, com a mesma equipe, até o dia de celebrar com beca e certificado."
       />
       <section id="escolha" className={r.lxLoja}>
         <div className={r.container}>
           <div className={r.lxCabeca}>
-            <p className={r.lxEtiquetaClara}><span>04</span> {mensal ? "O Pacote Mensal" : "A coleção Plano Vacinal"}</p>
+            <p className={r.lxEtiquetaClara}><span>04</span> {mensal ? "O Plano Mensal" : "A coleção Plano Vacinal"}</p>
             {mensal ? (<>
-              <h2 className={r.lxTituloClaro}>O pacote de cada <em>mês</em></h2>
+              <h2 className={r.lxTituloClaro}>As vacinas de cada <em>mês</em></h2>
               <p className={r.lxSubClaro}>Você paga só as vacinas do mês do bebê, à vista ou no crédito.</p>
             </>) : (<>
               <h2 className={r.lxTituloClaro}>Escolha o plano do <em>seu bebê</em></h2>
@@ -435,7 +454,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
           <p className={r.lxAjudaClara}>
             {mensal
               ? <>Quer economizar mais? O plano anual sai mais barato no total. <a className={r.lxLinkOuro} href="/revista-plano-vacinal#escolha">Conheça os Planos Vacinais →</a></>
-              : <>Prefere pagar mês a mês? <a className={r.lxLinkOuro} href="/revista-pacote-mensal">Conheça o Pacote Mensal →</a></>}
+              : <>Prefere pagar mês a mês? <a className={r.lxLinkOuro} href="/revista-pacote-mensal">Conheça o Plano Mensal →</a></>}
           </p>
         </div>
       </section>
@@ -443,32 +462,15 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
       {/* 10/12, pedido do master: fotos das formaturas do Plano Vacinal dos nossos clientes, em quadros flutuantes; 2ª ordem: "logo abaixo dos planos com orçamento, para gerar desejo", com bordas douradas. */}
       <section className={r.fmSecao} aria-labelledby="fm-titulo">
         <div className={r.container}>
-          {mensal ? (<>
-            {/* 12/12, pedido do master: "melhore, cria um layout, um título". Mural editorial das famílias
-                (fotos reais do grupo Fotos Ativos, com autorização das mães; nomes nos certificados desfocados). */}
-            <div className={r.mrCabeca}>
-              <p className={r.fmEtiqueta}>💙 Mural das famílias Vittalis</p>
-              <h2 id="fm-titulo" className={r.mrTitulo}>Mês a mês, pequenos <em>heróis</em></h2>
-              <p className={r.mrSub}>A cada vacina, um certificado de coragem. Estes são alguns dos pequenos que a nossa enfermagem acompanha todo mês, em casa ou na clínica.</p>
-            </div>
-            <div className={r.mrMural}>
-              {MURAL.map(([n, legenda], k) => (
-                <figure key={n} className={`${r.mrFoto} ${k === 0 ? r.mrDestaque : ""}`}>
-                  <img src={`/images/revista/familias/nova-${n}.webp?v=2`} alt={`Família vacinada na Vittalis Saúde: ${legenda}`} loading="lazy" width={600} height={800} />
-                  <figcaption>{legenda}</figcaption>
-                </figure>
-              ))}
-              <div className={r.mrCartao}>
-                <span className={r.mrEstrelas}>★★★★★</span>
-                <b>4,9</b>
-                <p>nota das famílias no Google</p>
-                <i>Desde 2019 cuidando dos bebês de São Luís, uma vacina de cada vez.</i>
-              </div>
-            </div>
-          </>) : (<>
           <p className={r.fmEtiqueta}>🎓 Nossos formandos</p>
-          <h2 id="fm-titulo" className={r.fmTitulo}>Formatura do <em>Plano Vacinal</em></h2>
-          <p className={r.fmSub}>Cada bebê que completa o plano ganha a sua formatura, com beca, canudo e muita festa. Olha só alguns dos nossos pequenos formandos:</p>
+          {mensal ? (<>
+            {/* 14/12, pedido do master: no lugar do mural (tinha bebê chorando), as fotos dos formandos */}
+            <h2 id="fm-titulo" className={r.fmTitulo}>Formatura do <em>esquema vacinal</em></h2>
+            <p className={r.fmSub}>Após concluir todo o esquema vacinal até os 18 meses, o bebê ganha a sua formatura, com beca, canudo, certificado e muita festa. Olha só alguns dos nossos pequenos formandos:</p>
+          </>) : (<>
+            <h2 id="fm-titulo" className={r.fmTitulo}>Formatura do <em>Plano Vacinal</em></h2>
+            <p className={r.fmSub}>Cada bebê que completa o plano ganha a sua formatura, com beca, canudo e muita festa. Olha só alguns dos nossos pequenos formandos:</p>
+          </>)}
           <div className={r.fmGrade}>
             {[["ana-liz", "Ana Liz"], ["madalena", "Madalena"], ["aurora", "Aurora"], ["murilo", "Murilo"], ["rebeca", "Rebeca"], ["cecilia", "Cecília"], ["matteo", "Matteo"], ["enrico", "Noah Enrico"], ["heloisa", "Heloísa"], ["lara", "Lara"], ["arthur", "Arthur"], ["catarina", "Catarina"]].map(([f, n], k) => (
               <figure key={f} className={r.fmQuadro} style={{ animationDelay: `${k * 0.6}s` }}>
@@ -477,9 +479,10 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
               </figure>
             ))}
           </div>
-          </>)}
         </div>
       </section>
+
+      {mensal && <Desejo foto="/images/revista/formatura.webp" frase="O seu bebê também pode ter a formatura dele, com beca, canudo e muita festa." chamada="Quero a formatura do meu bebê" />}
 
       <section className={r.lxLoja}>
         <div className={r.container}>
@@ -507,19 +510,22 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
               <h2 className={r.lxTituloClaro}>Como <em>contratar</em></h2>
             </div>
             <ol className={r.dtPassos}>
-              {PASSOS.map((p, i) => (
+              {(mensal ? PASSOS_MENSAL : PASSOS).map((p, i) => (
                 <li key={p.titulo}><span>{i + 1}</span><strong>{p.titulo}</strong><small>{p.texto}</small></li>
               ))}
             </ol>
+            {mensal && <div style={{ textAlign: "center", marginTop: 26 }}>
+              <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero começar agora.`} slug={slug} nomeCampanha="Revista mensal: como contratar" className={r.capaBotaoPrincipal}><IconeWhats /> Quero começar agora</LinkWhatsOrigem>
+            </div>}
           </div>
         </div>
       </section>
 
       {/* ── 05 · TODOS OS NOSSOS SERVIÇOS ── */}
-      <Desejo foto="/images/revista/beneficio-carteira.webp" frase="A família escolhe o plano, a Enfermagem cuida de cada data. Vocês só aproveitam." chamada="Escolher o plano do meu bebê" />
+      <Desejo foto="/images/revista/beneficio-carteira.webp" frase={mensal ? "A família escolhe o mês, a Enfermagem cuida de cada data. Vocês só aproveitam." : "A família escolhe o plano, a Enfermagem cuida de cada data. Vocês só aproveitam."} chamada={mensal ? "Quero as vacinas do mês" : "Escolher o plano do meu bebê"} />
 
       <Abertura
-        num="05" capitulo="Tudo num lugar só" foto={mensal ? "/images/revista/mensal/capitulo-5.webp?v=1" : "/images/revista/beneficio-clinica.webp"}
+        num="05" capitulo="Tudo num lugar só" foto="/images/revista/beneficio-clinica.webp"
         titulo={<>Da primeira vacina a cada fase do <em>crescimento</em></>}
         frase="Consultas, terapias e vacinas para toda a família, na clínica ou na sua casa."
       />
@@ -601,7 +607,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
       </section>
 
       {/* ── 06 · SBIm ── */}
-      <Desejo foto="/images/revista/beneficio-calmo.webp" frase="Uma clínica completa ao lado da sua família, e o primeiro passo começa pelo Plano Vacinal." chamada="Começar pelo Plano Vacinal" />
+      <Desejo foto="/images/revista/beneficio-calmo.webp" frase={mensal ? "Uma clínica completa ao lado da sua família, e o primeiro passo começa pelas vacinas do mês." : "Uma clínica completa ao lado da sua família, e o primeiro passo começa pelo Plano Vacinal."} chamada={mensal ? "Começar pelo Plano Mensal" : "Começar pelo Plano Vacinal"} />
 
       {/* 06 · SBIm (08/12, "seguimos as diretrizes da SBIm; melhore, deixe premium; coloca a tabela
           mais atualizada de imunização infantil"). Tabela própria montada do calendário SBIm Criança
@@ -708,14 +714,14 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
       </section>
 
       {/* ── DÚVIDAS FREQUENTES ──────────────────────── */}
-      <Desejo foto="/images/revista/beneficio-certificado.webp" frase="Seguir a SBIm com duas vacinadoras, em casa e com menos dor. É assim que a Vittalis cuida." chamada="Garantir o plano do meu bebê" />
+      <Desejo foto="/images/revista/beneficio-certificado.webp" frase="Seguir a SBIm com duas vacinadoras, em casa e com menos dor. É assim que a Vittalis cuida." chamada={mensal ? "Garantir as vacinas do meu bebê" : "Garantir o plano do meu bebê"} />
 
       <section id="duvidas" className={r.lxSecaoCreme}>
         <div className={r.container}>
           <p className={r.lxEtiqueta}>Dúvidas frequentes</p>
           <h2 className={r.lxTitulo}>Perguntas que as famílias fazem</h2>
           <div className={r.faq}>
-            {FAQ.map((f, i) => (
+            {(mensal ? FAQ_MENSAL : FAQ).map((f, i) => (
               <details key={f.p} open={i === 0}>
                 <summary>{f.p}</summary>
                 <p>{f.r}</p>
@@ -730,6 +736,8 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
           </p>
         </div>
       </section>
+
+      {mensal && <Desejo foto="/images/revista/acompanhamento.webp" frase="Ainda com dúvida? A nossa Enfermagem responde rapidinho no WhatsApp." chamada="Ver as vacinas de cada mês" />}
 
       {/* AVALIAÇÕES no fim, em palco (08/12, "essas avaliações podem ser no final e de forma mais
           espetacular"): a nota 4,9 grande e as avaliações correndo em duas faixas. */}
@@ -780,9 +788,9 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
       <section className={r.final}>
         <div className={r.container}>
           <h2 className={r.lxTituloClaro}>{CHAMADA_FINAL.titulo}</h2>
-          <p>{CHAMADA_FINAL.texto}</p>
+          <p>{mensal ? "Escolha as vacinas do mês, fale com a nossa enfermagem no WhatsApp e conte com a gente em cada fase do crescimento do seu pequeno, com carinho, segurança e tranquilidade." : CHAMADA_FINAL.texto}</p>
           <div className={r.finalBotoes}>
-            <a href="#escolha" className={r.capaBotaoPrincipal}>Escolher o plano</a>
+            <a href="#escolha" className={r.capaBotaoPrincipal}>{mensal ? "Ver as vacinas do mês" : "Escolher o plano"}</a>
             <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero ajuda da Enfermagem pra escolher o plano.`} slug={slug} nomeCampanha="Revista: chamada final" className={r.botaoClaro}>
               <IconeWhats /> Pedir ajuda à Enfermagem
             </LinkWhatsOrigem>
@@ -1135,7 +1143,16 @@ function TrilhoMeses({ slug, nomeRev }: { slug: string; nomeRev: string }) {
   );
 }
 
-/** Cartão de um mês do Pacote Mensal, no mesmo desenho do cartão do Plano Vacinal (pv). */
+/** Nome do item do mês → nome(s) do guia de vacinas (botões que abrem tudo sobre a vacina). */
+function nomesDoGuia(nome: string): string[] {
+  if (/^bcg\s*\+\s*hepatite b/i.test(nome)) return ["BCG", "Hepatite B"];
+  if (/penta ou hexa/i.test(nome)) return ["Pentacelular", "Hexavalente"];
+  if (/^hexa/i.test(nome)) return ["Hexavalente"];
+  if (/^penta/i.test(nome)) return ["Pentacelular"];
+  return [nome];
+}
+
+/** Cartão de um mês do Plano Mensal, no mesmo desenho do cartão do Plano Vacinal (pv). */
 function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: { foto: string; cor: string; claro: string }; slug: string; nomeRev: string }) {
   const foto = `/images/revista/mensal/${estilo.foto}.webp?v=6`; // ?v muda a cada troca de foto (o cache do celular guardava a antiga)
   const num = m.mes.match(/\d+/)?.[0];
@@ -1148,10 +1165,10 @@ function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: 
       {m.combo && <span className={r.mesFita}>★ Combo do mês</span>}
       <div className={`${r.pvFoto} ${r.mesFoto}`}>
         <span className={r.mesNum} aria-hidden>{m.id === "vsr" ? <><b style={{ fontSize: 20 }}>VSR</b><small>sozinho</small></> : num ? <><b>{num}</b><small>{num === "1" ? "mês" : "meses"}</small></> : <><small>Ao</small><b style={{ fontSize: 17 }}>nascer</b></>}</span>
-        <img src={foto} alt={`Bebê · Pacote Mensal ${m.mes}`} loading="lazy" width={640} height={640} />
+        <img src={foto} alt={`Bebê · Plano Mensal ${m.mes}`} loading="lazy" width={640} height={640} />
       </div>
       <div className={r.pvCorpo}>
-        <p className={r.pvMarca}>Pacote Mensal · {m.mes}</p>
+        <p className={r.pvMarca}>Plano Mensal · {m.mes}</p>
         <h3 className={r.pvNome}>{m.titulo}</h3>
         <p className={r.mlNota}><span aria-hidden>★★★★★</span> 4,9 · famílias no Google</p>
 
@@ -1166,7 +1183,7 @@ function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: 
         <ul style={{ listStyle: "none", margin: "0 0 6px", padding: 0, display: "grid", gap: 8, textAlign: "left" }}>
           {m.itens.map((i) => (
             <li key={i.nome} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 14.5, color: "#0d2b3a", borderBottom: "1px dashed color-mix(in srgb, var(--mc) 35%, transparent)", paddingBottom: 7 }}>
-              <span><b>{i.nome}</b>{i.opcional && <><br /><small style={{ opacity: .75 }}>{i.opcional}</small></>}</span>
+              <span><ListaVacinas nomes={nomesDoGuia(i.nome.replace(/\s*\(nirsevimabe\)/i, ""))} />{i.opcional && <><br /><small style={{ opacity: .75 }}>{i.opcional}</small></>}</span>
               <span style={{ textAlign: "right", whiteSpace: "nowrap" }}><b>{reais(i.avista)}</b><br /><small style={{ opacity: .75 }}>{i.credito ? `${reais(i.credito)} crédito` : "crédito: consulte"}</small></span>
             </li>
           ))}
@@ -1187,8 +1204,8 @@ function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: 
           {extra.length > 0 && <div className={r.pvEcoSimples}><p className={r.pvEcoPct}>Opcional: {extra.map((i) => `${i.nome}, ${reais(i.avista)} à vista`).join(" · ")}</p></div>}
         </div>
 
-        <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero o pacote de ${m.mes.toLowerCase()} do meu bebê.`} slug={slug} nomeCampanha={`Revista mensal: ${m.mes}`} className={r.pvComprar}>
-          Quero este pacote
+        <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero as vacinas de ${m.mes.toLowerCase()} do meu bebê.`} slug={slug} nomeCampanha={`Revista mensal: ${m.mes}`} className={r.pvComprar}>
+          Quero as vacinas deste mês
         </LinkWhatsOrigem>
         <p className={r.pvPagamentos}>💠 Pix à vista · 💳 cartão de crédito</p>
         <p className={r.mlSeguro}><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="currentColor" /></svg> Duas vacinadoras · Em casa ou na clínica</p>
