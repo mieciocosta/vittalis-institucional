@@ -2243,3 +2243,6 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
   .mrCartao i { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .mrFoto img { transition: none; } }
+
+/* 13/12: botão da barra fixa da página dos anúncios ("Quero um Plano Vacinal para meu Bebê"): ocupa a barra e quebra a linha */
+.barraBotaoLargo { flex: 1; min-width: 0; white-space: normal; line-height: 1.2; gap: 8px; padding: 12px 18px; font-size: 15px; }
