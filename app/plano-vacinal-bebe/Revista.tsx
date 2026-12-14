@@ -78,34 +78,6 @@ const SB_LINHAS: { v: string; obs?: string; d: Record<number, "d" | "r"> }[] = [
   { v: "Hepatite A", d: { 9: "d", 11: "d" } },
 ];
 
-/* Os quatro capítulos da jornada da Vittalis (seção História). */
-/* 12/12, pedido do master: na revista do Pacote Mensal a história usa fotos reais das famílias
-   vacinadas mês a mês (as mães autorizaram), pra não ficar igual à do Plano Vacinal. */
-const FOTOS_JORNADA_MENSAL = [
-  "/images/revista/familias/nova-08.webp?v=2",
-  "/images/revista/familias/nova-03.webp?v=2",
-  "/images/revista/familias/nova-07.webp?v=2",
-  "/images/revista/familias/nova-06.webp?v=2",
-];
-
-const MURAL: [string, string][] = [
-  ["04", "A família toda junta"],
-  ["01", "Coragem de sobra"],
-  ["02", "Os primeiros meses"],
-  ["03", "Mais uma dose, sem choro"],
-  ["05", "Vacina de Natal"],
-  ["06", "Orgulho de pai e mãe"],
-  ["07", "Em casa, no colo da mãe"],
-  ["08", "Bem-vindo ao mundo"],
-];
-
-const JORNADA = [
-  { marco: "2019", titulo: "O começo", texto: "Nasce a Vittalis, com a vacinação humanizada, segura e acolhedora como propósito.", foto: "/images/revista/historia.webp", alt: "A história da Vittalis" },
-  { marco: "Conforto", titulo: "Menos dor", texto: "Buzzy, ambientes lúdicos e duas vacinadoras para a criança sofrer menos.", foto: "/images/revista/beneficio-buzzy.webp", alt: "Vacinação com menos dor na Vittalis" },
-  { marco: "Em casa", titulo: "A equipe vai até você", texto: "As vacinas chegam na sua casa, na caixa térmica, com o mesmo cuidado da clínica.", foto: "/images/revista/beneficio-domiciliar.webp", alt: "Vacinação em casa com a Vittalis" },
-  { marco: "Hoje", titulo: "Toda a família", texto: "Consultas médicas, atendimento multidisciplinar e terapias, além das vacinas.", foto: "/images/revista/beneficio-clinica.webp", alt: "A clínica Vittalis" },
-];
-
 /* Pediatria e Neuropediatria em destaque na seção de serviços (08/12). Fotos das landing pages. */
 const SV_MEDICOS = [
   { slug: "pediatria", area: "👶 Pediatria", selo: "Acompanha o plano", titulo: "Cada fase do crescimento, com quem conhece o seu bebê", foto: "/images/otim/inicio_hero.webp", alt: "Pediatra da Vittalis com um bebê",
@@ -247,31 +219,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
           </div>
         </div>
 
-        {/* A nossa jornada (08/12, "não gostei, ou um ou outro, mais estilo e premium"): ficou só a
-            jornada, em quatro capítulos com foto; os princípios saíram. */}
-        <div className={r.jrFaixa}>
-          <div className={r.container}>
-            <div className={r.jrCabeca}>
-              <p className={r.sbEtiqueta}><span>✦</span> A nossa jornada</p>
-              <h3 className={r.jrTitulo}>Cada passo pensado para <em>a sua família</em></h3>
-            </div>
-            <ol className={r.jrLista}>
-              {JORNADA.map((j, i) => (
-                <li key={j.marco} className={r.jrItem}>
-                  <div className={r.jrFoto}>
-                    <img src={mensal ? FOTOS_JORNADA_MENSAL[i] : j.foto} alt={j.alt} loading="lazy" />
-                    <span className={r.jrNum}>{String(i + 1).padStart(2, "0")}</span>
-                  </div>
-                  <div className={r.jrTexto}>
-                    <span className={r.jrMarco}>{j.marco}</span>
-                    <strong>{j.titulo}</strong>
-                    <p>{j.texto}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
+        {/* 13/12, pedido do master ("ficou muito repetido"): sem a faixa A nossa jornada nas páginas sem valores. */}
 
         <figure className={r.hsCitacao}>
           <div className={r.container}>
