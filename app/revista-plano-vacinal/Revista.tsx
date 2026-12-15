@@ -5,7 +5,7 @@ import Link from "next/link";
 import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { MESES_MENSAL, valoresDoMes, type MesMensal } from "@/lib/content/revistaMensal";
 import { BRAND } from "@/lib/brand";
-import { ENDERECO, WHATSAPP_EXIBICAO } from "@/lib/config/contato";
+import { ENDERECO, WHATSAPP_EXIBICAO, SITE_URL } from "@/lib/config/contato";
 import {
   AMPLIACAO, API_LOJA, VSR_CREDITO, BENEFICIOS, BRINCO, CHAMADA_FINAL, FAQ, GEL, HISTORIA, PASSOS, PLANOS, reais,
   type ItemCarrinho, type Opcao, type Plano,
@@ -1214,7 +1214,8 @@ function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: 
           {extra.length > 0 && <div className={r.pvEcoSimples}><p className={r.pvEcoPct}>Opcional: {extra.map((i) => `${i.nome}, ${reais(i.avista)} à vista`).join(" · ")}</p></div>}
         </div>
 
-        <LinkWhatsOrigem mensagem={`Olá! Vi a ${nomeRev} no site e quero as vacinas de ${m.mes.toLowerCase()} do meu bebê.`} slug={slug} nomeCampanha={`Revista mensal: ${m.mes}`} className={r.pvComprar}>
+        {/* 15/12, pedido do master: a mensagem leva o link do mês escolhido, e o WhatsApp mostra a imagem dele (/escolhi/<mês>) */}
+        <LinkWhatsOrigem mensagem={`Olá! Escolhi no site as vacinas de ${m.mes.toLowerCase()} do Plano Mensal do meu bebê:\n${SITE_URL}/escolhi/${m.id}`} slug={slug} nomeCampanha={`Revista mensal: ${m.mes}`} className={r.pvComprar}>
           Quero as vacinas deste mês
         </LinkWhatsOrigem>
         <p className={r.pvPagamentos}>💠 Pix à vista · 💳 cartão de crédito</p>
