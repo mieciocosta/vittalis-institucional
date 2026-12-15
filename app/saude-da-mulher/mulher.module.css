@@ -130,3 +130,32 @@
   .premium :global(:is([class$="__faseMidia"], [class*="__faseMidia "])) { max-width: 1000px; margin: 0 auto; }
   .premium :global(:is([class$="__vacinas"], [class*="__vacinas "])) { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)) !important; }
 }
+
+/* Matéria do HPV (15/12, ilustração enviada pelo master "para falar sobre HPV"). A ilustração fica
+   INTEIRA (proporção dela, 3:2) no meio da página, nunca no topo nem em anúncio (a Meta reprova
+   imagem de órgão com lesão em criativo). */
+.hpv { background: linear-gradient(180deg, #fff 0%, #fbf6ef 100%); padding: 72px 16px; color: #0d4b58; scroll-margin-top: 70px; }
+.hpvInterno { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 52px; align-items: start; }
+.hpvFig { margin: 0; position: sticky; top: 130px; }
+.hpvImg { display: block; width: 100%; height: auto; aspect-ratio: 1536 / 1024; object-fit: contain; background: #fff; border-radius: 26px; border: 4px solid #fff; box-shadow: 0 0 0 1.5px rgba(184, 149, 90, .6), 0 30px 60px -24px rgba(13, 75, 88, .45); }
+.hpvFig figcaption { margin: 14px 6px 0; font-family: var(--font-display), Georgia, serif; font-style: italic; font-size: 17px; color: #4b5b64; }
+.hpvKicker { margin: 0 0 10px; font-size: 12.5px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: #b8955a; }
+.hpvTitulo.hpvTitulo { font-family: var(--font-display), Georgia, serif; font-weight: 600; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; margin: 0 0 16px; color: #0d4b58; }
+.hpvTexto > p { font-size: 17px; line-height: 1.6; color: #3d4a50; margin: 0 0 18px; }
+.hpvNumeros { list-style: none; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hpvNumeros li { background: #0d4b58; color: #fff; border-radius: 18px; padding: 16px 18px; }
+.hpvNumeros strong { display: block; font-family: var(--font-display), Georgia, serif; font-size: 30px; font-weight: 600; color: #e2c79a; line-height: 1.1; }
+.hpvNumeros span { font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, .88); }
+.hpvSub.hpvSub { font-size: 18px; margin: 0 0 10px; color: #0d4b58; }
+.hpvLista { margin: 0 0 18px; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.5; color: #3d4a50; }
+.hpvLista strong { color: #0d4b58; }
+.hpvTexto > p.hpvQuem { background: #f6e7e6; border-radius: 16px; padding: 14px 16px; font-size: 15.5px; }
+.hpvPreco { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid #eee2cf; border-top: 3px solid #e2c79a; border-radius: 18px; padding: 14px 16px; margin: 0 0 18px; }
+.hpvPreco > span { font-weight: 800; color: #0d4b58; }
+.hpvTexto > p.hpvFonte { font-size: 13px; color: #7b8388; margin: 16px 0 0; }
+@media (max-width: 900px) {
+  .hpvInterno { grid-template-columns: 1fr; gap: 26px; }
+  .hpvFig { position: static; }
+  .hpv { padding: 52px 16px; }
+}
+@media (max-width: 480px) { .hpvNumeros { grid-template-columns: 1fr; } }

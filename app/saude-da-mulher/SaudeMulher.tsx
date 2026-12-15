@@ -209,6 +209,34 @@ export function SaudeMulher() {
           </div>
         </section>
 
+        <section id="hpv" className={m.hpv} aria-labelledby="t-hpv">
+          <div className={m.hpvInterno}>
+            <figure className={m.hpvFig}>
+              <Image src="/images/otim/hpv_colo_utero.webp" alt="Ilustração do útero com o colo do útero ampliado mostrando uma lesão causada pelo HPV" width={1536} height={1024} sizes="(max-width: 900px) 100vw, 560px" className={m.hpvImg} />
+              <figcaption>Ilustração: lesão causada pelo HPV no colo do útero. Ela não dói e só aparece no exame preventivo.</figcaption>
+            </figure>
+            <div className={m.hpvTexto}>
+              <p className={m.hpvKicker}>Matéria especial</p>
+              <h2 id="t-hpv" className={m.hpvTitulo}>HPV: o vírus que quase todo mundo vai encontrar</h2>
+              <p>O HPV (papilomavírus humano) é a infecção sexualmente transmissível mais comum do mundo. Na maioria das vezes ele não dá nenhum sinal e pode causar lesões no colo do útero que, com os anos, viram câncer. Por isso a proteção começa antes.</p>
+              <ul className={m.hpvNumeros}>
+                <li><strong>8 em 10</strong><span>pessoas sexualmente ativas terão contato com o HPV em algum momento da vida</span></li>
+                <li><strong>3º câncer</strong><span>mais frequente nas mulheres brasileiras é o do colo do útero, sem contar o de pele</span></li>
+              </ul>
+              <h3 className={m.hpvSub}>Como se proteger</h3>
+              <ul className={m.hpvLista}>
+                <li><strong>Vacina HPV nonavalente:</strong> protege contra os 9 tipos do vírus ligados à maioria dos cânceres do colo do útero e das verrugas genitais.</li>
+                <li><strong>Preventivo em dia:</strong> o Papanicolau encontra as lesões no começo, quando o tratamento é simples.</li>
+                <li><strong>Preservativo:</strong> diminui o risco, mas não protege 100%, porque o vírus também passa pelo contato com a pele.</li>
+              </ul>
+              <p className={m.hpvQuem}><strong>Quem pode tomar:</strong> de 9 a 45 anos, com avaliação. De 9 a 14 anos são 2 doses; a partir dos 15, 3 doses. Quem já teve contato com o vírus também pode tomar.</p>
+              <div className={m.hpvPreco}><span>Vacina HPV nonavalente</span><PrecoAdicionar id="hpv" /></div>
+              <Whats mensagem="Olá! Vi a página Saúde da Mulher no site e quero mais informações sobre a vacina do HPV." nome="HPV">Quero mais informações sobre o HPV</Whats>
+              <p className={m.hpvFonte}>Fontes: Ministério da Saúde e Instituto Nacional de Câncer (INCA). A indicação depende de avaliação profissional.</p>
+            </div>
+          </div>
+        </section>
+
         <nav id="fases" className={s.fasesNav} aria-label="Escolha a sua fase">
           <h2 className={s.secaoTitulo}>Qual é a sua fase?</h2>
           <p className={s.secaoSub}>Toque na sua fase e veja as vacinas indicadas, com o preço de cada uma.</p>
@@ -260,7 +288,7 @@ export function SaudeMulher() {
         <p><Link href="/politica-de-privacidade">Política de privacidade</Link> · <Link href="/vacinas">Vacinas para toda a família</Link> · <Link href="/">Site da Vittalis</Link></p>
       </footer>
 
-      <Flutuantes fases={FASES.map((f) => ({ id: f.id, rotulo: f.rotulo, icone: f.icone }))} mensagem={MENSAGEM} slug={SLUG} nomeCampanha={`${NOME}: botão flutuante`} />
+      <Flutuantes fases={[{ id: "hpv", rotulo: "HPV", icone: "H" }, ...FASES.map((f) => ({ id: f.id, rotulo: f.rotulo, icone: f.icone }))]} mensagem={MENSAGEM} slug={SLUG} nomeCampanha={`${NOME}: botão flutuante`} />
       <ConviteWhats slug={SLUG} mensagem={MENSAGEM} texto="Tire suas dúvidas e veja as vacinas certas para a sua fase." />
       <TitulosParaWhats slug={SLUG} pagina={NOME} semIcone />
       <div className={s.barraWhats}>
