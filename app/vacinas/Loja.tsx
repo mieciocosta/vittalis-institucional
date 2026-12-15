@@ -129,6 +129,17 @@ export function PrecoAdicionar({ id }: { id: string }) {
   );
 }
 
+/** Só o botão de pôr no carrinho (tabelas de preço da Saúde da Mulher, 15/12). */
+export function BotaoAdicionar({ id }: { id: string }) {
+  const { adicionar, tem } = useLoja();
+  const ja = tem(id);
+  return (
+    <button className={ja ? l.botaoAdicionado : l.botaoAdicionar} onClick={() => adicionar(id)}>
+      {ja ? "✓ No carrinho" : <><IconeCarrinho /> Adicionar</>}
+    </button>
+  );
+}
+
 function Cartao({ id }: { id: string }) {
   const { adicionar, tem } = useLoja();
   const it = itemPorId(id)!;

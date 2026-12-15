@@ -139,7 +139,6 @@
 .hpvFig { margin: 0; position: sticky; top: 130px; }
 .hpvImg { display: block; width: 100%; height: auto; aspect-ratio: 1536 / 1024; object-fit: contain; background: #fff; border-radius: 26px; border: 4px solid #fff; box-shadow: 0 0 0 1.5px rgba(184, 149, 90, .6), 0 30px 60px -24px rgba(13, 75, 88, .45); }
 .hpvFig figcaption { margin: 14px 6px 0; font-family: var(--font-display), Georgia, serif; font-style: italic; font-size: 17px; color: #4b5b64; }
-.hpvKicker { margin: 0 0 10px; font-size: 12.5px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: #b8955a; }
 .hpvTitulo.hpvTitulo { font-family: var(--font-display), Georgia, serif; font-weight: 600; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; margin: 0 0 16px; color: #0d4b58; }
 .hpvTexto > p { font-size: 17px; line-height: 1.6; color: #3d4a50; margin: 0 0 18px; }
 .hpvNumeros { list-style: none; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -167,3 +166,112 @@
 @media (min-width: 761px) and (max-width: 1199px) { .heroSelo { margin-right: 110px; } }
 /* A frase das fases fica EMBAIXO da foto, sem tampar nada (15/12: "quero que apareça ela toda") */
 .premium :global(:is([class$="__faseFrase"], [class*="__faseFrase "])) { position: static !important; margin: 14px auto 0 !important; transform: none !important; }
+
+/* ═══ Revista: capítulos numerados (15/12, "monta o esqueleto da revista") ═══ */
+.miolo { max-width: 1180px; margin: 0 auto; }
+.cap { display: flex; align-items: flex-end; gap: 18px; margin: 0 0 34px; padding-bottom: 18px; border-bottom: 1px solid rgba(184, 149, 90, .4); }
+.capNum { font-family: var(--font-display), Georgia, serif; font-size: clamp(64px, 8vw, 104px); line-height: .82; font-weight: 600; background: linear-gradient(160deg, #e2c79a, #b8955a 60%, #8c6a36); -webkit-background-clip: text; background-clip: text; color: transparent; flex: none; }
+.capTitulo.capTitulo { font-family: var(--font-display), Georgia, serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 50px); line-height: 1.05; color: #0d4b58; margin: 0; }
+.capSub { margin: 8px 0 0; font-size: 16.5px; line-height: 1.5; color: #55636a; max-width: 640px; }
+.capClaro .capTitulo { color: #fff; }
+.capClaro .capSub { color: rgba(255, 255, 255, .8); }
+
+/* Sumário */
+.sumario { background: #0d4b58; color: #fff; padding: 26px 16px; }
+.sumarioRotulo { max-width: 1180px; margin: 0 auto 12px; font-size: 12px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: #e2c79a; }
+.sumario ol { list-style: none; margin: 0 auto; padding: 0; max-width: 1180px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.sumario a { display: flex; align-items: baseline; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(226, 199, 154, .35); color: #fff; text-decoration: none; transition: background .2s; }
+.sumario a:hover { background: rgba(10, 186, 181, .16); }
+.sumario b { font-family: var(--font-display), Georgia, serif; font-size: 26px; color: #e2c79a; font-weight: 600; }
+.sumario span { font-size: 15px; font-weight: 600; }
+
+/* 01 História */
+.historia { background: #fff; padding: 72px 16px; scroll-margin-top: 70px; }
+.historiaGrade { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 46px; align-items: center; }
+.historiaFoto { position: relative; margin: 0; }
+.historiaFoto img { display: block; width: 100%; height: auto; border-radius: 26px; border: 4px solid #fff; box-shadow: 0 0 0 1.5px rgba(184, 149, 90, .6), 0 30px 60px -24px rgba(13, 75, 88, .45); }
+.historiaSelo { position: absolute; left: -14px; bottom: -18px; display: grid; place-items: center; width: 108px; height: 108px; border-radius: 50%; background: #0d4b58; color: #fff; box-shadow: 0 0 0 4px #fff, 0 0 0 5.5px #b8955a; text-align: center; line-height: 1.05; }
+.historiaSelo b { font-family: var(--font-display), Georgia, serif; font-size: 30px; color: #e2c79a; }
+.historiaSelo small { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; }
+.historiaTexto p { font-size: 16.5px; line-height: 1.68; color: #3d4a50; margin: 0 0 14px; }
+.historiaTexto .historiaLead { font-family: var(--font-display), Georgia, serif; font-size: 21px; line-height: 1.5; color: #0d4b58; }
+.historiaTexto .historiaLead::first-letter { float: left; font-size: 64px; line-height: .9; margin: 4px 10px 0 0; color: #b8955a; }
+.historiaNumeros { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.historiaNumeros li { background: #fbf6ef; border: 1px solid rgba(184, 149, 90, .3); border-radius: 18px; padding: 18px; }
+.historiaNumeros b { display: block; font-family: var(--font-display), Georgia, serif; font-size: 30px; color: #0d4b58; font-weight: 600; }
+.historiaNumeros span { font-size: 14px; color: #55636a; line-height: 1.4; }
+
+/* 02 Vacinação: só a abertura do capítulo, as fases vêm logo embaixo */
+.vacinacao { background: #fff; padding: 64px 16px 0; scroll-margin-top: 70px; }
+.vacinacao .cap { margin-bottom: 0; }
+
+/* 03 Calendário SBIm */
+.calendario { background: linear-gradient(180deg, #eaf7f6 0%, #fbf6ef 100%); padding: 72px 16px; scroll-margin-top: 70px; }
+.calGrade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.calCartao { background: #fff; border-radius: 22px; padding: 0 0 18px; overflow: hidden; border: 1px solid rgba(184, 149, 90, .32); box-shadow: 0 20px 44px -30px rgba(13, 75, 88, .5); display: flex; flex-direction: column; }
+.calCartao header { background: linear-gradient(135deg, #0abab5, #0d4b58); color: #fff; padding: 18px 18px 16px; }
+.calCartao h3 { margin: 0; font-family: var(--font-display), Georgia, serif; font-size: 24px; font-weight: 600; }
+.calCartao header span { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #e2c79a; font-weight: 700; }
+.calCartao ul { list-style: none; margin: 0; padding: 8px 18px 0; }
+.calCartao li { padding: 10px 0; border-bottom: 1px dashed rgba(13, 75, 88, .14); display: grid; gap: 2px; }
+.calCartao li strong { color: #0d4b58; font-size: 15px; }
+.calCartao li small { color: #55636a; font-size: 13.5px; line-height: 1.4; }
+.calNao { margin: 12px 18px 0; padding: 10px 12px; border-radius: 12px; background: #f6e7e6; color: #7a3b3b; font-size: 13.5px; line-height: 1.45; }
+.calLink { margin: 14px 18px 0; font-size: 13.5px; font-weight: 700; color: #0d4b58; text-decoration: underline; text-underline-offset: 3px; }
+.calNota { margin: 22px auto 0; max-width: 760px; text-align: center; font-size: 14.5px; color: #55636a; }
+
+/* 04 HPV: o capítulo abre o miolo */
+.hpv > .miolo { margin-bottom: 0; }
+
+/* 05 Tabelas de preços */
+.precos { background: #fff; padding: 72px 16px 40px; scroll-margin-top: 70px; }
+.tabBloco { margin: 0 0 46px; scroll-margin-top: 80px; }
+.tabTitulo.tabTitulo { font-family: var(--font-display), Georgia, serif; font-weight: 600; font-size: clamp(24px, 2.6vw, 32px); color: #0d4b58; margin: 0 0 4px; }
+.tabSub { margin: 0 0 16px; color: #55636a; font-size: 15px; }
+.tabRolagem { border-radius: 22px; border: 1px solid rgba(184, 149, 90, .4); overflow: hidden; box-shadow: 0 22px 48px -34px rgba(13, 75, 88, .55); }
+.tab { width: 100%; border-collapse: collapse; background: #fff; font-size: 15px; }
+.tab thead th { background: #0d4b58; color: #fff; text-align: left; padding: 14px 16px; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+.tab thead th:nth-child(4) { color: #e2c79a; }
+.tab td { padding: 14px 16px; border-top: 1px solid rgba(13, 75, 88, .09); vertical-align: middle; color: #3d4a50; }
+.tab tbody tr:nth-child(even) td { background: #fbf6ef; }
+.tab td strong { display: block; color: #0d4b58; font-size: 15.5px; }
+.tab td small { display: block; color: #6b777c; font-size: 12.5px; line-height: 1.35; margin-top: 2px; }
+.tab td s { color: #98a2a6; }
+.tab td b { color: #0d4b58; font-size: 16px; }
+.tabAvista.tabAvista { color: #0a8f8a; font-size: 18px; }
+.tabAcao { text-align: right; white-space: nowrap; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  .calGrade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sumario ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .historiaGrade { grid-template-columns: 1fr; gap: 34px; }
+  .historiaNumeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .historiaSelo { left: 10px; width: 92px; height: 92px; }
+}
+@media (max-width: 760px) {
+  .historia, .calendario, .precos { padding-top: 52px; padding-bottom: 52px; }
+  .cap { gap: 12px; margin-bottom: 24px; }
+  .sumario ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sumario li:last-child { grid-column: 1 / -1; }
+  .calGrade { grid-template-columns: 1fr; }
+  /* Tabela vira cartões no celular */
+  .tabRolagem { border: 0; box-shadow: none; overflow: visible; }
+  .tab, .tab tbody, .tab tr, .tab td { display: block; width: 100%; }
+  .tab thead { display: none; }
+  .tab tr { background: #fff; border: 1px solid rgba(184, 149, 90, .4); border-radius: 18px; margin: 0 0 12px; padding: 6px 0; box-shadow: 0 16px 34px -28px rgba(13, 75, 88, .5); }
+  .tab tbody tr:nth-child(even) td { background: transparent; }
+  .tab td { border: 0; padding: 6px 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: right; }
+  .tab td::before { content: attr(data-rotulo); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #8a969a; font-weight: 700; text-align: left; flex: none; }
+  .tab td:first-child { display: block; text-align: left; padding-top: 10px; padding-bottom: 8px; border-bottom: 1px dashed rgba(13, 75, 88, .14); margin-bottom: 4px; }
+  .tab td:first-child::before { display: none; }
+  .tab td > b, .tab td > s { margin-left: auto; }
+  .tab td small { margin-top: 0; }
+  .tab td:not(:first-child) { flex-wrap: wrap; }
+  .tab td:not(:first-child) small { width: 100%; text-align: right; }
+  .tabAcao { padding-top: 10px !important; }
+  .tabAcao::before { display: none; }
+  .tabAcao > * { width: 100%; justify-content: center; }
+}

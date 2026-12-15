@@ -5,7 +5,8 @@ import { Perguntas } from "../campanhas/_componentes/Perguntas";
 import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { VideoVacina } from "../vacinas/VideoVacina";
 import { Flutuantes } from "../vacinas/Flutuantes";
-import { BotaoCarrinho, Catalogo, LojaProvider, PrecoAdicionar } from "../vacinas/Loja";
+import { BotaoCarrinho, LojaProvider, PrecoAdicionar } from "../vacinas/Loja";
+import { TabelaPrecos } from "./TabelaPrecos";
 import { CelularVideos } from "./CelularVideos";
 import { ConviteWhats, TitulosParaWhats } from "../_landing-vacinas/WhatsExtras";
 import s from "../vacinas/vacinas.module.css";
@@ -114,10 +115,6 @@ const FASES: Fase[] = [
   },
 ];
 
-/** Combos e esquemas completos que a mulher mais procura (preços da loja). */
-const COMBOS = ["combo-hpv-3", "combo-herpes", "combo-dengue", "pac-dengue-fa", "pac-gripe-dengue", "pac-gripe-2"];
-/** Todas as vacinas da mulher, na loja desta página. */
-const LOJA = ["hpv", "dtpa", "hepab", "hepa-adulto", "triplice-viral", "gripe", "gripe-alta", "vsr", "herpes", "pneumo20", "menacwy", "menb", "febre-amarela", "dengue", ...COMBOS];
 
 const PERGUNTAS = [
   { pergunta: "Posso tomar vacina grávida?", resposta: "Pode e deve: a dTpa, a gripe e a vacina do VSR são indicadas na gestação e protegem também o bebê. Algumas vacinas não são feitas na gravidez, por isso a nossa Enfermagem confere o mês da gestação e a caderneta antes de cada dose." },
@@ -168,6 +165,169 @@ function SecaoFase({ f, i }: { f: Fase; i: number }) {
   );
 }
 
+/* ═══ Revista Saúde da Mulher (15/12, pedido do master: "monta o esqueleto da revista: capa, história
+   da Vittalis, tudo sobre vacinação, todas as vacinas por faixa etária conforme a SBIm, uma abordagem
+   sobre o HPV, tabela das individuais e dos combos"). Cada parte é um capítulo numerado. ═══ */
+const CAPITULOS = [
+  { num: "01", id: "historia", titulo: "Nossa história" },
+  { num: "02", id: "vacinacao", titulo: "Tudo sobre vacinação" },
+  { num: "03", id: "calendario", titulo: "As vacinas de cada idade" },
+  { num: "04", id: "hpv", titulo: "HPV" },
+  { num: "05", id: "precos", titulo: "Tabela de preços" },
+];
+
+function Capitulo({ num, titulo, sub, claro = false }: { num: string; titulo: React.ReactNode; sub?: string; claro?: boolean }) {
+  return (
+    <header className={`${m.cap} ${claro ? m.capClaro : ""}`}>
+      <span className={m.capNum} aria-hidden>{num}</span>
+      <div>
+        <h2 className={m.capTitulo}>{titulo}</h2>
+        {sub && <p className={m.capSub}>{sub}</p>}
+      </div>
+    </header>
+  );
+}
+
+function Sumario() {
+  return (
+    <nav className={m.sumario} aria-label="Nesta edição">
+      <p className={m.sumarioRotulo}>Nesta edição</p>
+      <ol>
+        {CAPITULOS.map((c) => (
+          <li key={c.id}><a href={`#${c.id}`}><b>{c.num}</b><span>{c.titulo}</span></a></li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+const HISTORIA_MULHER = [
+  "A história da Clínica Vittalis Saúde começou em 2019, com um propósito especial: oferecer vacinação de maneira humanizada, segura e acolhedora, transformando o cuidado com a saúde em uma experiência de carinho, confiança e tranquilidade para toda a família.",
+  "Começamos cuidando dos bebês de São Luís, e as mães que confiavam os filhos a nós passaram a cuidar também da própria saúde com a Vittalis. Hoje acompanhamos a mulher em cada fase da vida: da adolescência à gestação e à maturidade.",
+  "Essa trajetória é orientada por valores como ética, empatia, responsabilidade, segurança, excelência e humanização, sempre respeitando a individualidade de cada paciente.",
+  "Nossos próprios clientes pediam mais: mais saúde, mais cuidado, mais serviços. Hoje, além das vacinas, oferecemos consultas médicas, atendimento multidisciplinar e terapias.",
+];
+
+function Historia() {
+  return (
+    <section id="historia" className={m.historia} aria-labelledby="t-historia">
+      <div className={m.miolo}>
+        <Capitulo num="01" titulo={<span id="t-historia">Nossa história</span>} sub="Desde 2019, vacinação com carinho e excelência em São Luís." />
+        <div className={m.historiaGrade}>
+          <figure className={m.historiaFoto}>
+            <Image src="/images/campanhas/recepcao-vittalis.webp" alt="Recepção da clínica Vittalis Saúde em São Luís" width={1280} height={961} sizes="(max-width: 900px) 100vw, 520px" />
+            <span className={m.historiaSelo}><small>desde</small><b>2019</b><small>São Luís</small></span>
+          </figure>
+          <div className={m.historiaTexto}>
+            <p className={m.historiaLead}>{HISTORIA_MULHER[0]}</p>
+            {HISTORIA_MULHER.slice(1).map((x) => <p key={x.slice(0, 24)}>{x}</p>)}
+          </div>
+        </div>
+        <ul className={m.historiaNumeros}>
+          <li><b>2019</b><span>cuidando das famílias de São Luís</span></li>
+          <li><b>4,9 ★</b><span>a nota que nossas clientes dão no Google</span></li>
+          <li><b>2</b><span>vacinadoras juntas: mais rápido e com menos dor</span></li>
+          <li><b>Em casa</b><span>ou na clínica, no seu horário</span></li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Calendário da SBIm 2026/2027 resumido para a mulher (adolescente, adulta, gestante e 60+). */
+const CALENDARIO: { id: string; titulo: string; faixa: string; url: string; vacinas: [string, string][]; nao?: string }[] = [
+  {
+    id: "adolescente", titulo: "Adolescente", faixa: "10 a 19 anos", url: "https://sbim.org.br/images/adolescente-Calend-SBIm-2026-27-260122-260422.pdf_2026-04-22.pdf",
+    vacinas: [
+      ["HPV", "2 doses, com 6 meses de intervalo"],
+      ["Meningocócica ACWY", "reforço aos 11 anos ou 5 anos após a última dose"],
+      ["Meningocócica B", "2 doses"],
+      ["dTpa", "reforço 10 anos após a última dose"],
+      ["Dengue", "2 doses, com 3 meses de intervalo"],
+      ["Gripe", "1 dose por ano"],
+      ["Tríplice viral, varicela e hepatites A e B", "se não vacinada ou com esquema incompleto"],
+      ["Febre amarela", "conforme o histórico"],
+    ],
+  },
+  {
+    id: "adulta", titulo: "Mulher adulta", faixa: "20 a 59 anos", url: "https://sbim.org.br/images/adulto-Calend-SBIm-2026-27-260619.pdf_2026-06-19.pdf",
+    vacinas: [
+      ["HPV", "3 doses para quem não tomou; acima dos 45 anos, com avaliação"],
+      ["dTpa", "reforço a cada 10 anos"],
+      ["Gripe", "1 dose por ano"],
+      ["Hepatites A e B", "para quem não tem o esquema"],
+      ["Tríplice viral", "2 doses ao longo da vida"],
+      ["Varicela", "2 doses para quem nunca teve catapora"],
+      ["Dengue", "2 doses, até os 60 anos"],
+      ["Febre amarela", "conforme o histórico"],
+      ["Meningocócicas ACWY e B", "conforme a situação"],
+      ["Herpes zóster e Pneumocócica 20", "de rotina a partir dos 50 anos"],
+    ],
+  },
+  {
+    id: "gestante-sbim", titulo: "Gestante", faixa: "Em toda gestação", url: "https://sbim.org.br/images/gestante-Calend-SBIm-2026-27-260619.pdf_2026-06-19.pdf",
+    vacinas: [
+      ["dTpa", "a partir da 20ª semana, em toda gestação"],
+      ["Gripe", "em qualquer fase da gestação"],
+      ["VSR", "dose única a partir da 28ª semana"],
+      ["Hepatite B", "3 doses, se não vacinada"],
+      ["Covid-19", "uma dose a cada gestação"],
+    ],
+    nao: "Não são feitas na gestação: tríplice viral, varicela, HPV e dengue. Podem ser feitas depois do parto.",
+  },
+  {
+    id: "60mais", titulo: "Mulher 60+", faixa: "A partir dos 60 anos", url: "https://sbim.org.br/images/idoso-Calend-SBIm-2026-27-260619.pdf_2026-06-19.pdf",
+    vacinas: [
+      ["Gripe", "1 dose por ano, de preferência a de alta dose"],
+      ["Pneumocócica 20", "dose única"],
+      ["Herpes zóster", "2 doses, com 2 meses de intervalo"],
+      ["VSR", "dose única; de rotina a partir dos 70 ou antes, com risco"],
+      ["dTpa", "reforço a cada 10 anos"],
+      ["Hepatite B", "3 doses, se não vacinada"],
+      ["Febre amarela", "com avaliação"],
+      ["Covid-19", "uma dose a cada 6 meses"],
+    ],
+  },
+];
+
+function Calendario() {
+  return (
+    <section id="calendario" className={m.calendario} aria-labelledby="t-calendario">
+      <div className={m.miolo}>
+        <Capitulo num="03" titulo={<span id="t-calendario">As vacinas de cada idade</span>} sub="Conforme o calendário 2026/2027 da Sociedade Brasileira de Imunizações (SBIm)." />
+        <div className={m.calGrade}>
+          {CALENDARIO.map((c) => (
+            <article key={c.id} className={m.calCartao}>
+              <header><h3>{c.titulo}</h3><span>{c.faixa}</span></header>
+              <ul>
+                {c.vacinas.map(([v, e]) => <li key={v}><strong>{v}</strong><small>{e}</small></li>)}
+              </ul>
+              {c.nao && <p className={m.calNao}>{c.nao}</p>}
+              <a href={c.url} target="_blank" rel="noopener noreferrer" className={m.calLink}>Ver o calendário oficial da SBIm ↗</a>
+            </article>
+          ))}
+        </div>
+        <p className={m.calNota}>A indicação de cada vacina depende de avaliação profissional. A nossa Enfermagem confere a sua caderneta e explica o que falta.</p>
+      </div>
+    </section>
+  );
+}
+
+const INDIVIDUAIS = ["hpv", "dtpa", "gripe", "gripe-alta", "hepab", "hepa-adulto", "triplice-viral", "varicela", "dengue", "febre-amarela", "menacwy", "menb", "herpes", "pneumo20", "vsr"];
+const COMBOS_TAB = ["combo-hpv-3", "combo-hpv-2", "combo-herpes", "combo-dengue", "combo-menb-2", "pac-dengue-fa", "pac-gripe-dengue", "pac-gripe-2", "pac-gripe-alta-2"];
+
+function Precos() {
+  return (
+    <section id="precos" className={m.precos} aria-labelledby="t-precos">
+      <div className={m.miolo}>
+        <Capitulo num="05" titulo={<span id="t-precos">Tabela de preços</span>} sub="Valores da promoção de dezembro, na clínica ou em casa. Toque em Adicionar e agende o carrinho pelo WhatsApp." />
+        <TabelaPrecos id="combos" ids={COMBOS_TAB} titulo="Combos e esquemas completos" sub="Feche o esquema todo de uma vez e fique protegida." />
+        <TabelaPrecos id="loja" ids={INDIVIDUAIS} titulo="Vacinas individuais" sub="Cada dose avulsa, com o preço normal, no cartão e à vista." />
+      </div>
+    </section>
+  );
+}
+
 export function SaudeMulher() {
   return (
     <LojaProvider origem={ORIGEM}>
@@ -179,7 +339,7 @@ export function SaudeMulher() {
             <Image src="/images/otim/logo-vertical.webp" alt="Vittalis Saúde" width={900} height={273} className={s.logo} unoptimized priority />
           </Link>
           <a href="#combos" className={s.topoLink}>Combos</a>
-          <a href="#loja" className={`${s.topoLink} ${s.topoLink2}`}>Todas as vacinas</a>
+          <a href="#precos" className={`${s.topoLink} ${s.topoLink2}`}>Preços</a>
           <BotaoCarrinho />
           <Whats mensagem={MENSAGEM} nome="topo" className={s.topoBotao}>Agendar vacina</Whats>
         </div>
@@ -209,15 +369,41 @@ export function SaudeMulher() {
           <CelularVideos />
         </section>
 
+
+        <Sumario />
+        <Historia />
+
+        <section id="vacinacao" className={m.vacinacao} aria-labelledby="t-vacinacao">
+          <div className={m.miolo}>
+            <Capitulo num="02" titulo={<span id="t-vacinacao">Tudo sobre vacinação: Saúde da Mulher</span>} sub="Cada fase da vida da mulher pede vacinas diferentes. Veja as da sua fase, com o preço de cada uma." />
+          </div>
+        </section>
+        <nav id="fases" className={s.fasesNav} aria-label="Escolha a sua fase">
+          <h3 className={s.secaoTitulo}>Qual é a sua fase?</h3>
+          <p className={s.secaoSub}>Toque na sua fase e veja as vacinas indicadas, com o preço de cada uma.</p>
+          <div className={s.fasesGrade}>
+            {FASES.map((f) => (
+              <a key={f.id} href={`#${f.id}`} className={s.faseAtalho}>
+                <span className={s.faseAtalhoIcone} aria-hidden>{f.icone}</span>
+                <span className={s.faseAtalhoTexto}><strong>{f.rotulo}</strong><small>{f.faixa}</small></span>
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        {FASES.map((f, i) => <SecaoFase key={f.id} f={f} i={i} />)}
+
+        <Calendario />
+
         <section id="hpv" className={m.hpv} aria-labelledby="t-hpv">
+          <div className={m.miolo}><Capitulo num="04" titulo="HPV" sub="O que é, como ele age e como se proteger." /></div>
           <div className={m.hpvInterno}>
             <figure className={m.hpvFig}>
               <Image src="/images/otim/hpv_colo_utero.webp" alt="Ilustração do útero com o colo do útero ampliado mostrando uma lesão causada pelo HPV" width={1536} height={1024} sizes="(max-width: 900px) 100vw, 560px" className={m.hpvImg} />
               <figcaption>Ilustração: lesão causada pelo HPV no colo do útero. Ela não dói e só aparece no exame preventivo.</figcaption>
             </figure>
             <div className={m.hpvTexto}>
-              <p className={m.hpvKicker}>Matéria especial</p>
-              <h2 id="t-hpv" className={m.hpvTitulo}>HPV: o vírus que quase todo mundo vai encontrar</h2>
+              <h3 id="t-hpv" className={m.hpvTitulo}>O vírus que quase todo mundo vai encontrar</h3>
               <p>O HPV (papilomavírus humano) é a infecção sexualmente transmissível mais comum do mundo. Na maioria das vezes ele não dá nenhum sinal e pode causar lesões no colo do útero que, com os anos, viram câncer. Por isso a proteção começa antes.</p>
               <ul className={m.hpvNumeros}>
                 <li><strong>8 em 10</strong><span>pessoas sexualmente ativas terão contato com o HPV em algum momento da vida</span></li>
@@ -237,24 +423,7 @@ export function SaudeMulher() {
           </div>
         </section>
 
-        <nav id="fases" className={s.fasesNav} aria-label="Escolha a sua fase">
-          <h2 className={s.secaoTitulo}>Qual é a sua fase?</h2>
-          <p className={s.secaoSub}>Toque na sua fase e veja as vacinas indicadas, com o preço de cada uma.</p>
-          <div className={s.fasesGrade}>
-            {FASES.map((f) => (
-              <a key={f.id} href={`#${f.id}`} className={s.faseAtalho}>
-                <span className={s.faseAtalhoIcone} aria-hidden>{f.icone}</span>
-                <span className={s.faseAtalhoTexto}><strong>{f.rotulo}</strong><small>{f.faixa}</small></span>
-              </a>
-            ))}
-          </div>
-        </nav>
-
-        {FASES.map((f, i) => <SecaoFase key={f.id} f={f} i={i} />)}
-
-        <div id="combos">
-          <Catalogo ids={COMBOS} rotulo="Combos da mulher" titulo="Combos e esquemas completos" sub="Feche o esquema todo de uma vez e fique protegida. Na clínica ou em casa, com 10% de desconto à vista no Pix." semIdade semFiltros />
-        </div>
+        <Precos />
 
         <section className={s.videos} aria-labelledby="t-videos">
           <h2 id="t-videos" className={s.secaoTitulo}>Veja como é vacinar na Vittalis</h2>
@@ -266,9 +435,6 @@ export function SaudeMulher() {
           </div>
         </section>
 
-        <div id="todas">
-          <Catalogo ids={LOJA} rotulo="Loja da mulher" titulo="Todas as vacinas da mulher" semIdade />
-        </div>
 
         <section className={s.perguntas} aria-labelledby="t-perguntas">
           <h2 id="t-perguntas" className={s.secaoTitulo}>Perguntas frequentes</h2>
@@ -288,7 +454,7 @@ export function SaudeMulher() {
         <p><Link href="/politica-de-privacidade">Política de privacidade</Link> · <Link href="/vacinas">Vacinas para toda a família</Link> · <Link href="/">Site da Vittalis</Link></p>
       </footer>
 
-      <Flutuantes fases={[{ id: "hpv", rotulo: "HPV", icone: "H" }, ...FASES.map((f) => ({ id: f.id, rotulo: f.rotulo, icone: f.icone }))]} mensagem={MENSAGEM} slug={SLUG} nomeCampanha={`${NOME}: botão flutuante`} />
+      <Flutuantes fases={[{ id: "historia", rotulo: "História", icone: "1" }, { id: "vacinacao", rotulo: "Vacinação", icone: "2" }, { id: "calendario", rotulo: "Por idade", icone: "3" }, { id: "hpv", rotulo: "HPV", icone: "4" }, { id: "precos", rotulo: "Preços", icone: "5" }]} mensagem={MENSAGEM} slug={SLUG} nomeCampanha={`${NOME}: botão flutuante`} />
       <ConviteWhats slug={SLUG} mensagem={MENSAGEM} texto="Tire suas dúvidas e veja as vacinas certas para a sua fase." />
       <TitulosParaWhats slug={SLUG} pagina={NOME} semIcone />
       <div className={s.barraWhats}>
