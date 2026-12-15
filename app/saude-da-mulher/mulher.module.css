@@ -28,3 +28,57 @@
 .depoAberto video { width: min(260px, 100%); }
 /* Foto das 4 mulheres na fase Mulher adulta: sempre inteira, na proporção dela (ninguém cortado) */
 .fotoInteira.fotoInteira.fotoInteira { aspect-ratio: 1672 / 941; object-position: center; }
+
+/* ═══ Página inteira premium (15/12, pedido do master: "quero a página inteira premium").
+   Mesma paleta da capa: azul-petróleo, azul Tiffany, creme, rosé e fio dourado.
+   As classes vêm do vacinas.module.css e da loja (Loja.tsx), por isso o :global com o
+   final do nome da classe; vale só dentro desta página (.premium). ═══ */
+.premium { --pt-p: #0d4b58; --tif: #0abab5; --creme: #fbf6ef; --ouro: #b8955a; --ouro2: #e2c79a; --rose: #f6e7e6; background: var(--creme); }
+.premium :global(:is([class$="__topo"], [class*="__topo "])) { border-bottom: 1px solid rgba(184, 149, 90, .35); }
+
+/* Títulos de seção: letra de revista e fio dourado */
+.premium :global(:is([class$="__secaoTitulo"], [class*="__secaoTitulo "], [class$="__lojaTitulo"], [class*="__lojaTitulo "])) { font-family: var(--font-display), Georgia, serif !important; font-weight: 600 !important; color: var(--pt-p); letter-spacing: 0 !important; }
+.premium :global(:is([class$="__secaoTitulo"], [class*="__secaoTitulo "], [class$="__lojaTitulo"], [class*="__lojaTitulo "]))::before { content: ""; display: block; width: 56px; height: 2px; margin: 0 auto 18px; background: linear-gradient(90deg, var(--ouro2), var(--ouro)); border-radius: 2px; }
+.premium :global(:is([class$="__lojaRotulo"], [class*="__lojaRotulo "])) { color: var(--ouro) !important; letter-spacing: .22em; }
+
+/* Escolha da fase */
+.premium :global(:is([class$="__fasesNav"], [class*="__fasesNav "])) { background: linear-gradient(180deg, #fff 0%, var(--creme) 100%); }
+.premium :global(:is([class$="__faseAtalho"], [class*="__faseAtalho "])) { background: #fff; border: 1px solid rgba(184, 149, 90, .38) !important; box-shadow: 0 18px 40px -26px rgba(13, 75, 88, .45); }
+.premium :global(:is([class$="__faseAtalho"], [class*="__faseAtalho "])):hover { border-color: var(--tif) !important; }
+.premium :global(:is([class$="__faseAtalhoIcone"], [class*="__faseAtalhoIcone "], [class$="__faseIcone"], [class*="__faseIcone "])) { background: linear-gradient(135deg, var(--tif), var(--pt-p)) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 4px rgba(184, 149, 90, .5); }
+
+/* Cada fase */
+.premium :global(:is([class$="__fase"], [class*="__fase "])) { background: #fff; border: 1px solid rgba(184, 149, 90, .3) !important; box-shadow: 0 40px 80px -50px rgba(13, 75, 88, .45) !important; }
+.premium :global(:is([class$="__faseImagem"], [class*="__faseImagem "])) { border: 4px solid #fff; box-shadow: 0 0 0 1.5px rgba(184, 149, 90, .65), 0 30px 60px -22px rgba(13, 75, 88, .5) !important; }
+.premium :global(:is([class$="__faseNome"], [class*="__faseNome "])) { color: var(--pt-p) !important; }
+.premium :global(:is([class$="__faseChamada"], [class*="__faseChamada "])) { color: #3d4a50 !important; }
+.premium :global(:is([class$="__faixa"], [class*="__faixa "])) { background: #f6eee4 !important; color: #8a6a3a !important; border: 1px solid rgba(184, 149, 90, .4); }
+.premium :global(:is([class$="__faseFrase"], [class*="__faseFrase "])) { border-left-color: var(--ouro) !important; }
+.premium :global(:is([class$="__listaTitulo"], [class*="__listaTitulo "])) { color: var(--ouro) !important; letter-spacing: .14em; }
+.premium :global(:is([class$="__vacinas"], [class*="__vacinas "])) > li { background: #fffdf9 !important; border: 1px solid #efe4d3 !important; }
+
+/* Lojas (combos e todas as vacinas) */
+.premium :global(:is([class$="__loja"], [class*="__loja "])) { background: linear-gradient(180deg, var(--creme) 0%, #f4ece0 100%) !important; }
+.premium :global(:is([class$="__cartao"], [class*="__cartao "])) { background: #fff !important; border: 1px solid #eee2cf !important; border-top: 3px solid var(--ouro2) !important; box-shadow: 0 22px 44px -30px rgba(13, 75, 88, .4) !important; }
+.premium :global(:is([class$="__botaoAdicionar"], [class*="__botaoAdicionar "])) { background: linear-gradient(135deg, var(--tif) 0%, var(--pt-p) 100%) !important; border: 0 !important; }
+.premium :global(:is([class$="__filtros"], [class*="__filtros "])) { background: #fff !important; border: 1px solid #eee2cf !important; }
+.premium :global(:is([class$="__chipAtivo"], [class*="__chipAtivo "])) { background: var(--pt-p) !important; }
+
+/* Vídeos: fundo petróleo, como a capa */
+.premium :global(:is([class$="__videos"], [class*="__videos "])) { background: radial-gradient(circle at 80% 0%, #0f5866 0%, #0a3a45 55%, #072f39 100%) !important; }
+.premium :global(:is([class$="__videos"], [class*="__videos "])) :global(:is([class$="__secaoTitulo"], [class*="__secaoTitulo "])) { color: #fff !important; }
+.premium :global(:is([class$="__videos"], [class*="__videos "])) :global(:is([class$="__secaoSub"], [class*="__secaoSub "])) { color: rgba(255, 255, 255, .8) !important; }
+.premium :global(:is([class$="__videoMoldura"], [class*="__videoMoldura "])) { box-shadow: 0 0 0 2px rgba(226, 199, 154, .8), 0 30px 60px -20px rgba(0, 0, 0, .55) !important; }
+.premium :global(:is([class$="__videoLegenda"], [class*="__videoLegenda "])) { color: rgba(255, 255, 255, .85) !important; }
+.premium :global(:is([class$="__videoCard"], [class*="__videoCard "])) figcaption, .premium :global(:is([class$="__videoCard"], [class*="__videoCard "])) strong { color: #fff; }
+
+/* Perguntas */
+.premium :global(:is([class$="__perguntas"], [class*="__perguntas "])) { background: var(--creme) !important; }
+.premium :global(:is([class$="__perguntas"], [class*="__perguntas "])) details { background: #fff; border: 1px solid #eee2cf !important; border-radius: 18px; }
+
+/* Chamada final */
+.premium :global(:is([class$="__final"], [class*="__final "])) { background: linear-gradient(135deg, #072f39 0%, #0d4b58 60%, #0f6470 100%) !important; border-top: 3px solid var(--ouro2); }
+.premium :global(:is([class$="__final"], [class*="__final "])) h2 { font-family: var(--font-display), Georgia, serif !important; font-weight: 600 !important; color: #fff !important; }
+.premium :global(:is([class$="__rodape"], [class*="__rodape "])) { background: #fff; border-top: 1px solid rgba(184, 149, 90, .3); }
+.premium :global(:is([class$="__videos"], [class*="__videos "])) { border-radius: 32px; }
+.premium :global(:is([class$="__pergunta"], [class*="__pergunta "])) { background: #fff !important; border: 1px solid #eee2cf !important; border-radius: 18px !important; }

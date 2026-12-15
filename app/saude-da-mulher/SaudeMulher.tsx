@@ -169,7 +169,7 @@ function SecaoFase({ f, i }: { f: Fase; i: number }) {
 export function SaudeMulher() {
   return (
     <LojaProvider origem={ORIGEM}>
-    <div className={s.pagina}>
+    <div className={`${s.pagina} ${m.premium}`}>
       <meta name="color-scheme" content="only light" />
       <header className={s.topo}>
         <div className={s.topoInterno}>
