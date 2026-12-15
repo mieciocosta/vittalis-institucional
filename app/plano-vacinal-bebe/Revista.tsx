@@ -46,7 +46,7 @@ function lerSacola(): ItemCarrinho[] {
 /** 13/12, pedido do master: "é importante ter vários botões que levem ao WhatsApp". */
 function BotaoWhats({ mensagem, nome, children, className, slug = SLUG }: { mensagem: string; nome: string; children: ReactNode; className?: string; slug?: string }) {
   return (
-    <LinkWhatsOrigem mensagem={mensagem} slug={slug} nomeCampanha={`${slug === SLUG ? "Plano Vacinal" : "Plano Mensal"}: ${nome}`} className={className ?? r.capaBotaoPrincipal}>
+    <LinkWhatsOrigem mensagem={mensagem} slug={slug} nomeCampanha={`${slug === SLUG ? "Plano Vacinal" : "Plano Mensal"}: ${nome}`} className={className ?? `${r.capaBotaoPrincipal} ${r.whatsVerde}`}>
       <IconeWhats /> {children}
     </LinkWhatsOrigem>
   );
@@ -200,6 +200,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
       {/* Um celular só, que desce junto com a página trocando o vídeo de cada capítulo
           (08/12, pedido do master: "o mesmo celular iria descendo"). */}
       <CelularFlutuante />
+      <ConviteWhats slug={slug} produto={produto} mensal={mensal} />
       <GuiaVacina />
 
       {/* ── 01 · NOSSA HISTÓRIA, com as famílias que cuidamos ── */}
@@ -996,6 +997,42 @@ function VideoFundo({ src, poster }: { src: string; poster: string }) {
 
 /** Faixa de desejo entre os capítulos (08/12, pedido do master: "gera desejo em todas as páginas, o intuito é
  *  vender"). Foto pequena, uma frase que leva ao plano, a prova da nota e o botão para a coleção. */
+/** 14/12, pedido do master ("quero direcionar mais eles para o WhatsApp de forma mais precisa"):
+ *  quando a pessoa desce um terço da página (ou fica 25 s nela), sobe um convite com o botão verde do
+ *  WhatsApp. Uma vez por visita; o ✕ fecha. Nada abre sozinho: a Meta barra página que redireciona
+ *  sem o toque da pessoa, e o navegador bloqueia abrir o WhatsApp sem clique. */
+function ConviteWhats({ slug, produto, mensal }: { slug: string; produto: string; mensal: boolean }) {
+  const [aberto, setAberto] = useState(false);
+  useEffect(() => {
+    let ja = false;
+    try { ja = sessionStorage.getItem("vit_convite_wa") === "1"; } catch {}
+    if (ja) return;
+    const abrir = () => {
+      try { sessionStorage.setItem("vit_convite_wa", "1"); } catch {}
+      setAberto(true); limpar();
+    };
+    const rolou = () => { if (scrollY > document.body.scrollHeight * 0.3) abrir(); };
+    const t = setTimeout(abrir, 25000);
+    function limpar() { clearTimeout(t); removeEventListener("scroll", rolou); }
+    addEventListener("scroll", rolou, { passive: true });
+    return limpar;
+  }, []);
+  if (!aberto) return null;
+  return (
+    <div className={r.convite} role="dialog" aria-label="Falar com a Enfermagem no WhatsApp">
+      <button type="button" className={r.conviteFechar} onClick={() => setAberto(false)} aria-label="Fechar">×</button>
+      <span className={r.conviteIcone}><IconeWhats /></span>
+      <div>
+        <strong>A Enfermagem está no WhatsApp agora</strong>
+        <small>{mensal ? "Tire suas dúvidas e veja as vacinas do mês do seu bebê." : "Tire suas dúvidas e veja o plano ideal para o seu bebê."}</small>
+      </div>
+      <LinkWhatsOrigem mensagem={`Olá! Vi o ${produto} no site e quero falar com a Enfermagem.`} slug={slug} nomeCampanha="convite ao descer a página" className={r.conviteBotao}>
+        <IconeWhats /> Chamar no WhatsApp
+      </LinkWhatsOrigem>
+    </div>
+  );
+}
+
 function Desejo({ foto, frase, chamada, slug, produto }: { foto: string; frase: string; chamada: string; slug: string; produto: string }) {
   return (
     <aside className={r.desejo}>

@@ -2251,3 +2251,22 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 .barra .barraWhats { gap: 8px; border-radius: 999px; background: #25d366; color: #fff; font-weight: 800; box-shadow: 0 8px 20px -8px rgba(37, 211, 102, .8); }
 .barra .barraWhats svg { width: 20px; height: 20px; }
 @media (max-width: 420px) { .barra strong { font-size: 16px; } .barra .barraBotao { padding: 12px 18px; } }
+
+/* 14/12: todo botão de WhatsApp da página no verde do WhatsApp, com o símbolo (a pessoa reconhece na hora). */
+.pagina .whatsVerde, .whatsVerde { background: #25d366 !important; color: #fff !important; border-color: #25d366 !important; box-shadow: 0 12px 26px -12px rgba(37, 211, 102, .9) !important; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.whatsVerde svg { width: 22px; height: 22px; flex: none; }
+/* Convite que sobe quando a pessoa desce a página */
+.convite { position: fixed; left: 12px; right: 12px; bottom: 86px; z-index: 60; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; max-width: 520px; margin: 0 auto; padding: 18px 18px 16px; border-radius: 22px; background: #fff; color: #0d2b3a; box-shadow: 0 24px 60px -18px rgba(13, 43, 58, .55); border: 1px solid #d8efe2; animation: conviteSobe .45s ease both; }
+.convite strong { display: block; font-size: 17px; line-height: 1.25; }
+.convite small { display: block; margin-top: 3px; font-size: 14px; color: #4b5b64; line-height: 1.35; }
+.conviteIcone { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #25d366; color: #fff; }
+.conviteIcone svg { width: 30px; height: 30px; }
+.conviteBotao { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 999px; background: #25d366; color: #fff; font-weight: 800; font-size: 17px; text-decoration: none; }
+.conviteBotao svg { width: 22px; height: 22px; }
+.conviteFechar { position: absolute; top: 6px; right: 8px; width: 34px; height: 34px; border: 0; background: transparent; color: #7b8388; font-size: 24px; cursor: pointer; }
+@media (min-width: 900px) { .convite { bottom: 24px; left: auto; right: 24px; margin: 0; } }
+@keyframes conviteSobe { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .convite { animation: none; } }
+
+/* 14/12: a pílula Vídeos fica acima da barra do WhatsApp (ficava atrás dela) */
+@media (max-width: 900px) { .celMini { bottom: 124px !important; } .celular { bottom: 124px !important; } }
