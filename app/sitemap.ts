@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SLUGS_VARIANTES.filter((slug) => slug !== "vacinacao").map((slug) => ({ url: `${SITE_URL}/${slug}`, changeFrequency: "monthly" as const, priority: 0.9 })),
     // Landing "Vacinas para toda a família" (10/11), destino dos anúncios de vacina.
     { url: `${SITE_URL}/vacinas`, changeFrequency: "monthly" as const, priority: 0.9 },
+    { url: `${SITE_URL}/saude-da-mulher`, changeFrequency: "monthly" as const, priority: 0.8 },
     // Uma página por vacina (06/12): /vacinas/hpv-em-sao-luis etc.
     ...PAGINAS_VACINAS.map((p) => ({ url: `${SITE_URL}/vacinas/${p.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     // Revista Plano Vacinal (10/12, pública por ordem do master).

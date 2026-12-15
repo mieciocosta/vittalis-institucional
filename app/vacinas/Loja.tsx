@@ -19,6 +19,8 @@ const SLUG = "vacinas-familia";
 const CHAVE = "vt_vacinas_carrinho";
 
 type Ctx = {
+  /** De qual página é a loja (vai na mensagem do WhatsApp e no rastreio). */
+  origem: { slug: string; nome: string };
   itens: ItemCarrinhoVacina[];
   adicionar: (id: string) => void;
   mudar: (id: string, d: number) => void;
@@ -32,7 +34,10 @@ const useLoja = () => useContext(LojaCtx)!;
 
 export const totalDe = (itens: ItemCarrinhoVacina[]) => itens.reduce((s, it) => s + (itemPorId(it.id)?.preco ?? 0) * it.qtd, 0);
 
-export function LojaProvider({ children }: { children: ReactNode }) {
+const ORIGEM_PADRAO = { slug: SLUG, nome: "loja de vacinas" };
+
+/** 15/12: a mesma loja serve outras páginas (Saúde da Mulher...): `origem` diz de onde veio o carrinho. */
+export function LojaProvider({ children, origem = ORIGEM_PADRAO }: { children: ReactNode; origem?: { slug: string; nome: string } }) {
   const [itens, setItens] = useState<ItemCarrinhoVacina[]>([]);
   const [aberto, setAberto] = useState(false);
   const [pagamentoOnline, setPagamentoOnline] = useState<boolean | null>(null);
@@ -62,6 +67,7 @@ export function LojaProvider({ children }: { children: ReactNode }) {
   useEffect(() => { try { localStorage.setItem(CHAVE, JSON.stringify(itens)); } catch { /* ok */ } }, [itens]);
 
   const ctx = useMemo<Ctx>(() => ({
+    origem,
     itens,
     adicionar: (id) => {
       setItens((v) => (v.some((i) => i.id === id) ? v.map((i) => (i.id === id ? { ...i, qtd: Math.min(6, i.qtd + 1) } : i)) : [...v, { id, qtd: 1 }]));
@@ -72,7 +78,7 @@ export function LojaProvider({ children }: { children: ReactNode }) {
     limpar: () => setItens([]),
     abrir: () => setAberto(true),
     tem: (id) => itens.some((i) => i.id === id),
-  }), [itens]);
+  }), [itens, origem]);
 
   return (
     <LojaCtx.Provider value={ctx}>
@@ -151,14 +157,14 @@ function Cartao({ id }: { id: string }) {
   );
 }
 
-/** O catálogo com busca e filtros, como o da Beep. */
-export function Catalogo() {
+/** O catálogo com busca e filtros, como o da Beep. `ids` limita a lista (páginas de um público só). */
+export function Catalogo({ ids, rotulo = "Loja de vacinas", titulo = "Escolha, coloque no carrinho e agende", sub, semIdade = false, semFiltros = false }: { ids?: string[]; rotulo?: string; titulo?: string; sub?: string; semIdade?: boolean; semFiltros?: boolean } = {}) {
   const [tipo, setTipo] = useState<Tipo | "todas">("todas");
   const [idade, setIdade] = useState<Idade | "todas">("todas");
   const [busca, setBusca] = useState("");
   const { itens, abrir } = useLoja();
   const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  const lista = CATALOGO.filter((i) =>
+  const lista = (ids ? ids.map((id) => CATALOGO.find((i) => i.id === id)!).filter(Boolean) : CATALOGO).filter((i) =>
     (tipo === "todas" || i.tipo === tipo) &&
     (idade === "todas" || i.idades.includes(idade)) &&
     (!busca.trim() || norm(`${i.nome} ${i.desc}`).includes(norm(busca.trim()))),
@@ -167,16 +173,17 @@ export function Catalogo() {
   return (
     <section id="loja" className={l.loja} aria-labelledby="t-loja">
       <div className={l.lojaInterno}>
-        <p className={l.lojaRotulo}>Loja de vacinas</p>
-        <h2 id="t-loja" className={l.lojaTitulo}>Escolha, coloque no carrinho e agende</h2>
-        <p className={l.lojaSub}>Valores da promoção de dezembro, para atendimento na clínica ou em casa. A enfermagem confere a caderneta antes de cada dose.</p>
+        <p className={l.lojaRotulo}>{rotulo}</p>
+        <h2 id="t-loja" className={l.lojaTitulo}>{titulo}</h2>
+        <p className={l.lojaSub}>{sub ?? "Valores da promoção de dezembro, para atendimento na clínica ou em casa. A enfermagem confere a caderneta antes de cada dose."}</p>
 
-        <div className={l.lojaGrade}>
-          <aside className={l.filtros} aria-label="Filtros">
+        <div className={l.lojaGrade} style={semFiltros ? { gridTemplateColumns: "1fr" } : undefined}>
+          {!semFiltros && <aside className={l.filtros} aria-label="Filtros">
             <label className={l.busca}>
               <span className={l.oculto}>Buscar vacina</span>
               <input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Busque pelo nome da vacina…" />
             </label>
+            {!semIdade && <>
             <p className={l.filtroTitulo}>Para quem</p>
             <div className={l.chips}>
               <button className={idade === "todas" ? l.chipAtivo : l.chip} onClick={() => setIdade("todas")}>Todas</button>
@@ -184,6 +191,7 @@ export function Catalogo() {
                 <button key={i.id} className={idade === i.id ? l.chipAtivo : l.chip} onClick={() => setIdade(i.id)}>{i.nome}</button>
               ))}
             </div>
+            </>}
             <p className={l.filtroTitulo}>Tipo</p>
             <div className={l.chips}>
               <button className={tipo === "todas" ? l.chipAtivo : l.chip} onClick={() => setTipo("todas")}>Tudo</button>
@@ -193,7 +201,7 @@ export function Catalogo() {
             </div>
             <p className={l.filtroNota}>Pix ou cartão. Atendimento em São Luís, São José de Ribamar e Paço do Lumiar.</p>
             <VideoGiratorio />
-          </aside>
+          </aside>}
 
           <div>
             <p className={l.contagem}>{lista.length} {lista.length === 1 ? "opção" : "opções"}</p>
@@ -214,17 +222,17 @@ export function Catalogo() {
   );
 }
 
-function textoWhats(itens: ItemCarrinhoVacina[], paciente?: string) {
+function textoWhats(itens: ItemCarrinhoVacina[], paciente?: string, origem = ORIGEM_PADRAO) {
   const linhas = itens.map((it) => {
     const i = itemPorId(it.id);
     return i ? `• ${it.qtd > 1 ? `${it.qtd}x ` : ""}${i.nome} (${reais(i.preco * it.qtd)})` : "";
   }).filter(Boolean);
   const t = totalDe(itens);
-  return `Olá! Montei meu carrinho na loja de vacinas do site e quero agendar${paciente ? ` para ${paciente}` : ""}:\n${linhas.join("\n")}\nTotal: ${reais(t)} no cartão ou ${reais(avista(t))} à vista (10% de desconto)`;
+  return `Olá! Montei meu carrinho na ${origem.nome} do site e quero agendar${paciente ? ` para ${paciente}` : ""}:\n${linhas.join("\n")}\nTotal: ${reais(t)} no cartão ou ${reais(avista(t))} à vista (10% de desconto)`;
 }
 
 function Gaveta({ onFechar, pagamentoOnline }: { onFechar: () => void; pagamentoOnline: boolean | null }) {
-  const { itens, mudar, tirar, limpar } = useLoja();
+  const { itens, mudar, tirar, limpar, origem } = useLoja();
   const [etapa, setEtapa] = useState<"itens" | "dados">("itens");
   const [nome, setNome] = useState("");
   const [tel, setTel] = useState("");
@@ -308,10 +316,10 @@ function Gaveta({ onFechar, pagamentoOnline }: { onFechar: () => void; pagamento
             {pagamentoOnline ? (
               <>
                 <button className={l.botaoPrincipal} onClick={() => setEtapa("dados")}>Comprar e agendar</button>
-                <LinkWhatsOrigem mensagem={textoWhats(itens)} slug={SLUG} nomeCampanha="Loja de vacinas: carrinho no WhatsApp" className={l.botaoContorno}>Prefiro fechar com a Enfermagem</LinkWhatsOrigem>
+                <LinkWhatsOrigem mensagem={textoWhats(itens, undefined, origem)} slug={origem.slug} nomeCampanha={`${origem.nome}: carrinho no WhatsApp`} className={l.botaoContorno}>Prefiro fechar com a Enfermagem</LinkWhatsOrigem>
               </>
             ) : (
-              <LinkWhatsOrigem mensagem={textoWhats(itens)} slug={SLUG} nomeCampanha="Loja de vacinas: carrinho no WhatsApp" className={l.botaoPrincipal}>Agendar com a Enfermagem</LinkWhatsOrigem>
+              <LinkWhatsOrigem mensagem={textoWhats(itens, undefined, origem)} slug={origem.slug} nomeCampanha={`${origem.nome}: carrinho no WhatsApp`} className={l.botaoPrincipal}>Agendar com a Enfermagem</LinkWhatsOrigem>
             )}
             <p className={l.gavetaNota}>{pagamentoOnline ? "Pagamento seguro: Pix ou cartão. Depois a enfermagem marca o dia e o horário com você." : "A enfermagem recebe o seu carrinho no WhatsApp, confere a caderneta, marca o dia e envia o pagamento."}</p>
           </>

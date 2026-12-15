@@ -27,6 +27,8 @@ const PAGINAS_COM_BARRA = [
   "revista-pacote-mensal", "revista-plano-mensal",
   // 14/12: páginas dos anúncios (sem preço). No celular o balão cobria o botão da barra.
   "plano-vacinal-bebe", "plano-mensal-bebe",
+  // 15/12: landing Saúde da Mulher (barra fixa própria).
+  "saude-da-mulher",
 ];
 
 function destino(caminho: string) {
