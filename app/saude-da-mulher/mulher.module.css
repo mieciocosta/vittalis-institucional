@@ -275,3 +275,58 @@
   .tabAcao::before { display: none; }
   .tabAcao > * { width: 100%; justify-content: center; }
 }
+
+/* ═══ Sem emoji, tudo premium e botões flutuantes (15/12, "não gosto de emojis, quero algo premium e botões flutuantes") ═══ */
+.premium :global(:is([class$="__fasesGrade"], [class*="__fasesGrade "])) { gap: 20px !important; padding: 10px 0 18px; }
+.premium :global(:is([class$="__faseAtalho"], [class*="__faseAtalho "])) {
+  position: relative; padding: 20px 52px 20px 20px !important; gap: 16px !important; border-radius: 22px !important;
+  background: #fff !important; border: 1px solid rgba(184, 149, 90, .45) !important;
+  box-shadow: 0 1px 0 #fff inset, 0 28px 50px -26px rgba(13, 75, 88, .55), 0 10px 20px -14px rgba(13, 75, 88, .25) !important;
+  animation: vhFlutuar 5.5s ease-in-out infinite; transition: transform .25s, box-shadow .25s, border-color .25s !important;
+}
+.premium :global(:is([class$="__faseAtalho"], [class*="__faseAtalho "])):nth-child(2) { animation-delay: -1.8s; }
+.premium :global(:is([class$="__faseAtalho"], [class*="__faseAtalho "])):nth-child(3) { animation-delay: -3.6s; }
+.premium :global(:is([class$="__faseAtalho"], [class*="__faseAtalho "])):hover { animation-play-state: paused; transform: translateY(-8px) !important; border-color: #b8955a !important; box-shadow: 0 40px 60px -28px rgba(13, 75, 88, .6), 0 0 0 1px rgba(184, 149, 90, .35) !important; }
+.premium :global(:is([class$="__faseAtalho"], [class*="__faseAtalho "]))::after {
+  content: ""; position: absolute; right: 18px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%;
+  background: #0d4b58 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2c79a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.premium :global(:is([class$="__faseAtalhoIcone"], [class*="__faseAtalhoIcone "])) {
+  width: 54px !important; height: 54px !important; border-radius: 50% !important; font-size: 21px !important;
+  font-family: var(--font-display), Georgia, serif; font-weight: 600; color: #e2c79a !important; letter-spacing: .02em;
+  background: radial-gradient(circle at 30% 25%, #1a6b78, #0d4b58 70%) !important;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px #b8955a, 0 10px 18px -8px rgba(13, 75, 88, .6) !important;
+}
+.premium :global(:is([class$="__faseAtalhoTexto"], [class*="__faseAtalhoTexto "])) strong { font-family: var(--font-display), Georgia, serif; font-size: 21px; font-weight: 600; color: #0d4b58; }
+.premium :global(:is([class$="__faseAtalhoTexto"], [class*="__faseAtalhoTexto "])) small { color: #8a7346; letter-spacing: .02em; }
+/* Lista de vacinas: fio dourado no lugar do ✓ */
+.premium :global(:is([class$="__vacinas"], [class*="__vacinas "])) li::before { content: "" !important; width: 12px; height: 2px; top: 20px !important; border-radius: 2px; background: linear-gradient(90deg, #e2c79a, #b8955a); }
+@keyframes vhFlutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .premium :global(:is([class$="__faseAtalho"], [class*="__faseAtalho "])) { animation: none; } }
+@media (max-width: 760px) {
+  .premium :global(:is([class$="__faseAtalho"], [class*="__faseAtalho "])) { padding: 14px 44px 14px 14px !important; }
+  .premium :global(:is([class$="__faseAtalhoIcone"], [class*="__faseAtalhoIcone "])) { width: 44px !important; height: 44px !important; font-size: 17px !important; }
+  .premium :global(:is([class$="__faseAtalhoTexto"], [class*="__faseAtalhoTexto "])) strong { font-size: 18px; }
+}
+
+/* 01 História: foto de capa da Vittalis em casa + detalhe da clínica (15/12, "quero outra imagem, melhor que a revista do plano vacinal") */
+.historiaFoto { padding: 0 0 70px 0; }
+.historiaFoto .historiaImg { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 934; border-radius: 28px; border: 5px solid #fff; box-shadow: 0 0 0 1.5px #b8955a, 0 40px 70px -30px rgba(13, 75, 88, .6); }
+.historiaFoto .historiaMini { position: absolute; right: -18px; bottom: 0; width: 48%; height: auto; aspect-ratio: 1400 / 933; border-radius: 20px; border: 5px solid #fff; box-shadow: 0 0 0 1.5px #b8955a, 0 30px 50px -20px rgba(13, 75, 88, .65); animation: vhFlutuar 6s ease-in-out infinite; }
+.historiaSelo { bottom: 40px; left: -16px; z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .historiaFoto .historiaMini { animation: none; } }
+@media (max-width: 900px) { .historiaFoto .historiaMini { right: 0; } .historiaSelo { left: 6px; } }
+@media (max-width: 760px) {
+  .premium :global(:is([class$="__fasesGrade"], [class*="__fasesGrade "])) { grid-template-columns: 1fr !important; gap: 14px !important; }
+}
+
+/* Sem numeração, títulos centralizados (15/12, "não está alinhado o texto e nem preciso de numeração") */
+.cap.cap { display: block; text-align: center; border-bottom: 0; padding-bottom: 0; margin: 0 auto 40px; max-width: 760px; }
+.cap::before { content: ""; display: block; width: 56px; height: 2px; margin: 0 auto 18px; background: linear-gradient(90deg, #e2c79a, #b8955a); border-radius: 2px; }
+.cap .capSub { margin: 10px auto 0; }
+.sumario a { justify-content: center; text-align: center; }
+.premium :global(:is([class$="__faseAtalho"], [class*="__faseAtalho "])) { padding: 22px 56px 22px 24px !important; border-top: 3px solid #b8955a !important; }
+.premium :global(:is([class$="__faseAtalho"], [class*="__faseAtalho "])) > :first-child { text-align: left; }
+@media (min-width: 761px) {
+  .premium :global(:is([class$="__fasesGrade"], [class*="__fasesGrade "])) { grid-template-columns: repeat(3, minmax(0, 320px)) !important; justify-content: center !important; max-width: none !important; }
+}

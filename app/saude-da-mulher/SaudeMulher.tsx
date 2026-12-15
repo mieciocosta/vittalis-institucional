@@ -32,7 +32,7 @@ const FASES: Fase[] = [
   {
     id: "adulta",
     rotulo: "Mulher adulta",
-    icone: "🌸",
+    icone: "I",
     titulo: "Proteção em dia, do trabalho à família",
     faixa: "De 20 a 49 anos",
     texto: "A maioria das mulheres adultas tem alguma vacina atrasada desde a adolescência. O HPV previne cânceres, a dTpa e as hepatites precisam de reforço e a gripe protege você e quem mora com você, todo ano.",
@@ -59,7 +59,7 @@ const FASES: Fase[] = [
   {
     id: "gestante",
     rotulo: "Gestante",
-    icone: "🤰",
+    icone: "II",
     titulo: "Proteja você e o bebê desde a barriga",
     faixa: "Quem planeja engravidar e gestantes",
     texto: "Algumas vacinas precisam ser feitas antes de engravidar, outras durante a gestação. Os anticorpos passam para o bebê e protegem nos primeiros meses, antes de ele poder ser vacinado.",
@@ -91,7 +91,7 @@ const FASES: Fase[] = [
   {
     id: "50mais",
     rotulo: "Mulher 50+",
-    icone: "🌷",
+    icone: "III",
     titulo: "Mais saúde para viver bem cada fase",
     faixa: "A partir dos 50 anos",
     texto: "Com o passar dos anos, a imunidade natural diminui. O herpes zóster, a pneumonia e a gripe ficam mais perigosos, e as vacinas certas evitam internações e muita dor.",
@@ -176,14 +176,11 @@ const CAPITULOS = [
   { num: "05", id: "precos", titulo: "Tabela de preços" },
 ];
 
-function Capitulo({ num, titulo, sub, claro = false }: { num: string; titulo: React.ReactNode; sub?: string; claro?: boolean }) {
+function Capitulo({ titulo, sub, claro = false }: { num: string; titulo: React.ReactNode; sub?: string; claro?: boolean }) {
   return (
     <header className={`${m.cap} ${claro ? m.capClaro : ""}`}>
-      <span className={m.capNum} aria-hidden>{num}</span>
-      <div>
-        <h2 className={m.capTitulo}>{titulo}</h2>
-        {sub && <p className={m.capSub}>{sub}</p>}
-      </div>
+      <h2 className={m.capTitulo}>{titulo}</h2>
+      {sub && <p className={m.capSub}>{sub}</p>}
     </header>
   );
 }
@@ -194,7 +191,7 @@ function Sumario() {
       <p className={m.sumarioRotulo}>Nesta edição</p>
       <ol>
         {CAPITULOS.map((c) => (
-          <li key={c.id}><a href={`#${c.id}`}><b>{c.num}</b><span>{c.titulo}</span></a></li>
+          <li key={c.id}><a href={`#${c.id}`}><span>{c.titulo}</span></a></li>
         ))}
       </ol>
     </nav>
@@ -215,7 +212,8 @@ function Historia() {
         <Capitulo num="01" titulo={<span id="t-historia">Nossa história</span>} sub="Desde 2019, vacinação com carinho e excelência em São Luís." />
         <div className={m.historiaGrade}>
           <figure className={m.historiaFoto}>
-            <Image src="/images/campanhas/recepcao-vittalis.webp" alt="Recepção da clínica Vittalis Saúde em São Luís" width={1280} height={961} sizes="(max-width: 900px) 100vw, 520px" />
+            <img className={m.historiaImg} src="/images/otim/vac_casa.webp" alt="Enfermeira da Vittalis vacinando uma mulher no conforto da casa dela" width={1400} height={934} loading="lazy" />
+            <img className={m.historiaMini} src="/images/otim/vac_enfermeira.webp" alt="Enfermeira da Vittalis preparando a vacina na clínica" width={1400} height={933} loading="lazy" />
             <span className={m.historiaSelo}><small>desde</small><b>2019</b><small>São Luís</small></span>
           </figure>
           <div className={m.historiaTexto}>
@@ -225,7 +223,7 @@ function Historia() {
         </div>
         <ul className={m.historiaNumeros}>
           <li><b>2019</b><span>cuidando das famílias de São Luís</span></li>
-          <li><b>4,9 ★</b><span>a nota que nossas clientes dão no Google</span></li>
+          <li><b>4,9</b><span>a nota que nossas clientes dão no Google</span></li>
           <li><b>2</b><span>vacinadoras juntas: mais rápido e com menos dor</span></li>
           <li><b>Em casa</b><span>ou na clínica, no seu horário</span></li>
         </ul>
@@ -384,7 +382,6 @@ export function SaudeMulher() {
           <div className={s.fasesGrade}>
             {FASES.map((f) => (
               <a key={f.id} href={`#${f.id}`} className={s.faseAtalho}>
-                <span className={s.faseAtalhoIcone} aria-hidden>{f.icone}</span>
                 <span className={s.faseAtalhoTexto}><strong>{f.rotulo}</strong><small>{f.faixa}</small></span>
               </a>
             ))}

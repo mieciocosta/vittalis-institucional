@@ -99,7 +99,7 @@ export function WhatsFlutuante() {
       {balao && !fechado && (
         <div className={s.balao} role="status">
           <button type="button" className={s.fechar} onClick={fecharBalao} aria-label="Fechar">×</button>
-          <strong>👋 Olá! Posso te ajudar?</strong>
+          <strong>Olá! Posso te ajudar?</strong>
           <span>A equipe da Vittalis responde no WhatsApp e já agenda pra você.</span>
         </div>
       )}
