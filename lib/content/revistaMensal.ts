@@ -28,6 +28,10 @@ export type MesMensal = {
   combo?: { avista: number; credito?: number; parcelas?: number; texto: string; bonus: string };
   /** Valor com desconto do mês, quando o master ditar (senão vale DESCONTO_MES). */
   desconto?: number;
+  /** Valor com desconto no crédito, quando o master ditar (senão à vista + CREDITO_A_MAIS). */
+  credito?: number;
+  /** Em até quantas vezes sem juros no crédito. */
+  parcelas?: number;
   /** Valor normal ditado (senão é a soma das vacinas à vista). */
   normal?: number;
   /** Observação curta embaixo do preço. */
@@ -37,11 +41,18 @@ export type MesMensal = {
 /** 11/12, pedido do master: "sempre valor normal e valor com desconto". Nos meses sem combo
  *  ditado, o desconto é de 10% sobre a soma das vacinas à vista (o mesmo % do "à vista" do plano). */
 export const DESCONTO_MES = 0.1;
+/** 15/12, pedido do master: "nos valores com desconto sempre tem o valor à vista e o valor no crédito.
+ *  O valor no crédito sempre aumenta, dependendo da vacina, R$ 100" (Hepatite B, R$ 50). Onde ele não
+ *  ditou: R$ 100 a mais a partir de R$ 500 à vista, R$ 50 abaixo disso. */
+export function creditoAMais(avista: number) { return avista >= 500 ? 100 : 50; }
 export function valoresDoMes(m: MesMensal) {
   const base = m.itens.filter((i) => !i.opcional);
   const normal = m.normal ?? base.reduce((a, i) => a + i.avista, 0);
   const comDesconto = m.combo?.avista ?? m.desconto ?? Math.round(normal * (1 - DESCONTO_MES));
-  return { normal, comDesconto };
+  // sem valor ditado, o crédito nunca passa do valor normal riscado
+  const credito = m.combo?.credito ?? m.credito ?? Math.min(comDesconto + creditoAMais(comDesconto), normal);
+  const parcelas = m.combo?.parcelas ?? m.parcelas;
+  return { normal, comDesconto, credito, parcelas };
 }
 
 const HEXA: ItemMensal = { nome: "Hexa acelular", avista: 480, credito: 490 };
@@ -63,18 +74,25 @@ export const MESES_MENSAL: MesMensal[] = [
     mes: "Ao nascer",
     titulo: "As primeiras vacinas",
     itens: [
-      { nome: "BCG + Hepatite B", avista: 250, credito: 280 },
+      { nome: "BCG + Hepatite B", avista: 250, credito: 300 },
     ],
+    // 15/12, pedido do master: valor normal R$ 350 riscado; R$ 250 à vista ou R$ 300 no crédito.
+    normal: 350,
+    desconto: 250,
+    credito: 300,
   },
   // 11/12, pedido do master: "os pais contratam só o anticorpo, deixa ele sozinho" (cartão próprio, logo depois do Ao nascer).
   {
     id: "vsr",
     mes: "Anticorpo VSR",
     titulo: "Proteção contra a bronquiolite",
-    itens: [{ nome: "Anticorpo contra o VSR (nirsevimabe)", avista: 3800, credito: 3990 }],
-    normal: 3990,
-    desconto: 3800,
-    nota: "No crédito em até 10x sem juros. Pode ser contratado sozinho, sem as vacinas do mês.",
+    // 15/12, pedido do master: valor normal R$ 4.500 riscado; R$ 3.890 à vista ou R$ 3.990 no crédito em até 10x.
+    itens: [{ nome: "Anticorpo contra o VSR (nirsevimabe)", avista: 3890, credito: 3990 }],
+    normal: 4500,
+    desconto: 3890,
+    credito: 3990,
+    parcelas: 10,
+    nota: "Pode ser contratado sozinho, sem as vacinas do mês.",
   },
   { id: "2m", mes: "2 meses", titulo: "O mês das três proteções", itens: [HEXA, PNEUMO20, ROTA], combo: { avista: 1100, credito: 1190, parcelas: 6, texto: "As três juntas, no combo", bonus: BONUS } },
   { id: "3m", mes: "3 meses", titulo: "As meningites", itens: [MENB, ACWY], combo: { avista: 1100, credito: 1190, parcelas: 6, texto: "As duas juntas, no combo", bonus: BONUS } },

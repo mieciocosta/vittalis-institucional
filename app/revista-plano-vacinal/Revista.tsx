@@ -1156,7 +1156,7 @@ function nomesDoGuia(nome: string): string[] {
 function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: { foto: string; cor: string; claro: string }; slug: string; nomeRev: string }) {
   const foto = `/images/revista/mensal/${estilo.foto}.webp?v=6`; // ?v muda a cada troca de foto (o cache do celular guardava a antiga)
   const num = m.mes.match(/\d+/)?.[0];
-  const { normal, comDesconto } = valoresDoMes(m);
+  const { normal, comDesconto, credito, parcelas } = valoresDoMes(m);
   const base = m.itens.filter((i) => !i.opcional);
   const extra = m.itens.filter((i) => i.opcional);
   return (
@@ -1198,15 +1198,13 @@ function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: 
               <span>{m.combo ? "Combo à vista" : "À vista"}</span>
               <strong>{reais(comDesconto)}</strong>
             </div>
-            {/* 15/12, pedido do master: no combo, o crédito em até 6x sem juros */}
-            {m.combo?.credito && (
-              <div className={r.pvLinhaPreco} style={{ marginTop: 6 }}>
-                <span>No crédito</span>
-                <strong style={{ fontSize: "1.15em" }}>{reais(m.combo.credito)}</strong>
-              </div>
-            )}
-            {m.combo?.credito && m.combo.parcelas && (
-              <p className={r.pvOrcDe} style={{ marginTop: 4 }}>em até {m.combo.parcelas}x de {reais(m.combo.credito / m.combo.parcelas)} sem juros</p>
+            {/* 15/12, pedido do master: todo mês com o valor à vista e o valor no crédito */}
+            <div className={r.pvLinhaPreco} style={{ marginTop: 6 }}>
+              <span>No crédito</span>
+              <strong style={{ fontSize: "1.15em" }}>{reais(credito)}</strong>
+            </div>
+            {parcelas && (
+              <p className={r.pvOrcDe} style={{ marginTop: 4 }}>em até {parcelas}x de {reais(credito / parcelas)} sem juros</p>
             )}
           </div>
           {m.combo && <div className={r.pvEcoSimples}><p className={r.pvEcoPct}>🏠 {m.combo.bonus}</p></div>}

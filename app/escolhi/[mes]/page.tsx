@@ -22,10 +22,10 @@ export async function generateMetadata({ params }: { params: Promise<{ mes: stri
   const { mes } = await params;
   const m = MESES_MENSAL.find((x) => x.id === mes);
   if (!m) return {};
-  const { comDesconto } = valoresDoMes(m);
+  const { comDesconto, credito } = valoresDoMes(m);
   const titulo = `Plano Mensal · ${m.mes}: ${m.titulo}`;
-  const descricao = `${m.itens.filter((i) => !i.opcional).map((i) => i.nome.replace(/\s*\(.*\)/, "")).join(", ")}. ${reais(comDesconto)} à vista${m.combo?.credito ? ` ou ${reais(m.combo.credito)} no crédito` : ""}.`;
-  const imagem = `${SITE_URL}/images/revista/escolhi/${m.id}.jpg?v=1`;
+  const descricao = `${m.itens.filter((i) => !i.opcional).map((i) => i.nome.replace(/\s*\(.*\)/, "")).join(", ")}. ${reais(comDesconto)} à vista ou ${reais(credito)} no crédito.`;
+  const imagem = `${SITE_URL}/images/revista/escolhi/${m.id}.jpg?v=2`;
   return {
     title: `${titulo} | Vittalis Saúde`,
     description: descricao,
