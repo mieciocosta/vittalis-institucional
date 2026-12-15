@@ -6,6 +6,7 @@ import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { VideoVacina } from "../vacinas/VideoVacina";
 import { Flutuantes } from "../vacinas/Flutuantes";
 import { BotaoCarrinho, Catalogo, LojaProvider, PrecoAdicionar } from "../vacinas/Loja";
+import { CapaDepoimento } from "./CapaDepoimento";
 import { ConviteWhats, TitulosParaWhats } from "../_landing-vacinas/WhatsExtras";
 import s from "../vacinas/vacinas.module.css";
 import m from "./mulher.module.css";
@@ -197,10 +198,7 @@ export function SaudeMulher() {
               <a href="#combos" className={s.capaBotaoClaro}>Ver combos e preços</a>
             </div>
           </div>
-          <div className={s.capaVideo}>
-            <video src="/videos/vacinacao-loop.mp4" poster="/videos/vacinacao-loop.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Momentos de vacinação na clínica Vittalis" />
-            <span>Na Vittalis</span>
-          </div>
+          <CapaDepoimento />
         </section>
 
         <nav id="fases" className={s.fasesNav} aria-label="Escolha a sua fase">
