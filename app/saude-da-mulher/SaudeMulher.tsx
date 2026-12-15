@@ -185,7 +185,7 @@ export function SaudeMulher() {
       <main>
         <section className={s.capa} aria-labelledby="titulo-capa">
           <div className={s.capaFoto}>
-            <Image src="/images/otim/vac_casa.webp" alt="Mulher sorrindo recebendo a vacina em casa com a enfermeira da Vittalis" fill priority sizes="100vw" className={s.capaFundo} />
+            <Image src="/images/otim/vac_gestante.webp" alt="Mulher sorrindo ao receber a vacina na clínica Vittalis" fill priority sizes="100vw" className={s.capaFundo} />
             <div className={s.capaVeu} />
           </div>
           <div className={s.capaConteudo}>
