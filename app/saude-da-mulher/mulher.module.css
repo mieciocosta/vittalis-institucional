@@ -32,17 +32,21 @@
 .celularProximo { right: 10px; background: rgba(255, 255, 255, .92); color: #0d4b58; font-size: 22px; line-height: 1; }
 
 @media (min-width: 1200px) {
-  /* Computador (15/12, pedido do master: "só 3 mulheres... expansão maior da imagem" e "o celular do
-     lado direito, sem tampar a ponta"): a foto das 3 vai inteira à esquerda, na altura toda da tela;
-     o texto fica à direita, no petróleo, e o celular dos vídeos fica na coluna do texto, fora da foto. */
-  .hero { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; padding: 0; min-height: 0; }
-  .heroFoto { width: min(60vw, calc((100vh - 62px) * 1242 / 941)); }
-  .heroImg { aspect-ratio: 1242 / 941; }
-  .heroFade { background: linear-gradient(270deg, #0a3a45 0%, rgba(10, 58, 69, 0) 2.5%); }
-  .heroTexto { padding: 40px calc(clamp(130px, 9vw, 170px) + 56px) 40px clamp(28px, 3vw, 56px); max-width: 760px; }
-  .heroTitulo.heroTitulo { font-size: clamp(40px, 3.6vw, 66px); line-height: 1.05; margin: 18px 0 14px; }
-  .heroChecks { grid-template-columns: 1fr 1fr; }
-  .celular { right: clamp(20px, 2vw, 40px); bottom: 124px; width: clamp(130px, 9vw, 170px); }
+  /* Computador (15/12, pedido do master: "quero essa imagem de ponta a ponta e na parte de baixo:
+     Saúde da Mulher"): a foto das 3 vai de ponta a ponta e na altura da tela; o enquadramento mostra
+     as 3 inteiras de cabeça e tronco (o que sai é parede de cima e o pé da foto), e o título fica
+     embaixo, sobre o degradê. O celular dos vídeos fica no canto direito, acima do WhatsApp. */
+  .hero { display: block; padding: 0; height: calc(100vh - 62px); min-height: 600px; max-height: calc(100vw * 941 / 1242); }
+  .heroFoto { position: absolute; inset: 0; width: 100%; }
+  .heroImg { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center 22%; }
+  .heroFade { background: linear-gradient(0deg, rgba(7, 47, 57, .94) 0%, rgba(7, 47, 57, .7) 24%, rgba(7, 47, 57, 0) 48%); }
+  .heroTexto { position: absolute; left: 0; right: 0; bottom: clamp(24px, 4vh, 56px); margin: 0 auto; width: min(960px, 72vw); text-align: center; }
+  .heroSelo { display: none; }
+  .heroTitulo.heroTitulo { font-size: clamp(64px, 10vh, 120px); line-height: 1; margin: 0 0 10px; text-shadow: 0 4px 30px rgba(0, 0, 0, .35); }
+  .heroLinha { max-width: 720px; margin: 0 auto 20px; text-shadow: 0 2px 12px rgba(0, 0, 0, .4); }
+  .heroChecks { display: none; }
+  .heroAcoes { justify-content: center; }
+  .celular { right: clamp(20px, 2vw, 40px); bottom: 124px; width: clamp(120px, 8vw, 150px); }
 }
 @media (max-width: 1199px) {
   .hero { padding: 62px 0 40px; }

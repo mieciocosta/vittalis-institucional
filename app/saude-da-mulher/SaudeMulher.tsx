@@ -193,8 +193,8 @@ export function SaudeMulher() {
           </div>
           <div className={m.heroTexto}>
             <span className={m.heroSelo}>Saúde da Mulher · Vittalis Saúde</span>
-            <h1 id="titulo-capa" className={m.heroTitulo}>Cuidado completo para a sua saúde <em className={m.inline}>em todas as fases da vida.</em></h1>
-            <p className={m.heroLinha}>Cuidamos de todas as fases da sua vida por meio da vacinação: da mulher adulta à gestante e à mulher 50+, na clínica ou no conforto da sua casa.</p>
+            <h1 id="titulo-capa" className={m.heroTitulo}>Saúde da <em className={m.inline}>Mulher</em></h1>
+            <p className={m.heroLinha}>Cuidado completo para a sua saúde em todas as fases da vida. Cuidamos de você por meio da vacinação, na clínica ou no conforto da sua casa.</p>
             <ul className={m.heroChecks}>
               <li>2 vacinadoras, menos dor</li>
               <li>Em casa ou na clínica</li>
