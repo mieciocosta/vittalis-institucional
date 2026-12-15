@@ -183,10 +183,10 @@ export function SaudeMulher() {
       </header>
 
       <main>
-        <section className={s.capa} aria-labelledby="titulo-capa">
-          <div className={s.capaFoto}>
-            <Image src="/images/otim/vac_gestante.webp" alt="Mulher sorrindo ao receber a vacina na clínica Vittalis" fill priority sizes="100vw" className={s.capaFundo} />
-            <div className={s.capaVeu} />
+        <section className={`${s.capa} ${m.capa}`} aria-labelledby="titulo-capa">
+          <div className={`${s.capaFoto} ${m.capaFoto}`}>
+            <Image src="/images/otim/vac_casa.webp" alt="Mulher sorrindo ao receber a vacina em casa com a enfermeira da Vittalis" fill priority sizes="100vw" className={`${s.capaFundo} ${m.capaFundo}`} />
+            <div className={`${s.capaVeu} ${m.capaVeu}`} />
           </div>
           <div className={s.capaConteudo}>
             <span className={s.capaSelo}>4,9 no Google · Vacinação particular em São Luís</span>

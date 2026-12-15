@@ -5,3 +5,32 @@
 .depo.depo { width: 190px; }
 .depo.depo > span.depoRotulo { left: 10px; right: 10px; bottom: auto; top: 10px; text-align: center; font-size: 11px; color: #fff; }
 .depoSom { position: absolute; left: 10px; right: 10px; bottom: 10px; border: 0; border-radius: 999px; padding: 9px 10px; background: rgba(255,255,255,.95); color: #0d4b58; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+/* Capa (15/12, pedido do master: "uma mulher bonita em casa sendo vacinada", sem cortar ninguém).
+   No computador a foto ocupa a direita inteira, de ponta a ponta, e o texto fica na faixa
+   petróleo da esquerda: o texto não cobre a enfermeira e as duas aparecem inteiras. */
+@media (min-width: 1000px) {
+  .capa.capa { min-height: min(80vh, 680px); }
+  .capaFoto.capaFoto { left: 42%; }
+  .capa.capa > div:nth-child(2) { max-width: min(560px, calc(42vw - max(20px, (100vw - 1180px) / 2) - 24px)); }
+  .depo.depo { right: auto; left: calc(42% + 14px); bottom: 26px; width: 132px; z-index: 2; }
+  .capaFundo.capaFundo { object-position: center 22%; filter: brightness(1.06) saturate(1.05); }
+  .capaVeu.capaVeu { inset: 0; background: linear-gradient(90deg, #0a3a45 0%, rgba(10, 58, 69, 0) 7%), linear-gradient(0deg, rgba(6, 46, 56, .28) 0%, rgba(6, 46, 56, 0) 30%); }
+  .capa.capa { background: linear-gradient(90deg, #072f39 0%, #0a3a45 42%); }
+}
+/* Até 1279 px (notebook pequeno, tablet e celular): a foto inteira em cima, o texto embaixo. */
+@media (max-width: 999px) {
+  .capa.capa { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding: 62px 0 36px; background: #0a3a45; }
+  .capaFoto.capaFoto { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 1400 / 934; border-radius: 0; }
+  .capaFundo.capaFundo { object-position: center; filter: none; }
+  .capaVeu.capaVeu { background: linear-gradient(180deg, rgba(10, 58, 69, 0) 70%, #0a3a45 100%); }
+  .capa.capa > div:nth-child(2) { max-width: 760px; padding: 26px max(16px, calc((100vw - 760px) / 2)) 0; margin: 0; }
+  .depo.depo { display: none; }
+}
+/* De 1000 a 1499 px a faixa fica alta demais pra foto de ponta a ponta sem cortar alguém:
+   a foto fica inteira, encostada na direita e centralizada na altura. */
+@media (min-width: 1000px) and (max-width: 1499px) {
+  .capaFoto.capaFoto { left: 44%; right: 0; top: 50%; bottom: auto; height: auto; aspect-ratio: 1400 / 934; transform: translateY(-50%); }
+  .capaFundo.capaFundo { object-position: center; }
+  .capa.capa > div:nth-child(2) { max-width: min(560px, calc(44vw - max(20px, (100vw - 1180px) / 2) - 24px)); }
+  .depo.depo { left: calc(44% + 14px); width: 118px; bottom: 22px; }
+}
