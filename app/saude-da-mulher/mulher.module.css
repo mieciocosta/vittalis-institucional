@@ -330,3 +330,26 @@
 @media (min-width: 761px) {
   .premium :global(:is([class$="__fasesGrade"], [class*="__fasesGrade "])) { grid-template-columns: repeat(3, minmax(0, 320px)) !important; justify-content: center !important; max-width: none !important; }
 }
+
+/* Nossa história no mesmo desenho das revistas do Plano Vacinal e do Plano Mensal (15/12, "quero que seja parecido com as das duas revistas") */
+.hsTopo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
+.hsColagem { position: relative; padding: 0 70px 90px 0; }
+.hsColagem::before { content: ""; position: absolute; left: -22px; top: -22px; width: 48%; height: 46%; border-left: 1px solid #c9a45a; border-top: 1px solid #c9a45a; }
+.hsFotoGrande { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1249; box-shadow: 0 40px 80px -36px rgba(13, 43, 58, .5); }
+.hsFotoPequena { position: absolute; right: 0; bottom: 0; width: 60%; height: auto; aspect-ratio: 1672 / 941; border: 8px solid #fbf9f5; box-shadow: 0 30px 60px -24px rgba(13, 43, 58, .5); }
+.hsSelo { position: absolute; left: -26px; bottom: 54px; width: 128px; height: 128px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 25%, #f3e4bf, #b8913f 75%); color: #0d2b3a; box-shadow: 0 18px 40px -12px rgba(120, 90, 30, .6); border: 3px solid #fbf9f5; z-index: 2; }
+.hsSelo b { font-family: var(--font-display), Georgia, serif; font-size: 40px; line-height: 1; font-weight: 600; }
+.hsSelo small { font-size: 10.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.hsEtiqueta { margin: 0 0 14px; font-size: 12.5px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: #b8955a; display: flex; align-items: center; gap: 12px; }
+.hsEtiqueta::before { content: ""; width: 36px; height: 1px; background: #b8955a; }
+.hsTitulo.hsTitulo { font-family: var(--font-display), Georgia, serif; font-weight: 600; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.06; color: #0d4b58; margin: 0 0 22px; }
+.hsTitulo em { font-style: italic; color: #b8955a; }
+.historia .historiaLead { font-family: var(--font-display), Georgia, serif; font-size: 21px; line-height: 1.5; color: #0d4b58; margin: 0 0 16px; }
+.historia .historiaLead::first-letter { float: left; font-size: 66px; line-height: .9; margin: 4px 10px 0 0; color: #b8955a; }
+@media (max-width: 900px) {
+  .hsTopo { grid-template-columns: 1fr; gap: 48px; }
+  .hsColagem { padding: 0 40px 70px 0; margin-left: 10px; }
+  .hsColagem::before { left: -10px; top: -10px; }
+  .hsSelo { left: -6px; bottom: 30px; width: 96px; height: 96px; }
+  .hsSelo b { font-size: 30px; }
+}

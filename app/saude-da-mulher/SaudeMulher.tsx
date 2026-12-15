@@ -209,16 +209,17 @@ function Historia() {
   return (
     <section id="historia" className={m.historia} aria-labelledby="t-historia">
       <div className={m.miolo}>
-        <Capitulo num="01" titulo={<span id="t-historia">Nossa história</span>} sub="Desde 2019, vacinação com carinho e excelência em São Luís." />
-        <div className={m.historiaGrade}>
-          <figure className={m.historiaFoto}>
-            <img className={m.historiaImg} src="/images/otim/vac_casa.webp" alt="Enfermeira da Vittalis vacinando uma mulher no conforto da casa dela" width={1400} height={934} loading="lazy" />
-            <img className={m.historiaMini} src="/images/otim/vac_enfermeira.webp" alt="Enfermeira da Vittalis preparando a vacina na clínica" width={1400} height={933} loading="lazy" />
-            <span className={m.historiaSelo}><small>desde</small><b>2019</b><small>São Luís</small></span>
-          </figure>
-          <div className={m.historiaTexto}>
+        <div className={m.hsTopo}>
+          <div className={m.hsColagem}>
+            <img className={m.hsFotoGrande} src="/images/revista/historia.webp" alt="Família sendo recebida na recepção da Vittalis Saúde" loading="lazy" width={1000} height={1249} />
+            <img className={m.hsFotoPequena} src="/images/otim/mulher_adulta.webp" alt="Três mulheres sorrindo juntas" loading="lazy" width={1672} height={941} />
+            <span className={m.hsSelo}><small>desde</small><b>2019</b><small>São Luís</small></span>
+          </div>
+          <div>
+            <p className={m.hsEtiqueta}>Nossa história</p>
+            <h2 id="t-historia" className={m.hsTitulo}>Desde 2019, vacinação com <em>carinho</em> e excelência</h2>
             <p className={m.historiaLead}>{HISTORIA_MULHER[0]}</p>
-            {HISTORIA_MULHER.slice(1).map((x) => <p key={x.slice(0, 24)}>{x}</p>)}
+            <div className={m.historiaTexto}>{HISTORIA_MULHER.slice(1).map((x) => <p key={x.slice(0, 24)}>{x}</p>)}</div>
           </div>
         </div>
         <ul className={m.historiaNumeros}>
