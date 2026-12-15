@@ -182,12 +182,12 @@ export function SaudeMulher() {
       </header>
 
       <main>
-        <section className={`${s.capa} ${m.capa}`} aria-labelledby="titulo-capa">
-          <div className={`${s.capaFoto} ${m.capaFoto}`}>
-            <Image src="/images/otim/vac_casa.webp" alt="Mulher sorrindo recebendo a vacina em casa com a enfermeira da Vittalis" fill priority sizes="(max-width: 760px) 100vw, 640px" className={`${s.capaFundo} ${m.capaFundo}`} />
-            <div className={`${s.capaVeu} ${m.capaVeu}`} />
+        <section className={s.capa} aria-labelledby="titulo-capa">
+          <div className={s.capaFoto}>
+            <Image src="/images/otim/vac_casa.webp" alt="Mulher sorrindo recebendo a vacina em casa com a enfermeira da Vittalis" fill priority sizes="100vw" className={s.capaFundo} />
+            <div className={s.capaVeu} />
           </div>
-          <div className={`${s.capaConteudo} ${m.capaConteudo}`}>
+          <div className={s.capaConteudo}>
             <span className={s.capaSelo}>4,9 no Google · Vacinação particular em São Luís</span>
             <h1 id="titulo-capa" className={s.capaTitulo}>Saúde da<br /><em className={m.inline}>Mulher</em></h1>
             <p className={s.capaLinha}>As vacinas de cada fase da sua vida, na clínica ou na sua casa, com <strong>2 vacinadoras</strong>.</p>
@@ -197,7 +197,7 @@ export function SaudeMulher() {
               <a href="#combos" className={s.capaBotaoClaro}>Ver combos e preços</a>
             </div>
           </div>
-          <div className={`${s.capaVideo} ${m.capaVideo}`}>
+          <div className={s.capaVideo}>
             <video src="/videos/vacinacao-loop.mp4" poster="/videos/vacinacao-loop.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Momentos de vacinação na clínica Vittalis" />
             <span>Na Vittalis</span>
           </div>
