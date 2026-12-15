@@ -3,8 +3,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
+import { trackCampanha } from "@/lib/analytics";
+import { capturarUtms } from "@/lib/campanhas/utm";
+import { comOrigem } from "@/lib/campanhas/origem";
+import { registrarCliquePlanilha } from "@/lib/planilha";
 import { BRAND } from "@/lib/brand";
-import { ENDERECO, WHATSAPP_EXIBICAO } from "@/lib/config/contato";
+import { ENDERECO, WHATSAPP_EXIBICAO, linkWhatsApp } from "@/lib/config/contato";
 import {
   AMPLIACAO, BENEFICIOS, BRINCO, FAQ, GEL, HISTORIA, PLANOS,
   type ItemCarrinho, type Opcao, type Plano,
@@ -201,6 +205,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
           (08/12, pedido do master: "o mesmo celular iria descendo"). */}
       <CelularFlutuante />
       <ConviteWhats slug={slug} produto={produto} mensal={mensal} />
+      <TitulosParaWhats slug={slug} produto={produto} />
       <GuiaVacina />
 
       {/* ── 01 · NOSSA HISTÓRIA, com as famílias que cuidamos ── */}
@@ -1001,6 +1006,33 @@ function VideoFundo({ src, poster }: { src: string; poster: string }) {
  *  quando a pessoa desce um terço da página (ou fica 25 s nela), sobe um convite com o botão verde do
  *  WhatsApp. Uma vez por visita; o ✕ fecha. Nada abre sozinho: a Meta barra página que redireciona
  *  sem o toque da pessoa, e o navegador bloqueia abrir o WhatsApp sem clique. */
+/** 14/12, pedido do master: "ao apertar em qualquer título ela seja direcionada" ao WhatsApp.
+ *  Todo título da página (h1, h2, h3) vira toque pro WhatsApp, com a mensagem dizendo o título.
+ *  Só no toque da pessoa (a Meta barra redirecionar sozinho). Título dentro de link/botão segue o dele. */
+function TitulosParaWhats({ slug, produto }: { slug: string; produto: string }) {
+  useEffect(() => {
+    const raiz = document.querySelector("main");
+    if (!raiz) return;
+    raiz.setAttribute("data-titulos-whats", "1");
+    function toque(e: Event) {
+      const alvo = e.target as HTMLElement | null;
+      const titulo = alvo?.closest("h1, h2, h3") as HTMLElement | null;
+      if (!titulo || alvo?.closest("a, button, summary, [role=dialog], footer")) return;
+      const texto = (titulo.textContent || "").replace(/\s+/g, " ").trim().slice(0, 90);
+      const mensagem = comOrigem(`Olá! Vi o ${produto} no site, na parte "${texto}", e quero falar com a Enfermagem.`);
+      trackCampanha("click_whatsapp", { campaign_slug: slug, ...capturarUtms() });
+      registrarCliquePlanilha("whatsapp", { slug, nome: `título: ${texto}` });
+      const link = linkWhatsApp({ mensagem });
+      // sem "noopener" no window.open: com ele o navegador devolve null e a página saía junto
+      const aba = window.open(link, "_blank");
+      if (aba) aba.opener = null; else window.location.href = link;
+    }
+    raiz.addEventListener("click", toque);
+    return () => { raiz.removeEventListener("click", toque); raiz.removeAttribute("data-titulos-whats"); };
+  }, [slug, produto]);
+  return null;
+}
+
 function ConviteWhats({ slug, produto, mensal }: { slug: string; produto: string; mensal: boolean }) {
   const [aberto, setAberto] = useState(false);
   useEffect(() => {
