@@ -62,8 +62,9 @@ const FASES: Fase[] = [
     titulo: "Proteja você e o bebê desde a barriga",
     faixa: "Quem planeja engravidar e gestantes",
     texto: "Algumas vacinas precisam ser feitas antes de engravidar, outras durante a gestação. Os anticorpos passam para o bebê e protegem nos primeiros meses, antes de ele poder ser vacinado.",
-    imagem: "/images/otim/vac_gestante.webp",
-    alt: "Gestante sorrindo com a mão na barriga",
+    imagem: "/images/otim/mulher_gestante.webp",
+    inteira: true,
+    alt: "Gestante sorrindo com a mão na barriga, sentada num sofá",
     frase: "A primeira proteção do bebê começa com a mãe.",
     grupos: [
       {
