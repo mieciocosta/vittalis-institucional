@@ -6,7 +6,7 @@ import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { VideoVacina } from "../vacinas/VideoVacina";
 import { Flutuantes } from "../vacinas/Flutuantes";
 import { BotaoCarrinho, Catalogo, LojaProvider, PrecoAdicionar } from "../vacinas/Loja";
-import { CapaDepoimento } from "./CapaDepoimento";
+import { CelularVideos } from "./CelularVideos";
 import { ConviteWhats, TitulosParaWhats } from "../_landing-vacinas/WhatsExtras";
 import s from "../vacinas/vacinas.module.css";
 import m from "./mulher.module.css";
@@ -35,9 +35,9 @@ const FASES: Fase[] = [
     titulo: "Proteção em dia, do trabalho à família",
     faixa: "De 20 a 49 anos",
     texto: "A maioria das mulheres adultas tem alguma vacina atrasada desde a adolescência. O HPV previne cânceres, a dTpa e as hepatites precisam de reforço e a gripe protege você e quem mora com você, todo ano.",
-    imagem: "/images/otim/mulher_capa.webp",
+    imagem: "/images/otim/mulher_adulta.webp",
     inteira: true,
-    alt: "Quatro mulheres de idades diferentes sorrindo juntas",
+    alt: "Três mulheres adultas sorrindo juntas num sofá",
     frase: "Cuidar de você também é cuidar de quem você ama.",
     grupos: [{
       titulo: "Vacinas indicadas",
@@ -93,8 +93,9 @@ const FASES: Fase[] = [
     titulo: "Mais saúde para viver bem cada fase",
     faixa: "A partir dos 50 anos",
     texto: "Com o passar dos anos, a imunidade natural diminui. O herpes zóster, a pneumonia e a gripe ficam mais perigosos, e as vacinas certas evitam internações e muita dor.",
-    imagem: "/images/otim/vac_geracoes.webp",
-    alt: "Mãe, avó e bebê juntos, três gerações de mulheres",
+    imagem: "/images/otim/mulher_capa.webp",
+    inteira: true,
+    alt: "Quatro mulheres de idades diferentes sorrindo juntas, a mais velha de cabelos grisalhos",
     frase: "Saúde para aproveitar o que vem pela frente.",
     grupos: [{
       titulo: "Vacinas indicadas",
@@ -184,22 +185,27 @@ export function SaudeMulher() {
       </header>
 
       <main>
-        <section className={`${s.capa} ${m.capa}`} aria-labelledby="titulo-capa">
-          <div className={`${s.capaFoto} ${m.capaFoto}`}>
-            <Image src="/images/otim/mulher_capa2.webp" alt="Quatro mulheres sorrindo juntas num sofá, num ambiente elegante" fill priority sizes="100vw" className={`${s.capaFundo} ${m.capaFundo}`} />
-            <div className={`${s.capaVeu} ${m.capaVeu}`} />
+        <section className={m.hero} aria-labelledby="titulo-capa">
+          <div className={m.heroFoto}>
+            <Image src="/images/otim/mulher_capa2.webp" alt="Quatro mulheres sorrindo juntas num sofá, num ambiente elegante" width={1672} height={941} priority sizes="(max-width: 1199px) 100vw, 66vw" className={m.heroImg} />
+            <span className={m.heroFade} aria-hidden />
           </div>
-          <div className={s.capaConteudo}>
-            <span className={s.capaSelo}>4,9 no Google · Vacinação particular em São Luís</span>
-            <h1 id="titulo-capa" className={s.capaTitulo}>Saúde da<br /><em className={m.inline}>Mulher</em></h1>
-            <p className={s.capaLinha}>As vacinas de cada fase da sua vida, na clínica ou na sua casa, com <strong>2 vacinadoras</strong>.</p>
-            <p className={s.capaTexto}>Da mulher adulta à gestante e à mulher 50+: escolha, coloque no carrinho e agende com a nossa Enfermagem pelo WhatsApp.</p>
-            <div className={s.capaAcoes}>
+          <div className={m.heroTexto}>
+            <span className={m.heroSelo}>Saúde da Mulher · Vittalis Saúde</span>
+            <h1 id="titulo-capa" className={m.heroTitulo}>Você cuida de todos. Agora é a <em className={m.inline}>sua vez.</em></h1>
+            <p className={m.heroLinha}>As vacinas de cada fase da sua vida, da mulher adulta à gestante e à mulher 50+, na clínica ou no conforto da sua casa.</p>
+            <ul className={m.heroChecks}>
+              <li>2 vacinadoras, menos dor</li>
+              <li>Em casa ou na clínica</li>
+              <li>Desde 2019 em São Luís</li>
+              <li>4,9 no Google</li>
+            </ul>
+            <div className={m.heroAcoes}>
               <Whats mensagem={MENSAGEM} nome="capa">Quero mais informações</Whats>
-              <a href="#combos" className={s.capaBotaoClaro}>Ver combos e preços</a>
+              <a href="#combos" className={m.heroBotaoClaro}>Ver combos e preços</a>
             </div>
-            <CapaDepoimento />
           </div>
+          <CelularVideos />
         </section>
 
         <nav id="fases" className={s.fasesNav} aria-label="Escolha a sua fase">
