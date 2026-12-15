@@ -190,11 +190,12 @@ export function SaudeMulher() {
           <div className={m.heroFoto}>
             <Image src="/images/otim/mulher_capa2.webp" alt="Quatro mulheres sorrindo juntas num sofá, num ambiente elegante" width={1672} height={941} priority sizes="(max-width: 1199px) 100vw, 66vw" className={m.heroImg} />
             <span className={m.heroFade} aria-hidden />
+            <CelularVideos />
           </div>
           <div className={m.heroTexto}>
-            <span className={m.heroSelo}>Saúde da Mulher · Vittalis Saúde</span>
-            <h1 id="titulo-capa" className={m.heroTitulo}>Você cuida de todos. Agora é a <em className={m.inline}>sua vez.</em></h1>
-            <p className={m.heroLinha}>As vacinas de cada fase da sua vida, da mulher adulta à gestante e à mulher 50+, na clínica ou no conforto da sua casa.</p>
+            <span className={m.heroSelo}>Vittalis Saúde · São Luís</span>
+            <h1 id="titulo-capa" className={m.heroTitulo}>Saúde da <em className={m.inline}>Mulher</em></h1>
+            <p className={m.heroLinha}>Você cuida de todos. Agora é a sua vez: as vacinas de cada fase da sua vida, na clínica ou no conforto da sua casa.</p>
             <ul className={m.heroChecks}>
               <li>2 vacinadoras, menos dor</li>
               <li>Em casa ou na clínica</li>
@@ -206,7 +207,6 @@ export function SaudeMulher() {
               <a href="#combos" className={m.heroBotaoClaro}>Ver combos e preços</a>
             </div>
           </div>
-          <CelularVideos />
         </section>
 
         <nav id="fases" className={s.fasesNav} aria-label="Escolha a sua fase">

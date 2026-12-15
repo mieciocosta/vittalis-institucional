@@ -32,19 +32,28 @@
 .celularProximo { right: 10px; background: rgba(255, 255, 255, .92); color: #0d4b58; font-size: 22px; line-height: 1; }
 
 @media (min-width: 1200px) {
-  .hero { display: flex; align-items: center; min-height: calc(66vw * 941 / 1672); padding: 40px 0; }
-  .heroFoto { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 66vw; }
-  .heroFade { background: linear-gradient(90deg, #0a3a45 0%, rgba(10, 58, 69, 0) 7%); }
-  .heroTexto { width: calc(34vw - max(24px, 4vw) - 24px); margin-left: max(24px, 4vw); }
-  .celular { left: calc(34vw + 14px); bottom: -110px; }
-  .heroChecks { grid-template-columns: 1fr; gap: 8px; }
+  /* Tela toda (15/12, pedido do master: "deixa tela toda com título Saúde da Mulher, imagem de impacto"):
+     a foto vai de ponta a ponta da tela, inteira, e o título fica no pé dela, sobre o degradê. */
+  /* A foto cabe na tela inteira (altura da janela), sempre inteira: se a tela for mais larga que a
+     foto, sobram faixas petróleo dos lados, sem cortar ninguém. */
+  .hero { display: flex; justify-content: center; padding: 0; height: min(calc(100vh - 62px), calc(100vw * 941 / 1672)); min-height: 560px; }
+  .heroFoto { position: relative; height: 100%; width: auto; aspect-ratio: 1672 / 941; max-width: 100%; }
+  .heroImg { width: 100%; height: 100%; }
+  .heroFade { background: linear-gradient(0deg, rgba(7, 47, 57, .9) 0%, rgba(7, 47, 57, .65) 20%, rgba(7, 47, 57, 0) 42%); }
+  .heroTexto { position: absolute; left: 0; right: 0; bottom: clamp(22px, 3vh, 48px); margin: 0 auto; width: min(820px, 70vw); text-align: center; }
+  .heroSelo { padding: 8px 16px; }
+  .heroTitulo.heroTitulo { font-size: clamp(56px, 9vh, 104px); line-height: .98; margin: 10px 0 8px; text-shadow: 0 4px 30px rgba(0, 0, 0, .35); }
+  .heroLinha { max-width: 640px; margin: 0 auto 18px; text-shadow: 0 2px 12px rgba(0, 0, 0, .4); }
+  .heroChecks { display: none; }
+  .heroAcoes { justify-content: center; }
+  .celular { left: clamp(20px, 2vw, 40px); bottom: clamp(22px, 3vh, 48px); width: clamp(118px, 8.5vw, 160px); }
 }
 @media (max-width: 1199px) {
   .hero { padding: 62px 0 40px; }
   .heroFade { background: linear-gradient(180deg, rgba(10, 58, 69, 0) 82%, #0a3a45 100%); }
   .heroTexto { padding: 26px max(16px, calc((100vw - 760px) / 2)) 0; max-width: 760px; }
   .heroSelo { font-size: 11px; letter-spacing: .14em; }
-  .celular { width: 82px; border-radius: 16px; border-width: 3px; right: 12px; top: calc(62px + 100vw * 941 / 1672 - 150px); }
+  .celular { width: 82px; border-radius: 16px; border-width: 3px; right: 12px; bottom: -40px; }
   .celularLegenda { display: none; }
   .celularEntalhe { width: 26px; height: 7px; top: 5px; }
   .celularSom, .celularProximo { width: 24px; height: 24px; bottom: 6px; }
@@ -54,7 +63,7 @@
   .heroChecks { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 761px) and (max-width: 1199px) {
-  .celular { width: 120px; top: calc(62px + 100vw * 941 / 1672 - 210px); right: 24px; }
+  .celular { width: 120px; right: 24px; bottom: -60px; }
   .celularLegenda { display: block; font-size: 11px; bottom: 38px; left: 8px; right: 8px; }
 }
 
@@ -111,3 +120,13 @@
 .premium :global(:is([class$="__rodape"], [class*="__rodape "])) { background: #fff; border-top: 1px solid rgba(184, 149, 90, .3); }
 .premium :global(:is([class$="__videos"], [class*="__videos "])) { border-radius: 32px; }
 .premium :global(:is([class$="__pergunta"], [class*="__pergunta "])) { background: #fff !important; border: 1px solid #eee2cf !important; border-radius: 18px !important; }
+/* Fases com a foto INTEIRA e expandida (15/12, pedido do master: "nenhuma imagem pode ser cortada,
+   faz a versão expandida onde apareça toda a imagem"). As 3 fotos das fases têm a mesma proporção
+   (1672 × 941): a foto ocupa a largura toda do cartão da fase, em cima, e o texto vem embaixo. */
+.premium :global(:is([class$="__faseImagem"], [class*="__faseImagem "])) { aspect-ratio: 1672 / 941 !important; object-fit: cover; object-position: center !important; width: 100% !important; height: auto !important; }
+.premium :global(:is([class$="__faseMidia"], [class*="__faseMidia "])) { position: static !important; order: 0 !important; width: 100%; }
+@media (min-width: 901px) {
+  .premium :global(:is([class$="__fase"], [class*="__fase "])) { grid-template-columns: 1fr !important; gap: 36px !important; }
+  .premium :global(:is([class$="__faseMidia"], [class*="__faseMidia "])) { max-width: 1000px; margin: 0 auto; }
+  .premium :global(:is([class$="__vacinas"], [class*="__vacinas "])) { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)) !important; }
+}
