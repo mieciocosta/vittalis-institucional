@@ -26,3 +26,5 @@
 .depoSom { align-self: flex-start; margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 8px 14px; background: #fff; color: #0d4b58; font-weight: 800; font-size: 13px; cursor: pointer; }
 .depoAberto { flex-direction: column; align-items: flex-start; }
 .depoAberto video { width: min(260px, 100%); }
+/* Foto das 4 mulheres na fase Mulher adulta: sempre inteira, na proporção dela (ninguém cortado) */
+.fotoInteira.fotoInteira.fotoInteira { aspect-ratio: 1672 / 941; object-position: center; }

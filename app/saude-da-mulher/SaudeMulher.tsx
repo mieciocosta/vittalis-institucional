@@ -25,7 +25,7 @@ const ORIGEM = { slug: SLUG, nome: "página Saúde da Mulher" };
 const MENSAGEM = "Olá! Vi a página Saúde da Mulher no site e quero mais informações sobre as vacinas.";
 
 type Vac = { nome: string; para: string; loja?: string };
-type Fase = { id: string; rotulo: string; icone: string; titulo: string; faixa: string; texto: string; imagem: string; alt: string; frase: string; grupos: { titulo: string; vacinas: Vac[] }[]; mensagem: string; botao: string };
+type Fase = { inteira?: boolean; id: string; rotulo: string; icone: string; titulo: string; faixa: string; texto: string; imagem: string; alt: string; frase: string; grupos: { titulo: string; vacinas: Vac[] }[]; mensagem: string; botao: string };
 
 const FASES: Fase[] = [
   {
@@ -35,8 +35,9 @@ const FASES: Fase[] = [
     titulo: "Proteção em dia, do trabalho à família",
     faixa: "De 20 a 49 anos",
     texto: "A maioria das mulheres adultas tem alguma vacina atrasada desde a adolescência. O HPV previne cânceres, a dTpa e as hepatites precisam de reforço e a gripe protege você e quem mora com você, todo ano.",
-    imagem: "/images/otim/vac_enfermeira.webp",
-    alt: "Enfermeira da Vittalis preparando a vacina",
+    imagem: "/images/otim/mulher_capa.webp",
+    inteira: true,
+    alt: "Quatro mulheres de idades diferentes sorrindo juntas",
     frase: "Cuidar de você também é cuidar de quem você ama.",
     grupos: [{
       titulo: "Vacinas indicadas",
@@ -137,7 +138,7 @@ function SecaoFase({ f, i }: { f: Fase; i: number }) {
   return (
     <section id={f.id} className={`${s.fase} ${i % 2 ? s.faseInvertida : ""}`} aria-labelledby={`t-${f.id}`}>
       <div className={s.faseMidia}>
-        <Image src={f.imagem} alt={f.alt} width={1200} height={900} className={s.faseImagem} sizes="(max-width: 900px) 100vw, 520px" />
+        <Image src={f.imagem} alt={f.alt} width={1200} height={900} className={`${s.faseImagem} ${f.inteira ? m.fotoInteira : ""}`} sizes="(max-width: 900px) 100vw, 520px" />
         <p className={s.faseFrase}><span>{f.frase}</span></p>
       </div>
       <div className={s.faseTexto}>
@@ -185,7 +186,7 @@ export function SaudeMulher() {
       <main>
         <section className={`${s.capa} ${m.capa}`} aria-labelledby="titulo-capa">
           <div className={`${s.capaFoto} ${m.capaFoto}`}>
-            <Image src="/images/otim/mulher_capa.webp" alt="Quatro mulheres de idades diferentes sorrindo juntas num sofá" fill priority sizes="100vw" className={`${s.capaFundo} ${m.capaFundo}`} />
+            <Image src="/images/otim/mulher_capa2.webp" alt="Quatro mulheres sorrindo juntas num sofá, num ambiente elegante" fill priority sizes="100vw" className={`${s.capaFundo} ${m.capaFundo}`} />
             <div className={`${s.capaVeu} ${m.capaVeu}`} />
           </div>
           <div className={s.capaConteudo}>
