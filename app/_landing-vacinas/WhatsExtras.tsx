@@ -25,12 +25,12 @@ export function IconeWhats() {
 }
 
 /** Todo título da página (h1, h2, h3) vira toque pro WhatsApp, com a mensagem dizendo o título. */
-export function TitulosParaWhats({ slug, pagina }: { slug: string; pagina: string }) {
+export function TitulosParaWhats({ slug, pagina, semIcone = false }: { slug: string; pagina: string; semIcone?: boolean }) {
   useEffect(() => {
     const raiz = document.querySelector("main");
     if (!raiz) return;
     raiz.setAttribute("data-titulos-whats", "1");
-    raiz.classList.add(w.titulos);
+    if (!semIcone) raiz.classList.add(w.titulos);
     function toque(e: Event) {
       const alvo = e.target as HTMLElement | null;
       const titulo = alvo?.closest("h1, h2, h3") as HTMLElement | null;
@@ -46,7 +46,7 @@ export function TitulosParaWhats({ slug, pagina }: { slug: string; pagina: strin
     }
     raiz.addEventListener("click", toque);
     return () => { raiz.removeEventListener("click", toque); raiz.removeAttribute("data-titulos-whats"); raiz.classList.remove(w.titulos); };
-  }, [slug, pagina]);
+  }, [slug, pagina, semIcone]);
   return null;
 }
 

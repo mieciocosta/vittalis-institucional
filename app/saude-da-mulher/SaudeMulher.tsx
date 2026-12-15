@@ -193,9 +193,9 @@ export function SaudeMulher() {
             <CelularVideos />
           </div>
           <div className={m.heroTexto}>
-            <span className={m.heroSelo}>Vittalis Saúde · São Luís</span>
-            <h1 id="titulo-capa" className={m.heroTitulo}>Saúde da <em className={m.inline}>Mulher</em></h1>
-            <p className={m.heroLinha}>Você cuida de todos. Agora é a sua vez: as vacinas de cada fase da sua vida, na clínica ou no conforto da sua casa.</p>
+            <span className={m.heroSelo}>Saúde da Mulher · Vittalis Saúde</span>
+            <h1 id="titulo-capa" className={m.heroTitulo}>Cuidado completo para a sua saúde <em className={m.inline}>em todas as fases da vida.</em></h1>
+            <p className={m.heroLinha}>Cuidamos de todas as fases da sua vida por meio da vacinação: da mulher adulta à gestante e à mulher 50+, na clínica ou no conforto da sua casa.</p>
             <ul className={m.heroChecks}>
               <li>2 vacinadoras, menos dor</li>
               <li>Em casa ou na clínica</li>
@@ -262,7 +262,7 @@ export function SaudeMulher() {
 
       <Flutuantes fases={FASES.map((f) => ({ id: f.id, rotulo: f.rotulo, icone: f.icone }))} mensagem={MENSAGEM} slug={SLUG} nomeCampanha={`${NOME}: botão flutuante`} />
       <ConviteWhats slug={SLUG} mensagem={MENSAGEM} texto="Tire suas dúvidas e veja as vacinas certas para a sua fase." />
-      <TitulosParaWhats slug={SLUG} pagina={NOME} />
+      <TitulosParaWhats slug={SLUG} pagina={NOME} semIcone />
       <div className={s.barraWhats}>
         <Whats mensagem={MENSAGEM} nome="barra" className={s.barraBotao}>Saiba mais</Whats>
       </div>
