@@ -781,7 +781,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
           <button className={r.barraBotao} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }}>Enviar no WhatsApp</button>
         </>) : (<>
           <span><small>{mensal ? "Dúvidas sobre as vacinas?" : "Dúvidas sobre o plano?"}</small><strong>Fale com a Enfermagem</strong></span>
-          <LinkWhatsOrigem mensagem={`Olá! Vi o ${produto} no site e quero mais informações.`} slug={slug} nomeCampanha="barra fixa" className={`${r.barraBotao} ${r.barraWhats}`}><IconeWhats /> Mais informações</LinkWhatsOrigem>
+          <LinkWhatsOrigem mensagem={`Olá! Vi o ${produto} no site e quero mais informações.`} slug={slug} nomeCampanha="barra fixa" className={`${r.barraBotao} ${r.barraWhats}`}><IconeWhats /> Saiba mais</LinkWhatsOrigem>
         </>)}
       </div>
 
