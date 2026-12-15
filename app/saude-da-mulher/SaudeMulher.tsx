@@ -188,13 +188,8 @@ export function SaudeMulher() {
       <main>
         <section className={m.hero} aria-labelledby="titulo-capa">
           <div className={m.heroFoto}>
-            <picture>
-              {/* 15/12, pedido do master: no celular e no tablet só 3 mulheres (a foto fica maior) */}
-              <source media="(max-width: 1199px)" srcSet="/images/otim/mulher_capa3.webp" width={1242} height={941} />
-              <img src="/images/otim/mulher_capa2.webp" alt="Mulheres sorrindo juntas num sofá, num ambiente elegante" width={1672} height={941} fetchPriority="high" className={m.heroImg} />
-            </picture>
+            <img src="/images/otim/mulher_capa3.webp" alt="Três mulheres sorrindo juntas num sofá, num ambiente elegante" width={1242} height={941} fetchPriority="high" className={m.heroImg} />
             <span className={m.heroFade} aria-hidden />
-            <CelularVideos />
           </div>
           <div className={m.heroTexto}>
             <span className={m.heroSelo}>Saúde da Mulher · Vittalis Saúde</span>
@@ -211,6 +206,7 @@ export function SaudeMulher() {
               <a href="#combos" className={m.heroBotaoClaro}>Ver combos e preços</a>
             </div>
           </div>
+          <CelularVideos />
         </section>
 
         <section id="hpv" className={m.hpv} aria-labelledby="t-hpv">
