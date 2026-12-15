@@ -185,7 +185,7 @@ export function SaudeMulher() {
       <main>
         <section className={`${s.capa} ${m.capa}`} aria-labelledby="titulo-capa">
           <div className={`${s.capaFoto} ${m.capaFoto}`}>
-            <Image src="/images/otim/vac_casa.webp" alt="Mulher sorrindo ao receber a vacina em casa com a enfermeira da Vittalis" fill priority sizes="100vw" className={`${s.capaFundo} ${m.capaFundo}`} />
+            <Image src="/images/otim/mulher_capa.webp" alt="Quatro mulheres de idades diferentes sorrindo juntas num sofá" fill priority sizes="100vw" className={`${s.capaFundo} ${m.capaFundo}`} />
             <div className={`${s.capaVeu} ${m.capaVeu}`} />
           </div>
           <div className={s.capaConteudo}>
@@ -197,8 +197,8 @@ export function SaudeMulher() {
               <Whats mensagem={MENSAGEM} nome="capa">Quero mais informações</Whats>
               <a href="#combos" className={s.capaBotaoClaro}>Ver combos e preços</a>
             </div>
+            <CapaDepoimento />
           </div>
-          <CapaDepoimento />
         </section>
 
         <nav id="fases" className={s.fasesNav} aria-label="Escolha a sua fase">

@@ -1,36 +1,28 @@
-/* Saúde da Mulher (15/12): capa de volta à 1ª versão, foto na tela toda (escolha do master).
-   O símbolo do WhatsApp do título fica colado em "Mulher", não numa linha sozinho. */
+/* Saúde da Mulher (15/12): o símbolo do WhatsApp do título fica colado em "Mulher". */
 .inline.inline { display: inline; }
-/* Depoimento do herpes zóster no canto da capa (15/12) */
-.depo.depo { width: 190px; }
-.depo.depo > span.depoRotulo { left: 10px; right: 10px; bottom: auto; top: 10px; text-align: center; font-size: 11px; color: #fff; }
-.depoSom { position: absolute; left: 10px; right: 10px; bottom: 10px; border: 0; border-radius: 999px; padding: 9px 10px; background: rgba(255,255,255,.95); color: #0d4b58; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-/* Capa (15/12, pedido do master: "uma mulher bonita em casa sendo vacinada", sem cortar ninguém).
-   No computador a foto ocupa a direita inteira, de ponta a ponta, e o texto fica na faixa
-   petróleo da esquerda: o texto não cobre a enfermeira e as duas aparecem inteiras. */
+/* Capa com a foto das 4 mulheres (15/12, enviada pelo master). As 4 ocupam a foto de ponta a
+   ponta, então a foto aparece SEMPRE inteira (quadro na proporção dela, 1672 × 941): no
+   computador à direita do texto, no celular e no tablet em cima do texto. Nada de texto por cima. */
 @media (min-width: 1000px) {
-  .capa.capa { min-height: min(80vh, 680px); }
-  .capaFoto.capaFoto { left: 42%; }
-  .capa.capa > div:nth-child(2) { max-width: min(560px, calc(42vw - max(20px, (100vw - 1180px) / 2) - 24px)); }
-  .depo.depo { right: auto; left: calc(42% + 14px); bottom: 26px; width: 132px; z-index: 2; }
-  .capaFundo.capaFundo { object-position: center 22%; filter: brightness(1.06) saturate(1.05); }
-  .capaVeu.capaVeu { inset: 0; background: linear-gradient(90deg, #0a3a45 0%, rgba(10, 58, 69, 0) 7%), linear-gradient(0deg, rgba(6, 46, 56, .28) 0%, rgba(6, 46, 56, 0) 30%); }
-  .capa.capa { background: linear-gradient(90deg, #072f39 0%, #0a3a45 42%); }
+  .capa.capa { min-height: min(78vh, 660px); background: linear-gradient(120deg, #072f39 0%, #0a3a45 45%, #0e4d59 100%); }
+  .capaFoto.capaFoto { left: auto; right: max(20px, calc((100vw - 1320px) / 2)); top: 50%; bottom: auto; width: min(54vw, 820px); height: auto; aspect-ratio: 1672 / 941; transform: translateY(-50%); border-radius: 26px; box-shadow: 0 30px 70px rgba(0, 0, 0, .35); border: 3px solid rgba(226, 199, 154, .75); }
+  .capaFundo.capaFundo { object-position: center; filter: none; }
+  .capaVeu.capaVeu { display: none; }
+  .capa.capa > div:nth-child(2) { max-width: calc(100vw - min(54vw, 820px) - max(20px, (100vw - 1180px) / 2) - max(20px, (100vw - 1320px) / 2) - 44px); }
 }
-/* Até 1279 px (notebook pequeno, tablet e celular): a foto inteira em cima, o texto embaixo. */
 @media (max-width: 999px) {
   .capa.capa { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding: 62px 0 36px; background: #0a3a45; }
-  .capaFoto.capaFoto { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 1400 / 934; border-radius: 0; }
+  .capaFoto.capaFoto { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 1672 / 941; border-radius: 0; }
   .capaFundo.capaFundo { object-position: center; filter: none; }
-  .capaVeu.capaVeu { background: linear-gradient(180deg, rgba(10, 58, 69, 0) 70%, #0a3a45 100%); }
+  .capaVeu.capaVeu { background: linear-gradient(180deg, rgba(10, 58, 69, 0) 78%, #0a3a45 100%); }
   .capa.capa > div:nth-child(2) { max-width: 760px; padding: 26px max(16px, calc((100vw - 760px) / 2)) 0; margin: 0; }
-  .depo.depo { display: none; }
 }
-/* De 1000 a 1499 px a faixa fica alta demais pra foto de ponta a ponta sem cortar alguém:
-   a foto fica inteira, encostada na direita e centralizada na altura. */
-@media (min-width: 1000px) and (max-width: 1499px) {
-  .capaFoto.capaFoto { left: 44%; right: 0; top: 50%; bottom: auto; height: auto; aspect-ratio: 1400 / 934; transform: translateY(-50%); }
-  .capaFundo.capaFundo { object-position: center; }
-  .capa.capa > div:nth-child(2) { max-width: min(560px, calc(44vw - max(20px, (100vw - 1180px) / 2) - 24px)); }
-  .depo.depo { left: calc(44% + 14px); width: 118px; bottom: 22px; }
-}
+/* Depoimento do herpes zóster (15/12): cartão logo abaixo dos botões da capa */
+.depo { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 10px 16px 10px 10px; max-width: 420px; border-radius: 18px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); }
+.depo video { width: 72px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; flex: none; cursor: pointer; background: #072f39; }
+.depoTexto { display: flex; flex-direction: column; gap: 3px; color: #fff; }
+.depoTexto strong { font-size: 15px; color: #e2c79a; letter-spacing: .02em; }
+.depoTexto span { font-size: 13.5px; line-height: 1.4; color: rgba(255, 255, 255, .88); }
+.depoSom { align-self: flex-start; margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 8px 14px; background: #fff; color: #0d4b58; font-weight: 800; font-size: 13px; cursor: pointer; }
+.depoAberto { flex-direction: column; align-items: flex-start; }
+.depoAberto video { width: min(260px, 100%); }

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/saude-da-mulher`,
     title: TITULO,
     description: DESCRICAO,
-    images: [{ url: `${SITE_URL}/images/otim/vac_casa.webp`, width: 1200, height: 900, alt: "Mulher recebendo a vacina em casa" }],
+    images: [{ url: `${SITE_URL}/images/otim/mulher_capa_og.jpg`, width: 1200, height: 675, alt: "Mulheres de várias idades sorrindo juntas" }],
   },
 };
 
