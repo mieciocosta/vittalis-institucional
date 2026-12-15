@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Plano Mensal de vacinas · Vittalis Saúde",
     description: "As vacinas do bebê mês a mês: em casa ou na clínica, com duas vacinadoras.",
-    images: [{ url: "/images/revista/capa-og-mensal.jpg", width: 1200, height: 1200 }],
+    images: [{ url: "/images/revista/capa-og-plano-mensal.jpg", width: 1200, height: 1200 }],
     locale: "pt_BR",
     type: "website",
   },

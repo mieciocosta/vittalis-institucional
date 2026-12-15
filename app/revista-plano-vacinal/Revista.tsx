@@ -454,7 +454,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
           <p className={r.lxAjudaClara}>
             {mensal
               ? <>Quer economizar mais? O plano anual sai mais barato no total. <a className={r.lxLinkOuro} href="/revista-plano-vacinal#escolha">Conheça os Planos Vacinais →</a></>
-              : <>Prefere pagar mês a mês? <a className={r.lxLinkOuro} href="/revista-pacote-mensal">Conheça o Plano Mensal →</a></>}
+              : <>Prefere pagar mês a mês? <a className={r.lxLinkOuro} href="/revista-plano-mensal">Conheça o Plano Mensal →</a></>}
           </p>
         </div>
       </section>

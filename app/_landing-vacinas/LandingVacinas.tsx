@@ -315,7 +315,7 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
           <section className={s.secao} aria-labelledby="precos-mensal">
             <div className={s.container}>
               <div className={s.secaoCabeca}>
-                <p className={s.etiqueta}>Pacote Mensal</p>
+                <p className={s.etiqueta}>Plano Mensal</p>
                 <h2 id="precos-mensal" className={s.secaoTitulo}>O pacote de cada <em>mês</em>, do nascer aos 18 meses</h2>
                 <p className={s.secaoIntro}>Você paga só as vacinas do mês do bebê, com valor especial à vista.</p>
               </div>
@@ -334,7 +334,7 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
                       {m.combo && <p className={v.planoAvista}>🏠 {m.combo.bonus}</p>}
                       {vsr && <p className={v.planoAvista}>Opcional: {vsr.nome}, {reais(vsr.avista)} à vista</p>}
                       <LinkWhatsOrigem
-                        mensagem={`Olá! Quero o Pacote Mensal de ${m.mes.toLowerCase()} do meu bebê.`}
+                        mensagem={`Olá! Quero o Plano Mensal de ${m.mes.toLowerCase()} do meu bebê.`}
                         slug={p.slug}
                         nomeCampanha={`${p.nome}: mensal ${m.mes}`}
                         className={`${s.botao} ${s.botaoPrimario} ${v.produtoBotao}`}
@@ -346,7 +346,7 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
                 })}
               </ul>
               <p className={`${v.centro}`} style={{ marginTop: 18 }}>
-                <Link href="/revista-pacote-mensal" className={v.vacinaLink}>Ver a Revista do Pacote Mensal</Link>
+                <Link href="/revista-plano-mensal" className={v.vacinaLink}>Ver a Revista do Plano Mensal</Link>
               </p>
             </div>
           </section>

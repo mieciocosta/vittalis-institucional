@@ -51,11 +51,11 @@ export const PRODUTOS: Produto[] = [
   },
   {
     id: "pacote-mensal",
-    nome: "Pacote Mensal de Vacinas",
+    nome: "Plano Mensal de Vacinas",
     resumo: "As vacinas do calendário com o pagamento dividido mês a mês.",
     itens: ["Pagamento em parcelas mensais", "Doses organizadas por mês", "Lembrete de cada aplicação"],
     icone: "caderneta",
-    mensagem: "Olá! Quero saber sobre o Pacote Mensal de Vacinas.",
+    mensagem: "Olá! Quero saber sobre o Plano Mensal de Vacinas.",
   },
   {
     id: "gestante",
@@ -93,7 +93,7 @@ export type Interesse = {
 
 export const INTERESSES: Interesse[] = [
   { valor: "plano-bebe", rotulo: "Plano vacinal do bebê", perguntaIdade: true },
-  { valor: "pacote-mensal", rotulo: "Pacote mensal de vacinas", perguntaIdade: true },
+  { valor: "pacote-mensal", rotulo: "Plano mensal de vacinas", perguntaIdade: true },
   { valor: "gestante", rotulo: "Pacote gestante", perguntaIdade: false },
   { valor: "adulto-50", rotulo: "Adulto 50+", perguntaIdade: false },
   { valor: "avulsa", rotulo: "Vacina avulsa", perguntaIdade: true },
@@ -236,7 +236,7 @@ export const VARIANTES: Record<SlugVariante, Variante> = {
     pontos: PONTOS,
     meta: {
       titulo: "Pacotes de vacinas com pagamento mensal em São Luís | Vittalis Saúde",
-      descricao: "Pacote mensal de vacinas, pacote gestante e adulto 50+, na clínica ou em casa em São Luís. Fale com a equipe pelo WhatsApp.",
+      descricao: "Plano mensal de vacinas, pacote gestante e adulto 50+, na clínica ou em casa em São Luís. Fale com a equipe pelo WhatsApp.",
     },
     ordem: ["pacote-mensal", "gestante", "adulto-50", "plano-bebe", "idade-certa", "domicilio"],
     interessePadrao: "pacote-mensal",

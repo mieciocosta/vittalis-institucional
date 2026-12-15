@@ -24,7 +24,7 @@ const PAGINAS_COM_BARRA = [
   // 07/12: revista do Plano Vacinal, com barra fixa de contratar.
   "revista-plano-vacinal",
   // 11/12: revista do Pacote Mensal (cópia da do Plano Vacinal).
-  "revista-pacote-mensal",
+  "revista-pacote-mensal", "revista-plano-mensal",
   // 14/12: páginas dos anúncios (sem preço). No celular o balão cobria o botão da barra.
   "plano-vacinal-bebe", "plano-mensal-bebe",
 ];
@@ -46,7 +46,7 @@ function destino(caminho: string) {
   if (slug === "plano-vacinal-bebe" || slug === "revista-plano-vacinal") {
     return { slug, numero: undefined, mensagem: "Olá! Vi o Plano Vacinal do bebê no site e quero falar com a Enfermagem.", barra: true, nome: "Plano Vacinal" };
   }
-  if (slug === "plano-mensal-bebe" || slug === "revista-pacote-mensal") {
+  if (slug === "plano-mensal-bebe" || slug === "revista-pacote-mensal" || slug === "revista-plano-mensal") {
     return { slug, numero: undefined, mensagem: "Olá! Vi o Plano Mensal de vacinas do bebê no site e quero falar com a Enfermagem.", barra: true, nome: "Plano Mensal" };
   }
   // Campanhas: a mesma mensagem neutra com a referência da campanha (regra do check-campanhas).
