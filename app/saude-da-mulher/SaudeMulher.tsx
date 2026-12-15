@@ -6,7 +6,9 @@ import { LinkWhatsOrigem } from "../_landing-vacinas/LinkWhatsOrigem";
 import { VideoVacina } from "../vacinas/VideoVacina";
 import { Flutuantes } from "../vacinas/Flutuantes";
 import { BotaoCarrinho, Catalogo, LojaProvider, PrecoAdicionar } from "../vacinas/Loja";
+import { ConviteWhats, TitulosParaWhats } from "../_landing-vacinas/WhatsExtras";
 import s from "../vacinas/vacinas.module.css";
+import m from "./mulher.module.css";
 
 // ═══════════════════════════════════════════════════════════════
 // SAÚDE DA MULHER (15/12, pedido do master: "landing page saúde da mulher, onde tenha as vacinas,
@@ -180,14 +182,14 @@ export function SaudeMulher() {
       </header>
 
       <main>
-        <section className={s.capa} aria-labelledby="titulo-capa">
-          <div className={s.capaFoto}>
-            <Image src="/images/otim/vac_casa.webp" alt="Mulher sorrindo recebendo a vacina em casa com a enfermeira da Vittalis" fill priority sizes="100vw" className={s.capaFundo} />
-            <div className={s.capaVeu} />
+        <section className={`${s.capa} ${m.capa}`} aria-labelledby="titulo-capa">
+          <div className={`${s.capaFoto} ${m.capaFoto}`}>
+            <Image src="/images/otim/vac_casa.webp" alt="Mulher sorrindo recebendo a vacina em casa com a enfermeira da Vittalis" fill priority sizes="(max-width: 760px) 100vw, 640px" className={`${s.capaFundo} ${m.capaFundo}`} />
+            <div className={`${s.capaVeu} ${m.capaVeu}`} />
           </div>
-          <div className={s.capaConteudo}>
+          <div className={`${s.capaConteudo} ${m.capaConteudo}`}>
             <span className={s.capaSelo}>4,9 no Google · Vacinação particular em São Luís</span>
-            <h1 id="titulo-capa" className={s.capaTitulo}>Saúde da <em>Mulher</em></h1>
+            <h1 id="titulo-capa" className={s.capaTitulo}>Saúde da<br /><em className={m.inline}>Mulher</em></h1>
             <p className={s.capaLinha}>As vacinas de cada fase da sua vida, na clínica ou na sua casa, com <strong>2 vacinadoras</strong>.</p>
             <p className={s.capaTexto}>Da mulher adulta à gestante e à mulher 50+: escolha, coloque no carrinho e agende com a nossa Enfermagem pelo WhatsApp.</p>
             <div className={s.capaAcoes}>
@@ -195,7 +197,7 @@ export function SaudeMulher() {
               <a href="#combos" className={s.capaBotaoClaro}>Ver combos e preços</a>
             </div>
           </div>
-          <div className={s.capaVideo}>
+          <div className={`${s.capaVideo} ${m.capaVideo}`}>
             <video src="/videos/vacinacao-loop.mp4" poster="/videos/vacinacao-loop.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Momentos de vacinação na clínica Vittalis" />
             <span>Na Vittalis</span>
           </div>
@@ -253,8 +255,10 @@ export function SaudeMulher() {
       </footer>
 
       <Flutuantes fases={FASES.map((f) => ({ id: f.id, rotulo: f.rotulo, icone: f.icone }))} mensagem={MENSAGEM} slug={SLUG} nomeCampanha={`${NOME}: botão flutuante`} />
+      <ConviteWhats slug={SLUG} mensagem={MENSAGEM} texto="Tire suas dúvidas e veja as vacinas certas para a sua fase." />
+      <TitulosParaWhats slug={SLUG} pagina={NOME} />
       <div className={s.barraWhats}>
-        <Whats mensagem={MENSAGEM} nome="barra" className={s.barraBotao}>Quero mais informações</Whats>
+        <Whats mensagem={MENSAGEM} nome="barra" className={s.barraBotao}>Saiba mais</Whats>
       </div>
     </div>
     </LojaProvider>

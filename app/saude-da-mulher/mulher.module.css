@@ -1,0 +1,30 @@
+/* Capa da Saúde da Mulher (15/12, pedido do master: imagem sem pessoa cortada).
+   A capa da /vacinas espalha a foto na tela toda e o texto ficava em cima da enfermeira,
+   cortando o rosto dela. Aqui a foto fica INTEIRA num quadro ao lado do texto
+   (o quadro tem a mesma proporção da foto, 1400 × 934, então nada é cortado). */
+.capa.capa {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 48px;
+  min-height: 0; padding: 120px max(20px, calc((100vw - 1180px) / 2)) 64px;
+  background: radial-gradient(circle at 80% 30%, #0f5563 0%, #0a3a45 60%);
+}
+.capaFoto.capaFoto {
+  position: relative; inset: auto; grid-column: 2; grid-row: 1; aspect-ratio: 1400 / 934; height: auto; width: 100%;
+  border-radius: 28px; overflow: hidden; box-shadow: 0 30px 70px rgba(0, 0, 0, .35); border: 4px solid rgba(255, 255, 255, .9);
+}
+.capaFundo.capaFundo { object-fit: cover; object-position: center; }
+.capaVeu.capaVeu { display: none; }
+.capaConteudo.capaConteudo { grid-column: 1; grid-row: 1; max-width: 600px; }
+.capaVideo.capaVideo {
+  position: relative; right: auto; bottom: auto; grid-column: 2; grid-row: 1; align-self: end; justify-self: end;
+  width: 120px; margin: 0 -18px -30px 0;
+}
+@media (max-width: 1000px) {
+  .capaVideo.capaVideo { display: none; }
+}
+@media (max-width: 900px) {
+  .capa.capa { grid-template-columns: 1fr; gap: 22px; padding: 70px 16px 34px; }
+  .capaFoto.capaFoto { grid-column: 1; grid-row: 1; border-radius: 22px; border-width: 3px; }
+  .capaConteudo.capaConteudo { grid-column: 1; grid-row: 2; max-width: none; }
+}
+/* o símbolo do WhatsApp do título fica colado em "Mulher", não numa linha sozinho */
+.inline.inline { display: inline; }
