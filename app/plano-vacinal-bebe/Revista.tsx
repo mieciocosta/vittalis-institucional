@@ -188,7 +188,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
             </>)}
             {/* 13/12: na página dos anúncios a capa já tem o WhatsApp (pedido do master: vários botões pro WhatsApp). */}
             <div className={r.finalBotoes} style={{ justifyContent: "flex-start", margin: "18px 0 6px" }}>
-              <BotaoWhats slug={slug} mensagem={`Olá! Vi o ${produto} no site e quero falar com a Enfermagem.`} nome="capa">Falar com a Enfermagem</BotaoWhats>
+              <BotaoWhats slug={slug} mensagem={`Olá! Vi o ${produto} no site e quero saber os valores.`} nome="capa">Quero saber os valores</BotaoWhats>
               <a href="#escolha" className={r.botaoClaro} style={{ color: "#fff", borderColor: "rgba(255,255,255,.75)" }}>{mensal ? "Ver as vacinas de cada mês" : "Ver os planos"}</a>
             </div>
             <ul className={r.capaSelos}>
@@ -465,7 +465,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
               ))}
             </ol>
             <div style={{ textAlign: "center", marginTop: 26 }}>
-              <BotaoWhats slug={slug} mensagem={`Olá! Vi o ${produto} no site e quero começar agora.`} nome="como contratar">Quero começar agora</BotaoWhats>
+              <BotaoWhats slug={slug} mensagem={`Olá! Vi o ${produto} no site e quero saber os valores.`} nome="como contratar">Quero saber os valores</BotaoWhats>
             </div>
           </div>
         </div>
@@ -728,7 +728,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
         </div>
         <div className={r.container}>
           <div className={r.avBotoes}>
-            <BotaoWhats slug={slug} mensagem={`Olá! Vi as avaliações das famílias no site e quero o ${produto}.`} nome="avaliações">Quero fazer parte dessas famílias</BotaoWhats>
+            <BotaoWhats slug={slug} mensagem={`Olá! Vi as avaliações das famílias no site e quero saber os valores do ${produto}.`} nome="avaliações">Quero saber os valores</BotaoWhats>
             <a href={ENDERECO.mapsUrl} target="_blank" rel="noopener noreferrer" className={r.avLink}>Ver todas as avaliações no Google ↗</a>
           </div>
         </div>
@@ -781,7 +781,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
           <button className={r.barraBotao} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }}>Enviar no WhatsApp</button>
         </>) : (<>
           <span><small>{mensal ? "Dúvidas sobre as vacinas?" : "Dúvidas sobre o plano?"}</small><strong>Fale com a Enfermagem</strong></span>
-          <LinkWhatsOrigem mensagem={`Olá! Vi o ${produto} no site e quero falar com a Enfermagem.`} slug={slug} nomeCampanha="barra fixa" className={`${r.barraBotao} ${r.barraWhats}`}><IconeWhats /> WhatsApp</LinkWhatsOrigem>
+          <LinkWhatsOrigem mensagem={`Olá! Vi o ${produto} no site e quero saber os valores.`} slug={slug} nomeCampanha="barra fixa" className={`${r.barraBotao} ${r.barraWhats}`}><IconeWhats /> Saber os valores</LinkWhatsOrigem>
         </>)}
       </div>
 
@@ -1058,8 +1058,8 @@ function ConviteWhats({ slug, produto, mensal }: { slug: string; produto: string
         <strong>A Enfermagem está no WhatsApp agora</strong>
         <small>{mensal ? "Tire suas dúvidas e veja as vacinas do mês do seu bebê." : "Tire suas dúvidas e veja o plano ideal para o seu bebê."}</small>
       </div>
-      <LinkWhatsOrigem mensagem={`Olá! Vi o ${produto} no site e quero falar com a Enfermagem.`} slug={slug} nomeCampanha="convite ao descer a página" className={r.conviteBotao}>
-        <IconeWhats /> Chamar no WhatsApp
+      <LinkWhatsOrigem mensagem={`Olá! Vi o ${produto} no site e quero saber os valores.`} slug={slug} nomeCampanha="convite ao descer a página" className={r.conviteBotao}>
+        <IconeWhats /> Quero saber os valores
       </LinkWhatsOrigem>
     </div>
   );
@@ -1074,7 +1074,8 @@ function Desejo({ foto, frase, chamada, slug, produto }: { foto: string; frase: 
           <p className={r.desejoFrase}>{frase}</p>
           <p className={r.desejoProva}><span aria-hidden>★★★★★</span> 4,9 no Google · Atendimento em casa · 2 vacinadoras</p>
         </div>
-        <BotaoWhats slug={slug} mensagem={`Olá! Vi o ${produto} no site. ${chamada}.`} nome={chamada}>{chamada}</BotaoWhats>
+        {/* 14/12, escolha do master: todo botão das faixas diz "Quero saber os valores" (a página não mostra preço) */}
+        <BotaoWhats slug={slug} mensagem={`Olá! Vi o ${produto} no site e quero saber os valores.`} nome={chamada}>Quero saber os valores</BotaoWhats>
       </div>
     </aside>
   );
@@ -1205,8 +1206,8 @@ function CartaoMes({ mes: m, estilo, slug }: { mes: MesMensal; estilo: { foto: s
           {m.combo && <div className={r.pvEcoSimples}><p className={r.pvEcoPct}>🏠 {m.combo.bonus}</p></div>}
         </div>
 
-        <LinkWhatsOrigem mensagem={`Olá! Vi o Plano Mensal no site e quero as vacinas de ${m.mes.toLowerCase()} do meu bebê.`} slug={slug} nomeCampanha={`Plano Mensal: ${m.mes}`} className={r.pvComprar}>
-          Quero as vacinas deste mês
+        <LinkWhatsOrigem mensagem={`Olá! Vi o Plano Mensal no site e quero saber os valores das vacinas de ${m.mes.toLowerCase()} do meu bebê.`} slug={slug} nomeCampanha={`Plano Mensal: ${m.mes}`} className={r.pvComprar}>
+          Quero saber os valores
         </LinkWhatsOrigem>
         <p className={r.pvPagamentos}>💠 Pix à vista · 💳 cartão de crédito</p>
         <p className={r.mlSeguro}><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="currentColor" /></svg> Duas vacinadoras · Em casa ou na clínica</p>
@@ -1301,7 +1302,7 @@ function CartaoPlano({ plano, slug, onComprar }: { plano: Plano; slug: string; o
             nomeCampanha={`Plano Vacinal: ${plano.faixa}`}
             className={r.lxLinkOuro}
           >
-            💬 Receber o investimento no WhatsApp
+            💬 Quero saber os valores
           </LinkWhatsOrigem>
         </p>
         <p className={r.pvPagamentos}>💠 Pix à vista · 💳 cartão em até 10x sem juros</p>
