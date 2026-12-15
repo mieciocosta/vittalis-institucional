@@ -25,6 +25,8 @@ const PAGINAS_COM_BARRA = [
   "revista-plano-vacinal",
   // 11/12: revista do Pacote Mensal (cópia da do Plano Vacinal).
   "revista-pacote-mensal",
+  // 14/12: páginas dos anúncios (sem preço). No celular o balão cobria o botão da barra.
+  "plano-vacinal-bebe", "plano-mensal-bebe",
 ];
 
 function destino(caminho: string) {
@@ -39,6 +41,13 @@ function destino(caminho: string) {
   // 11/12: a Revista da Pediatria leva ao mesmo WhatsApp da pediatria.
   if (slug === "revista-pediatria") {
     return { slug, numero: WHATSAPP_TERAPIAS, mensagem: "Olá! Vi a Revista da Pediatria no site e quero agendar a consulta pediátrica com retorno.", barra: false, nome: "Revista Pediatria" };
+  }
+  // 14/12: páginas dos anúncios: a mensagem diz de qual página veio (a equipe e o relatório identificam).
+  if (slug === "plano-vacinal-bebe" || slug === "revista-plano-vacinal") {
+    return { slug, numero: undefined, mensagem: "Olá! Vi o Plano Vacinal do bebê no site e quero falar com a Enfermagem.", barra: true, nome: "Plano Vacinal" };
+  }
+  if (slug === "plano-mensal-bebe" || slug === "revista-pacote-mensal") {
+    return { slug, numero: undefined, mensagem: "Olá! Vi o Plano Mensal de vacinas do bebê no site e quero falar com a Enfermagem.", barra: true, nome: "Plano Mensal" };
   }
   // Campanhas: a mesma mensagem neutra com a referência da campanha (regra do check-campanhas).
   if (slug === "campanhas") {

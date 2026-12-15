@@ -2246,3 +2246,8 @@ button.barraBotao { border: 0; cursor: pointer; font-family: inherit; }
 
 /* 13/12: botão da barra fixa da página dos anúncios ("Quero um Plano Vacinal para meu Bebê"): ocupa a barra e quebra a linha */
 .barraBotaoLargo { flex: 1; min-width: 0; white-space: normal; line-height: 1.2; gap: 8px; padding: 12px 18px; font-size: 15px; }
+
+/* 14/12: botão da barra fixa em verde WhatsApp, com o ícone (o balão do site não aparece mais por cima). */
+.barra .barraWhats { gap: 8px; border-radius: 999px; background: #25d366; color: #fff; font-weight: 800; box-shadow: 0 8px 20px -8px rgba(37, 211, 102, .8); }
+.barra .barraWhats svg { width: 20px; height: 20px; }
+@media (max-width: 420px) { .barra strong { font-size: 16px; } .barra .barraBotao { padding: 12px 18px; } }

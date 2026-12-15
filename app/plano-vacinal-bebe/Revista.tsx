@@ -769,13 +769,13 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
 
       {/* 13/12: barra fixa sempre à vista: com plano no carrinho, enviar o carrinho; sem, falar com a Enfermagem. */}
       {/* paddingRight: o balão flutuante do WhatsApp fica no canto e cobria o botão da barra */}
-      <div className={r.barra} style={{ paddingRight: 96 }}>
+      <div className={r.barra}>
         {!mensal && qtdCarrinho > 0 ? (<>
           <span><small>Seu carrinho</small><strong>{qtdCarrinho === 1 ? "1 plano" : `${qtdCarrinho} planos`}</strong></span>
           <button className={r.barraBotao} onClick={() => { setAcabouDeColocar(false); setCarrinhoAberto(true); }}>Enviar no WhatsApp</button>
         </>) : (<>
-          <span><small>Dúvidas sobre o plano?</small><strong>Fale com a Enfermagem</strong></span>
-          <LinkWhatsOrigem mensagem={`Olá! Vi o ${produto} no site e quero falar com a Enfermagem.`} slug={slug} nomeCampanha="barra fixa" className={r.barraBotao}>WhatsApp</LinkWhatsOrigem>
+          <span><small>{mensal ? "Dúvidas sobre as vacinas?" : "Dúvidas sobre o plano?"}</small><strong>Fale com a Enfermagem</strong></span>
+          <LinkWhatsOrigem mensagem={`Olá! Vi o ${produto} no site e quero falar com a Enfermagem.`} slug={slug} nomeCampanha="barra fixa" className={`${r.barraBotao} ${r.barraWhats}`}><IconeWhats /> WhatsApp</LinkWhatsOrigem>
         </>)}
       </div>
 
