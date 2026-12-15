@@ -188,7 +188,11 @@ export function SaudeMulher() {
       <main>
         <section className={m.hero} aria-labelledby="titulo-capa">
           <div className={m.heroFoto}>
-            <Image src="/images/otim/mulher_capa2.webp" alt="Quatro mulheres sorrindo juntas num sofá, num ambiente elegante" width={1672} height={941} priority sizes="(max-width: 1199px) 100vw, 66vw" className={m.heroImg} />
+            <picture>
+              {/* 15/12, pedido do master: no celular e no tablet só 3 mulheres (a foto fica maior) */}
+              <source media="(max-width: 1199px)" srcSet="/images/otim/mulher_capa3.webp" width={1242} height={941} />
+              <img src="/images/otim/mulher_capa2.webp" alt="Mulheres sorrindo juntas num sofá, num ambiente elegante" width={1672} height={941} fetchPriority="high" className={m.heroImg} />
+            </picture>
             <span className={m.heroFade} aria-hidden />
             <CelularVideos />
           </div>
