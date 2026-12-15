@@ -1198,6 +1198,16 @@ function CartaoMes({ mes: m, estilo, slug, nomeRev }: { mes: MesMensal; estilo: 
               <span>{m.combo ? "Combo à vista" : "À vista"}</span>
               <strong>{reais(comDesconto)}</strong>
             </div>
+            {/* 15/12, pedido do master: no combo, o crédito em até 6x sem juros */}
+            {m.combo?.credito && (
+              <div className={r.pvLinhaPreco} style={{ marginTop: 6 }}>
+                <span>No crédito</span>
+                <strong style={{ fontSize: "1.15em" }}>{reais(m.combo.credito)}</strong>
+              </div>
+            )}
+            {m.combo?.credito && m.combo.parcelas && (
+              <p className={r.pvOrcDe} style={{ marginTop: 4 }}>em até {m.combo.parcelas}x de {reais(m.combo.credito / m.combo.parcelas)} sem juros</p>
+            )}
           </div>
           {m.combo && <div className={r.pvEcoSimples}><p className={r.pvEcoPct}>🏠 {m.combo.bonus}</p></div>}
           {m.nota && <div className={r.pvEcoSimples}><p className={r.pvEcoPct}>💳 {m.nota}</p></div>}

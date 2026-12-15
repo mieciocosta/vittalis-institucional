@@ -7,6 +7,9 @@
 // nirsevimabe 3.800/3.990 (10x), Hexa acelular 480/490, Pneumo 20 800/820,
 // Rotavírus 420/450, Meningo B 960/990, Meningo ACWY 460/490. Combo de 2 e
 // 3 meses: R$ 1.200 à vista com isenção da taxa domiciliar.
+// 15/12, pedido do master: combo (2, 3, 4 e 5 meses) = R$ 1.100 à vista ou R$ 1.190 no crédito
+// em até 6x sem juros (2, 3, 4, 5 e 13 meses); 6 meses = R$ 1.400 à vista ou R$ 1.480 no crédito.
+// Bônus: isenção da taxa domiciliar.
 //
 // O que NÃO foi ditado (o master disse "algumas te sinalizo se estiver baixo
 // demais"): os meses que repetem as mesmas vacinas (4 = 2 meses; 5 = 3 meses)
@@ -22,7 +25,7 @@ export type MesMensal = {
   mes: string;
   titulo: string;
   itens: ItemMensal[];
-  combo?: { avista: number; texto: string; bonus: string };
+  combo?: { avista: number; credito?: number; parcelas?: number; texto: string; bonus: string };
   /** Valor com desconto do mês, quando o master ditar (senão vale DESCONTO_MES). */
   desconto?: number;
   /** Valor normal ditado (senão é a soma das vacinas à vista). */
@@ -73,15 +76,15 @@ export const MESES_MENSAL: MesMensal[] = [
     desconto: 3800,
     nota: "No crédito em até 10x sem juros. Pode ser contratado sozinho, sem as vacinas do mês.",
   },
-  { id: "2m", mes: "2 meses", titulo: "O mês das três proteções", itens: [HEXA, PNEUMO20, ROTA], combo: { avista: 1200, texto: "As três juntas, no combo", bonus: BONUS } },
-  { id: "3m", mes: "3 meses", titulo: "As meningites", itens: [MENB, ACWY], combo: { avista: 1200, texto: "As duas juntas, no combo", bonus: BONUS } },
-  { id: "4m", mes: "4 meses", titulo: "O reforço das três proteções", itens: [PENTA_HEXA, PNEUMO20, ROTA], combo: { avista: 1200, texto: "As três juntas, no combo", bonus: BONUS } },
-  { id: "5m", mes: "5 meses", titulo: "O reforço das meningites", itens: [MENB, ACWY], combo: { avista: 1200, texto: "As duas juntas, no combo", bonus: BONUS } },
-  { id: "6m", mes: "6 meses", titulo: "Três proteções e a gripe", itens: [PENTA_HEXA, PNEUMO20, ROTA, GRIPE] },
+  { id: "2m", mes: "2 meses", titulo: "O mês das três proteções", itens: [HEXA, PNEUMO20, ROTA], combo: { avista: 1100, credito: 1190, parcelas: 6, texto: "As três juntas, no combo", bonus: BONUS } },
+  { id: "3m", mes: "3 meses", titulo: "As meningites", itens: [MENB, ACWY], combo: { avista: 1100, credito: 1190, parcelas: 6, texto: "As duas juntas, no combo", bonus: BONUS } },
+  { id: "4m", mes: "4 meses", titulo: "O reforço das três proteções", itens: [PENTA_HEXA, PNEUMO20, ROTA], combo: { avista: 1100, credito: 1190, parcelas: 6, texto: "As três juntas, no combo", bonus: BONUS } },
+  { id: "5m", mes: "5 meses", titulo: "O reforço das meningites", itens: [MENB, ACWY], combo: { avista: 1100, credito: 1190, parcelas: 6, texto: "As duas juntas, no combo", bonus: BONUS } },
+  { id: "6m", mes: "6 meses", titulo: "Três proteções e a gripe", itens: [PENTA_HEXA, PNEUMO20, ROTA, GRIPE], combo: { avista: 1400, credito: 1480, texto: "As quatro juntas, no combo", bonus: BONUS } },
   { id: "7m", mes: "7 meses", titulo: "O reforço da gripe", itens: [GRIPE] },
   { id: "9m", mes: "9 meses", titulo: "Febre amarela", itens: [FEBRE] },
   { id: "12m", mes: "12 meses", titulo: "O primeiro aniversário", itens: [TRIPLICE, VARICELA, HEPA] },
-  { id: "13m", mes: "13 meses", titulo: "Os reforços de 1 ano", itens: [MENB, ACWY, PNEUMO20] },
+  { id: "13m", mes: "13 meses", titulo: "Os reforços de 1 ano", itens: [MENB, ACWY, PNEUMO20], combo: { avista: 1100, credito: 1190, parcelas: 6, texto: "As três juntas, no combo", bonus: BONUS } },
   { id: "15m", mes: "15 meses", titulo: "Sarampo e catapora", itens: [TRIPLICE, VARICELA] },
   { id: "16m", mes: "16 meses", titulo: "O reforço da penta", itens: [{ nome: "Penta acelular", avista: 480, credito: 490 }] },
   { id: "18m", mes: "18 meses", titulo: "Fechando o ciclo", itens: [GRIPE, HEPA] },

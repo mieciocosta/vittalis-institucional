@@ -331,6 +331,7 @@ export function LandingVacinas({ variante }: { variante: SlugVariante }) {
                       <p className={v.planoDetalhe}>{m.itens.filter((i) => !i.opcional).map((i) => i.nome).join(" + ")}</p>
                       <p className={v.planoDe}>De <s>{reais(normal)}</s> por</p>
                       <p className={v.planoValor}><small>à vista</small><strong>{reais(comDesconto)}</strong></p>
+                      {m.combo?.credito && <p className={v.planoAvista}>💳 ou {reais(m.combo.credito)} no crédito em até {m.combo.parcelas ?? 6}x sem juros</p>}
                       {m.combo && <p className={v.planoAvista}>🏠 {m.combo.bonus}</p>}
                       {vsr && <p className={v.planoAvista}>Opcional: {vsr.nome}, {reais(vsr.avista)} à vista</p>}
                       <LinkWhatsOrigem
