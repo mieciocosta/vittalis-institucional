@@ -87,6 +87,8 @@ export function WhatsFlutuante() {
 
   // /vacinas já tem o botão flutuante dela (com balão e a mensagem da página).
   if (caminho.startsWith("/politica") || caminho.startsWith("/vacinas")) return null;
+  // 17/12 (direção): as revistas são pra ler e solicitar pela própria página; sem o botão nem o balão do WhatsApp.
+  if (caminho.startsWith("/revista-")) return null;
 
   function fecharBalao() {
     setBalao(false);
