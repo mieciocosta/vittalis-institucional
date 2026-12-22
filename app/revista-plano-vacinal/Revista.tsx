@@ -472,7 +472,7 @@ export function Revista({ mensal = false }: { mensal?: boolean } = {}) {
             <p className={r.fmSub}>Cada bebê que completa o plano ganha a sua formatura, com beca, canudo e muita festa. Olha só alguns dos nossos pequenos formandos:</p>
           </>)}
           <div className={r.fmGrade}>
-            {[["ana-liz", "Ana Liz"], ["madalena", "Madalena"], ["aurora", "Aurora"], ["murilo", "Murilo"], ["rebeca", "Rebeca"], ["cecilia", "Cecília"], ["matteo", "Matteo"], ["enrico", "Noah Enrico"], ["heloisa", "Heloísa"], ["lara", "Lara"], ["arthur", "Arthur"], ["catarina", "Catarina"]].map(([f, n], k) => (
+            {[["ana-liz", "Ana Liz"], ["madalena", "Madalena"], ["aurora", "Aurora"], ["murilo", "Murilo"], ["rebeca", "Rebeca"], ["cecilia", "Cecília"], ["matteo", "Matteo"], ["enrico", "Noah Enrico"], ["heloisa", "Heloísa"], ["lara", "Lara"], ["arthur", "Arthur"], ["catarina-2", "Catarina"]].map(([f, n], k) => (
               <figure key={f} className={r.fmQuadro} style={{ animationDelay: `${k * 0.6}s` }}>
                 <img src={`/images/revista/formandos/${f}.jpg`} alt={`Formatura do Plano Vacinal de ${n} na Vittalis`} loading="lazy" width={800} height={800} />
                 <figcaption>🎓 {n}</figcaption>
