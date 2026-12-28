@@ -191,6 +191,9 @@ async function modoHtml() {
   terapias.add("revista-terapias");
   // 11/12: a Revista da Pediatria leva ao mesmo WhatsApp (pediatria fica no 92005 desde 10/11).
   terapias.add("revista-pediatria");
+  // 28/12: o menu do link na bio (/menu) tem um botão por área; terapias, consultas e
+  // neurofeedback levam ao WhatsApp do setor de terapias, vacinação ao 7016.
+  terapias.add("menu");
   const SO_TERAPIAS = CFG.numerosSoTerapias ?? [];
   for (const f of arquivos(out, (p) => /\.(html|txt|xml)$/.test(p))) {
     const rel = relative(out, f);
