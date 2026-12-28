@@ -1,0 +1,512 @@
+/* Menu de link na bio do Instagram (@vittalissaudeslz).
+   A cliente chega do Instagram, escolhe a área e cai no WhatsApp certo em um clique.
+   Substitui o antigo link do Canva, que ficava num domínio de outra empresa. */
+
+.pagina {
+  --marinho: #0e4a63;
+  --noite: #0b3d50;
+  --azul: #237b9f;
+  --turq: #00b8c0;
+  --turq2: #009aa1;
+  --ouro: #c4973b;
+  --ouro2: #e8c67e;
+  --tinta: #12303f;
+  --fundo: #f3fafb;
+
+  font-family: var(--font-body);
+  background: var(--fundo);
+  color: var(--tinta);
+  min-height: 100vh;
+}
+
+/* ─────────── topo ─────────── */
+.topo {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 52% at 50% 6%, rgba(0, 184, 192, 0.2), transparent 62%),
+    radial-gradient(ellipse 70% 44% at 50% 104%, rgba(196, 151, 59, 0.2), transparent 66%),
+    linear-gradient(168deg, #14607c 0%, #0e4a63 42%, #072b39 100%);
+  border-radius: 0 0 38px 38px;
+  padding-bottom: 64px;
+}
+
+/* losangos, eco do diamante da marca */
+.topo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 5 L59 32 L32 59 L5 32 Z' fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 42%, #000 18%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 42%, #000 18%, transparent 78%);
+  pointer-events: none;
+}
+
+/* feixe de luz vindo do alto */
+.topo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -18%;
+  width: 150%;
+  height: 62%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.14), transparent 64%);
+  pointer-events: none;
+}
+
+.fecho {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 66%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 198, 126, 0.62), transparent);
+}
+
+.marca {
+  padding: 34px 22px 0;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.marca img {
+  height: 56px;
+  width: auto;
+  margin: 0 auto;
+  display: block;
+  filter: drop-shadow(0 4px 22px rgba(0, 184, 192, 0.45)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+.chamada {
+  padding: 20px 26px 0;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.desde {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: italic;
+  color: rgba(232, 198, 126, 0.85);
+  margin-top: 9px;
+}
+
+.lema {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: clamp(7.4px, 2.05vw, 9px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(232, 198, 126, 0.8);
+  white-space: nowrap;
+  margin: 16px 0 22px;
+}
+
+.lema::before,
+.lema::after {
+  content: "";
+  width: clamp(14px, 5vw, 30px);
+  height: 1px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, transparent, rgba(232, 198, 126, 0.55), transparent);
+}
+
+.chamada h1 {
+  font-family: var(--font-display);
+  font-size: clamp(31px, 7.4vw, 44px);
+  font-weight: 500;
+  line-height: 1.12;
+  color: #fff;
+  letter-spacing: 0.014em;
+  text-wrap: balance;
+  text-shadow: 0 2px 26px rgba(0, 0, 0, 0.28);
+}
+
+.chamada h1 em {
+  font-style: italic;
+  color: var(--ouro2);
+}
+
+.fio {
+  position: relative;
+  width: 88px;
+  height: 9px;
+  margin: 22px auto 0;
+}
+
+.fio::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 198, 126, 0.6), transparent);
+}
+
+.fio::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  transform: rotate(45deg);
+  border: 1px solid rgba(232, 198, 126, 0.85);
+  background: rgba(232, 198, 126, 0.14);
+}
+
+/* ─────────── áreas ─────────── */
+.areas {
+  max-width: 1120px;
+  margin: -26px auto 0;
+  padding: 0 16px 10px;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 18px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 9px;
+  box-shadow:
+    0 1px 2px rgba(11, 61, 80, 0.06),
+    0 8px 18px rgba(11, 61, 80, 0.1),
+    0 24px 50px rgba(11, 61, 80, 0.14);
+  display: flex;
+  flex-direction: column;
+}
+
+.foto {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.card:hover .foto img {
+  transform: scale(1.035);
+}
+
+.vinheta {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 61, 80, 0.22) 0%,
+    transparent 34%,
+    transparent 62%,
+    rgba(11, 61, 80, 0.3) 100%
+  );
+  pointer-events: none;
+}
+
+.corpo {
+  padding: 18px 13px 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: center;
+  align-items: center;
+}
+
+.emblema {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f6e3b4, var(--ouro));
+  box-shadow: 0 8px 18px rgba(196, 151, 59, 0.32);
+}
+
+.emblema svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.corpo h2 {
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.14;
+  color: var(--marinho);
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.selo {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f8e8c2, #e9c87f);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5d4412;
+}
+
+.corpo p {
+  margin-top: 9px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: rgba(18, 48, 63, 0.66);
+  flex: 1;
+}
+
+.pontos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 16px;
+  width: 100%;
+  list-style: none;
+}
+
+.pontos li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 0 6px;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.28;
+  font-weight: 500;
+  color: var(--marinho);
+  border-left: 1px solid #e3f1f3;
+}
+
+.pontos li:first-child {
+  border-left: 0;
+}
+
+.pontos svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: var(--turq2);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.acao {
+  margin-top: 16px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(180deg, var(--turq), var(--turq2));
+  box-shadow: 0 10px 22px rgba(0, 154, 161, 0.3);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.acao:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 154, 161, 0.38);
+}
+
+.acao svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* ─────────── outras informações ─────────── */
+.extras {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 4px 16px 0;
+  text-align: center;
+}
+
+.extras h3 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--marinho);
+  margin-bottom: 14px;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(180deg, var(--turq), var(--turq2));
+  box-shadow: 0 10px 22px rgba(0, 154, 161, 0.3);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.links a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 154, 161, 0.38);
+}
+
+.links svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ─────────── rodapé ─────────── */
+.rodape {
+  margin-top: 34px;
+  background: var(--marinho);
+  padding: 34px 26px 36px;
+  text-align: center;
+}
+
+.rodape .marcaRodape {
+  height: 62px;
+  width: auto;
+  margin: 0 auto 20px;
+  display: block;
+}
+
+.site {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ouro2);
+  text-decoration: none;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(232, 198, 126, 0.4);
+}
+
+.endereco {
+  margin-top: 20px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.endereco b {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.aviso {
+  margin-top: 12px;
+  font-size: 9.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ─────────── telas maiores ─────────── */
+@media (min-width: 760px) {
+  .marca {
+    padding: 46px 22px 0;
+  }
+  .marca img {
+    height: 66px;
+  }
+  .chamada {
+    padding: 24px 30px 0;
+  }
+  .areas {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-top: -40px;
+    padding: 0 24px 26px;
+  }
+  .corpo {
+    padding: 20px 16px 14px;
+  }
+  .links {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 900px;
+  }
+  .extras {
+    padding-top: 10px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .areas {
+    max-width: 980px;
+    gap: 26px;
+  }
+}
+
+@media (max-width: 430px) {
+  .pontos li {
+    font-size: 9.5px;
+    padding: 0 3px;
+  }
+  .pontos svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina * {
+    transition: none !important;
+  }
+}
